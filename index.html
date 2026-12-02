@@ -262,8 +262,63 @@
     margin:16px 0 6px;text-align:center;font-size:12.5px;font-weight:500;color:#9CA3AF;letter-spacing:.02em
   }
 
+  /* ---------- app invite (림프 앱 초대 카드) ---------- */
+  .app-invite{
+    position:relative;margin-top:18px;padding:22px 19px 20px;border-radius:22px;overflow:hidden;
+    background:linear-gradient(155deg,#204E3E 0%,#16382D 54%,#0F2418 100%);
+    border:1px solid rgba(201,168,94,.40);
+    box-shadow:0 12px 30px rgba(16,40,31,.22),inset 0 1px 0 rgba(255,255,255,.07)
+  }
+  .app-invite:before{
+    content:"";position:absolute;right:-52px;top:-64px;width:200px;height:200px;border-radius:50%;
+    background:radial-gradient(circle,rgba(201,168,94,.32) 0%,rgba(201,168,94,0) 68%);
+    pointer-events:none
+  }
+  .ai-label{
+    position:relative;display:inline-block;margin:0 0 13px;padding:5px 12px 4px;border-radius:999px;
+    background:rgba(255,255,255,.10);border:1px solid rgba(201,168,94,.52);
+    color:#F5E7C6;font-size:12px;font-weight:800;letter-spacing:.02em;line-height:1.5
+  }
+  .ai-title{
+    position:relative;margin:0;font-size:22.5px;font-weight:900;color:#FFFFFF;
+    letter-spacing:-.035em;line-height:1.32
+  }
+  .ai-title .leaf{font-size:19px;margin-right:3px;letter-spacing:0}
+  .ai-sub{
+    position:relative;margin:7px 0 0;font-size:14.5px;font-weight:800;color:#DCC58C;
+    letter-spacing:-.005em;line-height:1.5
+  }
+  .ai-desc{
+    position:relative;margin:13px 0 0;font-size:14.5px;font-weight:500;color:#D9E5DD;
+    letter-spacing:-.01em;line-height:1.72
+  }
+  .ai-chips{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+  .ai-chips li{
+    padding:6px 12px 5px;border-radius:999px;background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.18);color:#EBF2ED;
+    font-size:13.5px;font-weight:700;letter-spacing:-.01em;line-height:1.45
+  }
+  .ai-cta{
+    position:relative;display:flex;align-items:center;justify-content:center;gap:7px;
+    margin-top:16px;min-height:56px;padding:15px 14px;border-radius:16px;
+    background:linear-gradient(180deg,#FFFDF7 0%,#F7EFDC 100%);
+    color:#12352A;font-size:16.5px;font-weight:900;letter-spacing:-.025em;line-height:1.35;
+    border:1px solid #D9BF86;
+    box-shadow:0 8px 18px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.9);
+    text-align:center;white-space:nowrap
+  }
+  .ai-cta .arw{font-size:17px;line-height:1;font-weight:700}
+  .ai-cta:active{transform:translateY(1px)}
+  .ai-foot{
+    position:relative;margin:10px 0 0;text-align:center;
+    font-size:12.5px;font-weight:600;color:#A9C0B2;letter-spacing:.01em;line-height:1.5
+  }
+
   @media (max-width:380px){
     .name{font-size:33px}
+    .ai-title{font-size:21px}
+    .ai-cta{font-size:15.5px;letter-spacing:-.03em}
+    .ai-chips li{font-size:13px}
     .btn-main{font-size:16px}
   }
   @media (max-width:340px){
@@ -273,7 +328,7 @@
   }
   @media print{
     body{background:#fff}
-    .cta,.foot{display:none}
+    .cta,.foot,.app-invite{display:none}
     .card,.hero{box-shadow:none;break-inside:avoid}
   }
 </style>
@@ -420,11 +475,21 @@
     </div>
   </section>
 
-  <nav class="cta cta-bottom" aria-label="교육 앱">
-    <a class="btn btn-main" href="https://drena.co.kr/lymph/" target="_blank" rel="noopener">
-      <span class="ico">📱</span> 교육·자가관리용 림프 <span class="keep">리셋 앱 체험</span>
+  <section class="app-invite" aria-label="림프 · 선(禪) 리셋 앱 무료 체험">
+    <p class="ai-label">설치 없이 바로 실행 · 무료 체험</p>
+    <h2 class="ai-title"><span class="leaf">🌿</span>림프 · 선(禪) 리셋</h2>
+    <p class="ai-sub">하루 15분 자기건강 웰니스 앱</p>
+    <p class="ai-desc">막힌 8곳의 림프길을 열어 붓기·피로를 비우고, 배꼽 아래 단전에 숨을 고릅니다.</p>
+    <ul class="ai-chips">
+      <li>8부위 림프 비우기 · 전신 쓸기</li>
+      <li>단전주선 5·10·20분</li>
+      <li>음성 안내 · 싱잉볼</li>
+    </ul>
+    <a class="ai-cta" href="https://drena.co.kr/lymph/" target="_blank" rel="noopener">
+      하루 15분 림프 · 선(禪) 리셋 열기 <span class="arw">→</span>
     </a>
-  </nav>
+    <p class="ai-foot">앱 설치 없이 브라우저에서 바로 · 무료</p>
+  </section>
 
   <footer class="foot">
     <button class="btn-copy" id="copyBtn" type="button">🔗 이 명함 링크 복사하기</button>
