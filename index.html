@@ -264,65 +264,72 @@
 
   /* ---------- app invite (림프 앱 초대 카드) ---------- */
   .app-invite{
-    position:relative;margin-top:18px;padding:22px 19px 20px;border-radius:22px;overflow:hidden;
-    background:linear-gradient(155deg,#204E3E 0%,#16382D 54%,#0F2418 100%);
-    border:1px solid rgba(201,168,94,.40);
-    box-shadow:0 12px 30px rgba(16,40,31,.22),inset 0 1px 0 rgba(255,255,255,.07)
+    position:relative;margin-top:20px;padding:24px 19px 20px;border-radius:22px;overflow:hidden;
+    background:linear-gradient(165deg,#FDFBF4 0%,#F6EFE0 100%);
+    border:1px solid #E5D5B0;
+    box-shadow:0 2px 4px rgba(22,56,45,.04),0 12px 26px rgba(22,56,45,.09)
   }
   .app-invite:before{
-    content:"";position:absolute;right:-52px;top:-64px;width:200px;height:200px;border-radius:50%;
-    background:radial-gradient(circle,rgba(201,168,94,.32) 0%,rgba(201,168,94,0) 68%);
+    content:"";position:absolute;left:0;right:0;top:0;height:4px;
+    background:linear-gradient(90deg,var(--green) 0%,var(--green-2) 52%,var(--gold-l) 100%)
+  }
+  .app-invite:after{
+    content:"";position:absolute;right:-56px;top:-70px;width:210px;height:210px;border-radius:50%;
+    background:radial-gradient(circle,rgba(201,168,94,.20) 0%,rgba(201,168,94,0) 68%);
     pointer-events:none
   }
   .ai-label{
     position:relative;display:inline-block;margin:0 0 13px;padding:5px 12px 4px;border-radius:999px;
-    background:rgba(255,255,255,.10);border:1px solid rgba(201,168,94,.52);
-    color:#F5E7C6;font-size:12px;font-weight:800;letter-spacing:.02em;line-height:1.5
+    background:#FFFFFF;border:1px solid #DCC38B;
+    color:#7C5A18;font-size:12.5px;font-weight:800;letter-spacing:.01em;line-height:1.5;
+    box-shadow:0 1px 2px rgba(124,90,24,.08)
   }
   .ai-title{
-    position:relative;margin:0;font-size:22.5px;font-weight:900;color:#FFFFFF;
+    position:relative;margin:0;font-size:21.5px;font-weight:900;color:var(--green);
     letter-spacing:-.035em;line-height:1.32
   }
-  .ai-title .leaf{font-size:19px;margin-right:3px;letter-spacing:0}
+  .ai-title .leaf{font-size:18px;margin-right:3px;letter-spacing:0}
   .ai-sub{
-    position:relative;margin:7px 0 0;font-size:14.5px;font-weight:800;color:#DCC58C;
+    position:relative;margin:7px 0 0;font-size:14.5px;font-weight:800;color:#8A6A22;
     letter-spacing:-.005em;line-height:1.5
   }
   .ai-desc{
-    position:relative;margin:13px 0 0;font-size:14.5px;font-weight:500;color:#D9E5DD;
+    position:relative;margin:13px 0 0;font-size:14.5px;font-weight:500;color:#414C45;
     letter-spacing:-.01em;line-height:1.72
   }
   .ai-chips{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
   .ai-chips li{
-    padding:6px 12px 5px;border-radius:999px;background:rgba(255,255,255,.09);
-    border:1px solid rgba(255,255,255,.18);color:#EBF2ED;
+    padding:6px 12px 5px;border-radius:999px;background:#FFFFFF;
+    border:1px solid #E2D8C2;color:var(--green-2);
     font-size:13.5px;font-weight:700;letter-spacing:-.01em;line-height:1.45
   }
   .ai-cta{
-    position:relative;display:flex;align-items:center;justify-content:center;gap:7px;
-    margin-top:16px;min-height:56px;padding:15px 14px;border-radius:16px;
-    background:linear-gradient(180deg,#FFFDF7 0%,#F7EFDC 100%);
-    color:#12352A;font-size:16.5px;font-weight:900;letter-spacing:-.025em;line-height:1.35;
-    border:1px solid #D9BF86;
-    box-shadow:0 8px 18px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.9);
-    text-align:center;white-space:nowrap
+    position:relative;display:flex;align-items:center;justify-content:center;gap:8px;
+    margin-top:17px;min-height:58px;padding:15px 14px;border-radius:15px;
+    background:linear-gradient(150deg,#1F4A3B 0%,#16382D 60%,#11291F 100%);
+    color:#FFFFFF;font-size:17px;font-weight:900;letter-spacing:-.025em;line-height:1.35;
+    border:1px solid #10281F;text-align:center;text-wrap:balance;
+    box-shadow:0 8px 18px rgba(22,56,45,.26)
   }
-  .ai-cta .arw{font-size:17px;line-height:1;font-weight:700}
-  .ai-cta:active{transform:translateY(1px)}
+  .ai-cta .arw{font-size:17px;line-height:1;font-weight:700;flex:0 0 auto}
+  .ai-cta:active{transform:translateY(1px);box-shadow:0 4px 10px rgba(22,56,45,.24)}
   .ai-foot{
-    position:relative;margin:10px 0 0;text-align:center;
-    font-size:12.5px;font-weight:600;color:#A9C0B2;letter-spacing:.01em;line-height:1.5
+    position:relative;margin:11px 0 0;text-align:center;
+    font-size:12.5px;font-weight:600;color:#8A8F86;letter-spacing:.01em;line-height:1.5
   }
 
   @media (max-width:380px){
     .name{font-size:33px}
-    .ai-title{font-size:21px}
+    .ai-title{font-size:20px}
     .ai-cta{font-size:15.5px;letter-spacing:-.03em}
     .ai-chips li{font-size:13px}
     .btn-main{font-size:16px}
   }
   @media (max-width:340px){
     .name{font-size:31px}
+    .ai-title{font-size:19px}
+    .ai-cta{font-size:14.5px}
+    .ai-chips li{font-size:12.5px;padding:5px 10px 4px}
     .btn-main{font-size:15.5px}
     .chip{font-size:14.5px;padding:7px 11px}
   }
