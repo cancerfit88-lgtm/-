@@ -991,6 +991,7 @@
       gatherSite:"아랫배 · 단전",
       gatherCap:"아랫배에 마음을 모으고, 편안하게 숨을 고릅니다.",
       gatherIntro:"여덟 곳의 림프길을 열어 붓기와 피로, 만성 염증을 비우는 하루 15분 순환을 시작합니다. 식사 후 가볍게 하셔도 좋습니다. 배꼽 아래 단전에 마음을 모으고 몸과 마음을 편안히 이완해 주세요. 두 손바닥을 따뜻하게 비벼 주세요. 내 몸을 사랑스럽게 쓰다듬듯, 아기를 다루듯 부드럽고 적절한 세기로 쓸어 줄 때 림프 순환이 가장 잘 됩니다.",
+      gatherAcu:"가슴 정중앙 전중혈을 부드럽게 원을 그리며 10초간 풀어 마음과 기운을 열어 줍니다.",
       gatherCue2:"이제부터 여덟 부위를 말단에서 중심으로 가볍게 쓸어 비웁니다.",
       fillSite:"아랫배 · 단전",
       fillLead:"여덟 부위의 길을 모두 열었습니다. 이제 두 손을 아랫배에 얹고, 따뜻한 온기를 느낍니다.",
@@ -1167,6 +1168,7 @@
       gatherSite:"Lower belly · dantian",
       gatherCap:"Settle the mind in the lower belly and let the breath come easily.",
       gatherIntro:"We begin the fifteen-minute round that opens the eight lymphatic paths and empties swelling, fatigue and chronic inflammation. Light practice after a meal is fine too. Gather the mind below the navel, and let body and mind soften and relax. Now rub your palms together warm. Swept with love, as gently as you would handle a baby, at a pressure that is just right — that is when lymph flows best.",
+      gatherAcu:"Now soften the Shanzhong point at the very centre of the chest — small gentle circles for ten seconds — opening the heart and the breath.",
       gatherCue2:"Now we clear the eight sites one by one, from the edges toward the centre.",
       fillSite:"Lower belly · dantian",
       fillLead:"The paths of all eight sites are open. Now rest both hands on the lower belly and feel the warmth.",
@@ -2389,7 +2391,10 @@
     /* ① 숨 고르기 — 첫 멘트는 효과부터, 이어서 마사지 강도 — 한 문장씩, 자막도 한 줄씩 */
     const gsp = [];
     const g1End = pushSentences(gsp, c.gatherIntro, 0, G, pace);
-    const g2At = g1End + G;
+    /* 가슴 정중앙 전중혈 — 말이 끝난 뒤 10초 동안 작은 원을 그리며 풀고 나서 여덟 부위로 */
+    const acuAt = g1End + G;
+    const acuEnd = pushSentences(gsp, c.gatherAcu, acuAt, G, pace);
+    const g2At = acuEnd + Math.max(G, 10);
     const g2End = pushSentences(gsp, c.gatherCue2, g2At, G, pace);
     const gDur = Math.max(30, Math.round(g2End + 1.5));
     steps.push(stepOf({dur:gDur, kicker:c.kGather, site:c.gatherSite, count:0,
