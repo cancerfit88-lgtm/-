@@ -168,8 +168,28 @@
     background:var(--gold-l);box-shadow:0 0 0 2px #FBF3E2
   }
   .exp .t{font-size:16px;font-weight:700;color:var(--ink);line-height:1.55;letter-spacing:-.02em}
+  .exp .t .sep-dot{color:var(--gold-l);margin:0 5px;font-weight:400}
   .exp .t .past{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:0;margin-right:5px;vertical-align:1px}
   .exp .d{font-size:15px;color:var(--muted);line-height:1.6;margin-top:1px}
+
+  .axis{margin-top:15px}
+  .axis:first-of-type{margin-top:2px}
+  .axis + .axis{margin-top:16px;padding-top:15px;border-top:1px dashed var(--line)}
+  .axis-t{
+    display:flex;align-items:center;gap:8px;margin:0 0 11px;
+    font-size:15.5px;font-weight:900;color:var(--green);letter-spacing:-.025em;line-height:1.4
+  }
+  .axis-t .no{
+    display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+    min-width:24px;height:24px;padding:0 5px;border-radius:8px;
+    background:linear-gradient(160deg,#FBF3E2,#F3E6CB);border:1px solid var(--gold-l);
+    color:#7A5C1E;font-size:13px;font-weight:900;line-height:1
+  }
+  .axis .exp li{margin-bottom:11px;padding-left:14px}
+  .axis .exp li:last-child{margin-bottom:0}
+  .axis .exp li:before{top:8px;width:5px;height:5px}
+  .axis .exp .t{font-size:15.5px}
+  .axis .exp .d{font-size:14.5px}
 
   .books li{padding:12px 14px;border-radius:14px;background:linear-gradient(150deg,#FCF7EC,#F7EFDF);border:1px solid #EFE3CB;margin-bottom:9px}
   .books li:last-child{margin-bottom:0}
@@ -251,9 +271,6 @@
   </header>
 
   <nav class="cta" aria-label="주요 연락">
-    <a class="btn btn-main" href="https://drena.co.kr/dantian.html" target="_blank" rel="noopener">
-      <span class="ico">🌿</span> 내 손안의 림프 <span class="keep">리셋 앱 열기</span>
-    </a>
     <div class="row2">
       <a class="btn btn-line" href="tel:01085545597">📞 전화 문의</a>
       <a class="btn btn-line" href="mailto:cancerfit@naver.com">✉️ 이메일 문의</a>
@@ -277,28 +294,59 @@
 
   <section class="card">
     <div class="card-head"><span class="bar"></span><h2>주요 경력</h2><span class="en">Career</span></div>
-    <ul class="exp">
-      <li>
-        <p class="t"><span class="past">전</span> 서울 송도병원 홀론 암 면역센터</p>
-        <p class="d">심신증진 컨설턴트</p>
-      </li>
-      <li>
-        <p class="t"><span class="past">전</span> SD HOLON 힐링피트니스</p>
-        <p class="d">총괄 센터장</p>
-      </li>
-      <li>
-        <p class="t"><span class="past">전</span> 동의과학대학교</p>
-        <p class="d">겸임교수</p>
-      </li>
-      <li>
-        <p class="t">부산대학교 평생교육원</p>
-        <p class="d">노인운동복지지도사 과정 · 시니어·치매예방 운동 기획<br />(대한노인회 · 함안보건소 등)</p>
-      </li>
-      <li>
-        <p class="t">유방암 환우회 ‘고운살이’</p>
-        <p class="d">재활운동 지도 (2003년~)</p>
-      </li>
-    </ul>
+
+    <div class="axis">
+      <p class="axis-t"><span class="no">①</span> 시니어 · 치매예방 · 보건소</p>
+      <ul class="exp">
+        <li>
+          <p class="t">부산대학교 평생교육원</p>
+          <p class="d">노인운동복지지도사 지도자자격 책임강사</p>
+        </li>
+        <li>
+          <p class="t">대한노인회 · 각 지역 보건소</p>
+          <p class="d">노노케어 책임강사 · 함안보건소 치매예방(노치노아카데미) 기획·책임<br />부산 4개 구(해운대·동래·금정·수영) · 창녕 보건소 프로젝트</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="axis">
+      <p class="axis-t"><span class="no">②</span> 대학병원 · 대학 · 암재활 교육</p>
+      <ul class="exp">
+        <li>
+          <p class="t">인천길병원</p>
+          <p class="d">암운동처방사과정 책임강사</p>
+        </li>
+        <li>
+          <p class="t">부산대학교병원</p>
+          <p class="d">지역암센터 책임강사 · 비뇨기과 학제간 연구</p>
+        </li>
+        <li>
+          <p class="t">부산대학교 통합의학센터</p>
+          <p class="d">유방센터 강사</p>
+        </li>
+        <li>
+          <p class="t"><span class="past">전</span> 동의과학대학교 겸임교수<span class="sep-dot">·</span>부산대학교 교양학부 강사</p>
+        </li>
+        <li>
+          <p class="t"><span class="past">전</span> 서울 송도병원 암 면역센터 · 오색홀론 센터장</p>
+          <p class="d">심신증진 컨설턴트 · 자연치유 센터장</p>
+        </li>
+        <li>
+          <p class="t">유방암 환우회 ‘고운살이’</p>
+          <p class="d">재활운동 지도 (2003년~)</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="axis">
+      <p class="axis-t"><span class="no">③</span> 창업 · 정부지원 실전</p>
+      <ul class="exp">
+        <li>
+          <p class="t">닥터 이엔에이(Dr ENA) 대표</p>
+          <p class="d">중기부 예비창업패키지 · 디딤돌·나래 IP · 스포츠산업 · 콘진원 ‘회춘마차’ 등<br />정부지원 사업 5건 선정·수행</p>
+        </li>
+      </ul>
+    </div>
   </section>
 
   <section class="card">
@@ -335,6 +383,12 @@
       <span><b>cancerfit@naver.com</b></span>
     </div>
   </section>
+
+  <nav class="cta cta-bottom" aria-label="교육 앱">
+    <a class="btn btn-main" href="https://drena.co.kr/lymph/" target="_blank" rel="noopener">
+      <span class="ico">📱</span> 교육·자가관리용 림프 <span class="keep">리셋 앱 체험</span>
+    </a>
+  </nav>
 
   <footer class="foot">
     <button class="btn-copy" id="copyBtn" type="button">🔗 이 명함 링크 복사하기</button>
