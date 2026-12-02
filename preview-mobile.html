@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>mobile preview</title>
+<style>
+  html,body{margin:0;background:#DDD;font-family:sans-serif}
+  #wrap{margin:0;padding:0}
+  iframe{border:0;display:block;background:#fff}
+</style>
+</head>
+<body>
+<div id="wrap"><iframe id="f"></iframe></div>
+<script>
+  var q = new URLSearchParams(location.search);
+  var w = q.get('w') || '390';
+  var f = document.getElementById('f');
+  f.width = w;
+  f.height = q.get('h') || '900';
+  f.src = '/index.html?preview=' + Date.now();
+  f.addEventListener('load', function () {
+    try {
+      var d = f.contentDocument, win = f.contentWindow;
+      var card = d.querySelector('.app-invite');
+      if (!card) return;
+      var top = card.getBoundingClientRect().top + win.scrollY - 14;
+      win.scrollTo(0, top);
+    } catch (e) { document.title = 'ERR ' + e.message; }
+  });
+</script>
+</body>
+</html>
