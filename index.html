@@ -28,24 +28,24 @@
 <meta name="twitter:title" content="김진유 · DR ENA · 닥터 이엔에이" />
 <meta name="twitter:description" content="배워서 스스로 지키는 건강, 림프경선 · 단전주선 × AI — 시니어·암·만성질환 건강 피트니스 · 웰니스 교육" />
 <meta name="twitter:image" content="https://drena.co.kr/og-profile.jpg" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css" />
 <style>
   :root{
-    --ivory:#FBF6EC;
+    --bg:#F7F7F5;
     --paper:#FFFFFF;
-    --cream:#F5EBD9;
-    --green:#1E3B31;
-    --green-2:#2F5747;
-    --gold:#B08A3E;
-    --gold-l:#D3B47A;
-    --ink:#22201C;
-    --muted:#5E574B;
-    --line:#E7DCC8;
-    --r:22px;
-    --shadow:0 6px 20px rgba(120,95,55,.08);
-    --font:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR',sans-serif;
+    --cream:#FDF6E6;
+    --green:#16382D;
+    --green-2:#1F4A3B;
+    --gold:#7C5A18;
+    --gold-l:#C9A85E;
+    --ink:#111827;
+    --ink-strong:#141414;
+    --body:#374151;
+    --line:#E4E2DA;
+    --r:20px;
+    --shadow:0 1px 3px rgba(17,24,39,.06),0 8px 20px rgba(17,24,39,.05);
+    --font:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR',sans-serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{-webkit-text-size-adjust:100%}
@@ -53,14 +53,13 @@
     margin:0 0 0;
     font-family:var(--font);
     font-size:16px;
-    line-height:1.75;
-    letter-spacing:-0.012em;
+    font-weight:500;
+    line-height:1.66;
+    letter-spacing:-0.01em;
     color:var(--ink);
-    background-color:var(--ivory);
-    background-image:radial-gradient(circle at 50% -80px,#FFFDF7 0%,#FBF6EC 55%,#F6EEDE 100%);
-    background-repeat:no-repeat;
-    -webkit-font-smoothing:antialiased;
+    background:#F7F7F5;
     word-break:keep-all;
+    overflow-wrap:break-word;
     padding:0 0 calc(22px + env(safe-area-inset-bottom));
   }
   .app{max-width:430px;margin:0 auto;padding:16px 16px 0}
@@ -72,179 +71,183 @@
   /* ---------- hero ---------- */
   .hero{
     position:relative;
-    border-radius:26px;
+    border-radius:22px;
     border:1px solid var(--line);
-    background:
-      linear-gradient(90deg,#1E3B31 0%,#2F5747 46%,#B08A3E 100%) top left / 100% 6px no-repeat,
-      linear-gradient(168deg,#FFFFFF 0%,#FFFAF0 42%,#F6EBD6 100%);
-    box-shadow:0 10px 26px rgba(150,120,70,.10);
+    background:#FFFFFF;
+    box-shadow:0 2px 4px rgba(17,24,39,.05),0 12px 26px rgba(17,24,39,.07);
     padding:26px 20px 22px;
     text-align:center;
     overflow:hidden;
   }
+  .hero:before{
+    content:"";position:absolute;left:0;right:0;top:0;height:5px;
+    background:linear-gradient(90deg,var(--green) 0%,var(--green-2) 52%,var(--gold-l) 100%);
+  }
   .avatar{
-    width:112px;height:112px;margin:2px auto 0;border-radius:50%;
+    width:112px;height:112px;margin:4px auto 0;border-radius:50%;
     background:#EDE4D2;overflow:hidden;
     border:3px solid #FFFFFF;
-    box-shadow:0 0 0 1.5px var(--gold-l),0 8px 18px rgba(120,95,55,.18);
+    box-shadow:0 0 0 1.5px var(--gold-l),0 8px 18px rgba(17,24,39,.16);
     display:flex;align-items:center;justify-content:center;
   }
   .avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
   .name{
-    margin-top:14px;font-size:38px;font-weight:900;letter-spacing:-.05em;
-    line-height:1.2;color:var(--green)
+    margin-top:14px;font-size:38px;font-weight:900;letter-spacing:-.045em;
+    line-height:1.16;color:var(--ink-strong)
   }
   .sub{
-    margin-top:6px;font-size:12.5px;font-weight:700;letter-spacing:.16em;
+    margin-top:7px;font-size:12.5px;font-weight:800;letter-spacing:.14em;
     color:var(--gold);text-transform:uppercase
   }
-  .rule{width:46px;height:2.5px;border-radius:2px;margin:14px auto 0;
+  .rule{width:48px;height:3px;border-radius:2px;margin:15px auto 0;
     background:linear-gradient(90deg,var(--gold-l),var(--gold))}
   .slogan{
-    margin-top:14px;font-family:'Noto Serif KR',var(--font);
-    font-size:17px;font-weight:700;color:#9A7529;
-    letter-spacing:-.005em;line-height:1.62
+    margin-top:14px;font-family:var(--font);
+    font-size:17.5px;font-weight:700;color:var(--green);
+    letter-spacing:-.012em;line-height:1.6
   }
   .focus{
-    margin-top:9px;font-size:15.5px;font-weight:700;color:var(--green-2);
-    letter-spacing:-.02em;line-height:1.5
+    margin-top:10px;font-size:15.5px;font-weight:700;color:var(--green-2);
+    letter-spacing:-.015em;line-height:1.5
   }
   .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
   .tags span{
     display:inline-block;padding:4px 12px 3px;border-radius:999px;
     font-size:12.5px;font-weight:700;letter-spacing:0;line-height:1.5;
-    color:#75591F;background:#FBF3E2;border:1px solid #E3CFA6
+    color:#5E4410;background:var(--cream);border:1px solid #E0C88F
   }
   .stats{
     display:grid;grid-template-columns:1fr 1fr 1fr;
-    margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)
+    margin-top:18px;padding-top:15px;border-top:1px solid #EDEBE3
   }
   .stats div{position:relative;text-align:center}
   .stats div + div:before{
-    content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:var(--line)
+    content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:#EDEBE3
   }
-  .stats b{display:block;font-size:19px;font-weight:900;color:var(--green);line-height:1.3;letter-spacing:-.02em}
-  .stats span{display:block;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:1px}
+  .stats b{display:block;font-size:20px;font-weight:900;color:var(--ink-strong);line-height:1.3;letter-spacing:-.02em}
+  .stats span{display:block;font-size:12.5px;font-weight:600;color:var(--body);letter-spacing:0;margin-top:2px}
 
   /* ---------- buttons ---------- */
   .cta{margin-top:14px;display:flex;flex-direction:column;gap:9px}
   .btn{
     display:flex;align-items:center;justify-content:center;gap:8px;
     width:100%;min-height:54px;padding:14px 16px;border-radius:16px;
-    font-size:16.5px;font-weight:700;letter-spacing:-.02em;line-height:1.35;
+    font-size:16.5px;font-weight:700;letter-spacing:-.015em;line-height:1.35;
     transition:transform .12s ease,box-shadow .12s ease,background .12s ease;
     text-align:center;
   }
   .btn:active{transform:scale(.985)}
   .btn-main{
-    color:#FFFDF6;
-    background:linear-gradient(150deg,#26483B 0%,#1E3B31 60%,#17302A 100%);
-    box-shadow:0 10px 22px rgba(30,59,49,.26);
-    border:1px solid #16302A;
-    font-size:17px;
+    color:#FFFFFF;
+    background:linear-gradient(150deg,#1F4A3B 0%,#16382D 60%,#11291F 100%);
+    box-shadow:0 8px 18px rgba(22,56,45,.26);
+    border:1px solid #10281F;
+    font-size:17px;font-weight:800;
   }
   .btn-main .ico{font-size:19px;line-height:1;flex:0 0 auto}
   .keep{white-space:nowrap}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
   .btn-line{
-    background:#FFFFFF;border:1.5px solid #DCCFB6;color:var(--green);
-    box-shadow:0 3px 10px rgba(120,95,55,.06);font-size:16px
+    background:#FFFFFF;border:1.5px solid #D3CDBE;color:var(--green);
+    box-shadow:0 2px 8px rgba(17,24,39,.05);font-size:16px;font-weight:700
   }
-  .btn-line:active{background:#FBF4E6}
+  .btn-line:active{background:#F6F6F2}
   .btn-gold{
-    background:linear-gradient(160deg,#FBF3E2,#F3E6CB);
-    border:1.5px solid var(--gold-l);color:#7A5C1E;
-    box-shadow:0 3px 10px rgba(150,120,70,.10);font-size:16px
+    background:var(--cream);
+    border:1.5px solid var(--gold-l);color:#5E4410;
+    box-shadow:0 2px 8px rgba(124,90,24,.10);font-size:16px;font-weight:700
   }
-  .btn-gold:active{background:#F1E2C2}
+  .btn-gold:active{background:#F7EACA}
 
   /* ---------- section cards ---------- */
   .card{
     margin-top:12px;background:var(--paper);border:1px solid var(--line);
-    border-radius:var(--r);padding:18px 18px 19px;box-shadow:var(--shadow)
+    border-radius:var(--r);padding:19px 18px 20px;box-shadow:var(--shadow)
   }
-  .card-head{display:flex;align-items:center;gap:9px;margin-bottom:12px}
-  .card-head .bar{width:4px;height:18px;border-radius:2px;background:linear-gradient(180deg,var(--green-2),var(--gold));flex:0 0 auto}
-  .card-head h2{margin:0;font-size:17px;font-weight:900;color:var(--green);letter-spacing:-.03em;line-height:1.4}
-  .card-head .en{font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--gold);margin-left:auto;text-transform:uppercase}
+  .card-head{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+  .card-head .bar{width:4px;height:18px;border-radius:2px;background:var(--green);flex:0 0 auto}
+  .card-head .bar:after{content:""}
+  .card-head h2{margin:0;font-size:17px;font-weight:800;color:var(--green);letter-spacing:-.02em;line-height:1.4}
+  .card-head .en{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--gold);margin-left:auto;text-transform:uppercase}
 
-  .exp li{position:relative;padding:0 0 0 15px;margin-bottom:13px}
+  .exp li{position:relative;padding:0 0 0 16px;margin-bottom:14px}
   .exp li:last-child{margin-bottom:0}
   .exp li:before{
     content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;
-    background:var(--gold-l);box-shadow:0 0 0 2px #FBF3E2
+    background:var(--gold-l)
   }
-  .exp .t{font-size:16px;font-weight:700;color:var(--ink);line-height:1.55;letter-spacing:-.02em}
-  .exp .t .sep-dot{color:var(--gold-l);margin:0 5px;font-weight:400}
-  .exp .t .past{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:0;margin-right:5px;vertical-align:1px}
-  .exp .d{font-size:15px;color:var(--muted);line-height:1.6;margin-top:1px}
+  .exp .t{font-size:16px;font-weight:700;color:var(--ink);line-height:1.6;letter-spacing:-.015em}
+  .exp .t .sep-dot{color:#B9A16B;margin:0 5px;font-weight:500}
+  .exp .t .past{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:0;margin-right:5px;vertical-align:1px}
+  .exp .d{font-size:15px;font-weight:500;color:var(--body);line-height:1.62;margin-top:2px}
+  .exp .d + .d{margin-top:3px}
 
-  .axis{margin-top:15px}
+  .axis{margin-top:16px}
   .axis:first-of-type{margin-top:2px}
-  .axis + .axis{margin-top:16px;padding-top:15px;border-top:1px dashed var(--line)}
+  .axis + .axis{margin-top:17px;padding-top:16px;border-top:1px solid #EDEBE3}
   .axis-t{
-    display:flex;align-items:center;gap:8px;margin:0 0 11px;
-    font-size:15.5px;font-weight:900;color:var(--green);letter-spacing:-.025em;line-height:1.4
+    display:flex;align-items:center;gap:9px;margin:0 0 12px;
+    font-size:15.5px;font-weight:800;color:var(--green);letter-spacing:-.02em;line-height:1.4
   }
   .axis-t .no{
     display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
-    min-width:24px;height:24px;padding:0 5px;border-radius:8px;
-    background:linear-gradient(160deg,#FBF3E2,#F3E6CB);border:1px solid var(--gold-l);
-    color:#7A5C1E;font-size:13px;font-weight:900;line-height:1
+    width:24px;height:24px;padding:0 0 1px;border-radius:8px;
+    background:var(--cream);border:1px solid var(--gold-l);
+    color:#5E4410;font-size:13px;font-weight:900;line-height:1
   }
-  .axis .exp li{margin-bottom:11px;padding-left:14px}
+  .axis .exp li{margin-bottom:12px;padding-left:15px}
   .axis .exp li:last-child{margin-bottom:0}
   .axis .exp li:before{top:8px;width:5px;height:5px}
   .axis .exp .t{font-size:15.5px}
   .axis .exp .d{font-size:14.5px}
 
-  .books li{padding:12px 14px;border-radius:14px;background:linear-gradient(150deg,#FCF7EC,#F7EFDF);border:1px solid #EFE3CB;margin-bottom:9px}
+  .books li{padding:13px 14px;border-radius:14px;background:#FCFAF4;border:1px solid #EDE6D6;margin-bottom:9px}
   .books li:last-child{margin-bottom:0}
-  .books .bk{font-size:16px;font-weight:700;color:var(--green);line-height:1.5;letter-spacing:-.02em}
-  .books .bd{font-size:15px;color:var(--muted);line-height:1.55;margin-top:3px}
+  .books .bk{font-size:16px;font-weight:700;color:var(--green);line-height:1.5;letter-spacing:-.015em}
+  .books .bd{font-size:15px;font-weight:500;color:var(--body);line-height:1.58;margin-top:4px}
+  .books .bd + .bd{margin-top:2px}
   .books .badge{
     display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;
-    background:#FFFFFF;border:1px solid var(--gold-l);color:#7A5C1E;
-    font-size:11.5px;font-weight:700;vertical-align:2px;letter-spacing:0
+    background:#FFFFFF;border:1px solid var(--gold-l);color:#5E4410;
+    font-size:11.5px;font-weight:800;vertical-align:2px;letter-spacing:0
   }
   .meta-line{
     display:flex;flex-wrap:wrap;align-items:center;gap:6px;
-    margin-top:12px;padding-top:11px;border-top:1px dashed var(--line);
-    font-size:15px;color:var(--muted)
+    margin-top:13px;padding-top:12px;border-top:1px solid #EDEBE3;
+    font-size:15px;font-weight:500;color:var(--body)
   }
   .meta-line b{color:var(--green);font-weight:700}
-  .meta-line .sep{color:var(--gold-l)}
-  .meta-line.col{flex-direction:column;align-items:flex-start;gap:2px;font-size:15px}
+  .meta-line .sep{color:#B9A16B}
+  .meta-line.col{flex-direction:column;align-items:flex-start;gap:3px;font-size:15px}
   .meta-line.col b{font-size:15.5px}
 
   .chips{display:flex;flex-wrap:wrap;gap:7px}
   .chip{
-    padding:8px 13px;border-radius:999px;background:#F8F4EA;
-    border:1px solid #E6D9BE;font-size:15px;font-weight:600;color:var(--green-2);
+    padding:8px 13px;border-radius:999px;background:#F6F6F2;
+    border:1px solid #DEDACC;font-size:15px;font-weight:600;color:var(--green);
     line-height:1.4;letter-spacing:-.01em
   }
-  .lead{font-size:15.5px;line-height:1.7;color:var(--muted);margin-bottom:12px}
+  .lead{font-size:15.5px;font-weight:500;line-height:1.68;color:var(--body);margin-bottom:13px}
   .lead b{color:var(--green);font-weight:700}
 
   /* ---------- footer ---------- */
   .foot{margin-top:14px}
   .btn-copy{
-    width:100%;min-height:50px;border-radius:14px;border:1.5px dashed #CDBB97;
-    background:#FFFDF8;color:var(--green-2);font-size:15.5px;font-weight:700;
+    width:100%;min-height:50px;border-radius:14px;border:1.5px dashed #C6BCA2;
+    background:#FFFDF8;color:var(--green);font-size:15.5px;font-weight:700;
     display:flex;align-items:center;justify-content:center;gap:7px
   }
-  .btn-copy:active{background:#F8F0DE}
+  .btn-copy:active{background:#F6F0E0}
   .copy-note{
-    margin-top:9px;text-align:center;font-size:14px;color:#8A8071;line-height:1.6
+    margin-top:9px;text-align:center;font-size:14px;font-weight:500;color:#6B7280;line-height:1.6
   }
-  .copy-note.ok{color:#2E6B4F;font-weight:700}
+  .copy-note.ok{color:#1F6B4A;font-weight:700}
   .copyright{
-    margin:16px 0 6px;text-align:center;font-size:12.5px;color:#A2988A;letter-spacing:.02em
+    margin:16px 0 6px;text-align:center;font-size:12.5px;font-weight:500;color:#9CA3AF;letter-spacing:.02em
   }
 
   @media (max-width:380px){
     .name{font-size:33px}
-    .role{font-size:16px}
     .btn-main{font-size:16px}
   }
   @media (max-width:340px){
@@ -311,7 +314,9 @@
         </li>
         <li>
           <p class="t">대한노인회 · 각 지역 보건소</p>
-          <p class="d">노노케어 책임강사 · 함안보건소 치매예방(노치노아카데미) 기획·책임<br />부산 4개 구(해운대·동래·금정·수영) · 창녕 보건소 프로젝트</p>
+          <p class="d">노노케어 책임강사</p>
+          <p class="d">함안보건소 치매예방(노치노아카데미) 기획·책임</p>
+          <p class="d">부산 4개 구(해운대·동래·금정·수영) · 창녕 보건소 프로젝트</p>
         </li>
       </ul>
     </div>
@@ -332,7 +337,8 @@
           <p class="d">유방센터 강사</p>
         </li>
         <li>
-          <p class="t"><span class="past">전</span> 동의과학대학교 겸임교수<span class="sep-dot">·</span>부산대학교 교양학부 강사</p>
+          <p class="t"><span class="past">전</span> 동의과학대학교 겸임교수</p>
+          <p class="t"><span class="past">전</span> 부산대학교 교양학부 강사</p>
         </li>
         <li>
           <p class="t"><span class="past">전</span> 서울 송도병원 암 면역센터 · 오색홀론 센터장</p>
@@ -350,7 +356,8 @@
       <ul class="exp">
         <li>
           <p class="t">닥터 이엔에이(Dr ENA) 대표</p>
-          <p class="d">중기부 예비창업패키지 · 디딤돌·나래 IP · 스포츠산업 · 콘진원 ‘회춘마차’ 등<br />정부지원 사업 5건 선정·수행</p>
+          <p class="d">중기부 예비창업패키지 · 디딤돌·나래 IP</p>
+          <p class="d">스포츠산업 · 콘진원 ‘회춘마차’ 등 정부지원 사업 5건 선정·수행</p>
         </li>
       </ul>
     </div>
@@ -361,7 +368,8 @@
     <ul class="books">
       <li>
         <p class="bk">《비우고 채우고 림프경선》<span class="badge">근간</span></p>
-        <p class="bd">림프·혈관·경락을 여는 하루 15분<br />대경출판사</p>
+        <p class="bd">림프·혈관·경락을 여는 하루 15분</p>
+        <p class="bd">대경출판사</p>
       </li>
       <li>
         <p class="bk">《하루 15분, 림프경선 셀프 리셋 처방전》</p>
