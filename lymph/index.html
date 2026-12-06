@@ -2765,7 +2765,7 @@
     const steps = [];
     const dur = Math.max(75, cDur(id) + 34);
     steps.push(stepOf({dur:dur, restAt:Math.max(45, Math.ceil(VOICE_TRACK[id] + 28)),
-      kicker:"1 / 1", site:(idx + 1) + ". " + a.title, count:FIFTEEN.strokes,
+      kicker:"1 / 1", site:(idx + 1) + ". " + a.title, count:0,
       caption:a.pos + " · " + a.dir, speech:[], group:"area" + idx, area:idx,
       aud:[{t:0, id:id}]}));
     steps.push(stepOf({dur:10, kicker:c.closeSite, site:c.closeSite, count:0,
@@ -2851,6 +2851,7 @@
 
     session.spoken = new Set();
     session.beatIdx = 0;
+    showBreath1(false);
     /* 단전주선은 시작 종을 입정 뒤로 미룹니다 */
     session.noStartBell = (mode === "dantian");
     /* 20분 단전주선만 — 정가운데 10분(600초)에 여린 종 한 번 (안내 멘트 모드) */
