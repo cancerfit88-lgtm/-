@@ -3015,7 +3015,7 @@
       ringEl.classList.toggle("has-fig", figNo !== null);
       if(figNo !== null){
         const img = $("p-fig-img");
-        const want = "fig/" + figNo + ".webp";
+        const want = "fig/" + figNo + ".webp?v=20261207c";
         if(img && img.getAttribute("src") !== want){
           img.setAttribute("src", want);
           img.alt = s.figAlt || s.site;
