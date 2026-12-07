@@ -77,9 +77,6 @@
   html[lang="en"] .brand{font-size:23px;line-height:1.45;letter-spacing:-.02em}
   html[lang="en"] .eyebrow{letter-spacing:.26em;font-size:11.5px}
 
-  .inapp{display:none;margin:14px 0 0;padding:14px 16px;border-radius:14px;background:#FFF8E6;border:1px solid #EBD49A;color:#5A4406;font-size:15px;line-height:1.65}
-  .inapp.show{display:block}
-  .inapp svg{width:17px;height:17px;display:inline-block;vertical-align:-3.5px;margin-right:5px}
   .mark{width:54px;height:54px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;background:var(--cream-l);border:1px solid var(--sand);color:var(--gold-d)}
   .mark svg{width:27px;height:27px;display:block}
   .d-meta svg{width:14px;height:14px;display:inline-block;vertical-align:-2.5px;margin-right:3px}
@@ -241,7 +238,6 @@
   .hide-nav{padding-bottom:44px}
   .hide-nav .bnav{display:none}
   .hide-nav .top{display:none}
-  .hide-nav .inapp{margin-top:10px}
 
   /* ---------- breath ---------- */
   .breath-circle{width:206px;height:206px;border-radius:50%;margin:14px auto;border:2px solid var(--sand);background:radial-gradient(circle at 50% 45%,#FFFDF8 0%,#F5EBD9 78%);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(140,110,60,.14)}
@@ -450,6 +446,9 @@
   .mode-pills .mpill{flex:1;text-align:center;padding:8px 4px;font-size:13.5px;letter-spacing:-.02em}
   .bnav-in{grid-template-columns:repeat(2,1fr)}
 </style>
+<link rel="stylesheet" href="/install-guide.css?v=1" />
+<script src="/install-guide.js?v=1" data-banner-mount=".app" data-i18n="1"
+        data-kakao-title-ko="📱 카카오톡에서는 소리가 끊기거나 홈 화면 설치가 안 돼요" defer></script>
 </head>
 <body>
 <div class="app">
@@ -463,8 +462,6 @@
     <h1 class="brand" id="t-brand">림프 · 선(禪) 리셋<span class="rule"></span></h1>
     <div class="brand-sub" id="t-brandsub">붓기와 피로를 비우고, 마음에 고요를 채웁니다</div>
   </header>
-
-  <div class="inapp" id="inapp"></div>
 
   <!-- ================= HOME ================= -->
   <section id="screen-home" class="screen">
@@ -507,6 +504,15 @@
         <div class="duo-hint" id="t-c2h">김진유 박사님 목소리, 남자 성우, 또는 말없이 종소리만 — 오늘 마음에 맞는 쪽으로 고르세요.</div>
         <button class="btn btn-warm duo-go" onclick="startDantian()" id="t-c2go">바로 시작하기</button>
       </section>
+    </div>
+
+    <div class="ig-card ig-lymph" data-ig-card
+         style="--ig-accent:#8A6106;--ig-accent-l:#B8860B;--ig-bg:#FFFDF6;--ig-line:#EADFCC;--ig-sub:#574C3C">
+      <b class="ig-card-t" data-ig-k="cardTitle">📲 홈 화면에 두고 쓰세요</b>
+      <span class="ig-card-s" data-ig-k="cardSub">아이콘 한 번이면 바로 열려요. 한 번만 설치해 두세요.</span>
+      <button type="button" class="ig-btn" data-ig-install>📲 홈 화면에 설치하는 방법</button>
+      <button type="button" class="ig-mini" data-ig-help hidden>설치 방법 자세히 보기</button>
+      <p class="ig-msg" data-ig-msg></p>
     </div>
 
     <button class="acc-head" onclick="toggleAcc('guide')" id="acc-guide-btn">
@@ -1445,13 +1451,6 @@
     $("memo").placeholder = state.lang === "ko"
       ? "오늘 몸과 마음에서 느껴진 점을 한 줄로 남겨 보세요."
       : "Leave a line about what you felt in body and mind today.";
-
-    const banner = $("inapp");
-    if(banner && banner.classList.contains("show")){
-      banner.innerHTML = state.lang === "ko"
-        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.6" y="2.8" width="10.8" height="18.4" rx="2.4"/><path d="M10.6 18.4h2.8"/></svg>카카오톡 같은 앱 안의 브라우저에서는 안내 음성이 들리지 않을 수 있습니다. 오른쪽 위 <strong>⋮ → 다른 브라우저로 열기</strong>를 눌러 크롬이나 삼성 인터넷으로 열어 주세요.'
-        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.6" y="2.8" width="10.8" height="18.4" rx="2.4"/><path d="M10.6 18.4h2.8"/></svg>Inside an in-app browser (such as KakaoTalk) the spoken guidance may not play. Tap <strong>⋮ → Open in browser</strong> and choose Chrome or Samsung Internet.';
-    }
 
     $("map-img").alt = state.lang === "ko" ? "림프절 부위 지도" : "Map of the eight lymph sites";
     [["sv-l1a","상단전","Upper"],["sv-l1b","정수리","crown"],["sv-l2a","중단전","Middle"],["sv-l2b","가슴 중앙","chest centre"],
@@ -3605,11 +3604,6 @@
     if(booted) return;
     booted = true;
     loadSettings();
-
-    if(/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line/i.test(navigator.userAgent || "")){
-      const b = $("inapp");
-      b.classList.add("show");
-    }
 
     if("speechSynthesis" in window){
       loadVoices();

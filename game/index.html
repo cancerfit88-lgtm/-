@@ -415,6 +415,8 @@
       .res-score { font-size: 54px; }
     }
   </style>
+<link rel="stylesheet" href="/install-guide.css?v=1" />
+<script src="/install-guide.js?v=1" defer></script>
 </head>
 <body>
   <header>
@@ -478,6 +480,15 @@
         <button class="start-btn" id="start-btn">게임 시작하기</button>
         <p class="hint" id="menu-hint">⭐ 별 풍선을 맞히면 +30점이에요.</p>
         <p class="hint" id="menu-best">아직 기록이 없어요. 첫 기록을 세워 보세요!</p>
+
+        <div class="ig-card ig-game" data-ig-card
+             style="--ig-accent:#0F8A80;--ig-accent-l:#35C7AD;--ig-bg:#F4FBFF;--ig-line:#CFE7EE;--ig-sub:#3D5A63;margin:14px 0 0;padding:12px 12px 14px;border-radius:18px">
+          <b class="ig-card-t">📲 홈 화면에 두고 하루 한 판</b>
+          <span class="ig-card-s">아이콘 한 번이면 바로 시작해요.</span>
+          <button type="button" class="ig-btn" data-ig-install>📲 홈 화면에 설치하는 방법</button>
+          <button type="button" class="ig-mini" data-ig-help hidden>설치 방법 자세히 보기</button>
+          <p class="ig-msg" data-ig-msg></p>
+        </div>
       </div>
 
       <div class="card hidden" id="card-result">

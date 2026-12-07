@@ -1,0 +1,371 @@
+/* ============================================================
+   drena.co.kr 공용 — 카카오톡 안내 배너 · 홈 화면(설치형 앱) 안내
+   앱 3종(림프·선 리셋 / 모바일 명함 / 풍선 게임)이 함께 씁니다.
+   각 앱의 기존 스타일과 부딪히지 않도록 모든 클래스에 ig- 접두사를 씁니다.
+   ============================================================ */
+
+/* 홈 화면 앱으로 이미 실행 중이거나, 카카오톡 등 앱 안 브라우저일 때 카드 숨김 */
+html.ig-standalone [data-ig-card],
+html.ig-inapp [data-ig-card] { display: none !important; }
+
+/* ---------- 1. 안내 배너 ---------- */
+.ig-banner{
+  position: sticky;
+  top: 0;
+  z-index: 9000;
+  flex: 0 0 auto;
+  margin: 0;
+  background: #FFF3D6;
+  border-bottom: 2px solid #E7B54A;
+  box-shadow: 0 6px 18px rgba(90,60,0,.12);
+  color: #4A2F00;
+  text-align: left;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+    'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  animation: ig-drop .22s ease-out;
+}
+@keyframes ig-drop{
+  from { transform: translateY(-8px); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+.ig-banner-in{
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 12px 16px 14px;
+  padding-top: calc(12px + env(safe-area-inset-top));
+}
+.ig-banner-head{ display: flex; align-items: flex-start; gap: 8px; }
+.ig-banner-title{
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -.02em;
+  color: #3D2400;
+  word-break: keep-all;
+}
+.ig-banner-close{
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  margin: -6px -8px 0 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(90,60,0,.09);
+  color: #5A4406;
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 40px;
+  text-align: center;
+  cursor: pointer;
+}
+.ig-banner-close:active{ background: rgba(90,60,0,.18); }
+.ig-banner-lead{
+  margin: 6px 0 10px;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #5A4406;
+  word-break: keep-all;
+}
+.ig-steps{ display: flex; flex-direction: column; gap: 8px; }
+.ig-step{
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 11px;
+  border: 1px solid #F0D9A2;
+  border-radius: 12px;
+  background: #FFFFFF;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #33291A;
+  word-break: keep-all;
+}
+.ig-step > span:last-child{ flex: 1 1 auto; min-width: 0; }
+.ig-step b{ font-weight: 800; color: #3D2400; }
+.ig-os{
+  flex: 0 0 auto;
+  padding-top: 1px;
+  font-size: 14.5px;
+  font-weight: 900;
+  color: #8A6013;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+.ig-kbd{
+  display: inline-block;
+  min-width: 24px;
+  padding: 0 6px;
+  border-radius: 7px;
+  background: #3D2400;
+  color: #FFF3D6;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.5;
+  text-align: center;
+  vertical-align: 1px;
+}
+
+/* ---------- 2. 홈 화면 설치 카드 ---------- */
+.ig-card{
+  --ig-accent: #8A6106;
+  --ig-accent-l: #B8860B;
+  --ig-bg: #FFFDF6;
+  --ig-line: #EADFCC;
+  --ig-ink: #1D1A14;
+  --ig-sub: #574C3C;
+  display: block;
+  margin: 16px 0;
+  padding: 15px 16px 16px;
+  border: 1px solid var(--ig-line);
+  border-radius: 16px;
+  background: var(--ig-bg);
+  color: var(--ig-ink);
+  text-align: center;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+    'Noto Sans KR', 'Malgun Gothic', sans-serif;
+}
+.ig-card-t{
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -.02em;
+  color: var(--ig-ink);
+  word-break: keep-all;
+}
+.ig-card-s{
+  display: block;
+  margin-top: 3px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--ig-sub);
+  word-break: keep-all;
+}
+.ig-btn{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 11px;
+  padding: 13px 14px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(180deg, var(--ig-accent-l), var(--ig-accent));
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(90,60,0,.22);
+  cursor: pointer;
+  word-break: keep-all;
+}
+.ig-btn:active{ transform: translateY(1px); box-shadow: 0 2px 6px rgba(90,60,0,.22); }
+.ig-mini{
+  display: inline-block;
+  margin-top: 9px;
+  padding: 4px 6px;
+  border: none;
+  background: none;
+  color: var(--ig-sub);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.ig-mini[hidden]{ display: none; }
+.ig-msg{
+  display: none;
+  margin: 9px 0 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #0A6B63;
+}
+.ig-msg.on{ display: block; }
+
+/* ---------- 3. 설치 방법 안내 창 ---------- */
+.ig-modal{
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  background: rgba(24,18,6,.58);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+.ig-modal[hidden]{ display: none; }
+.ig-dialog{
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 22px 18px calc(18px + env(safe-area-inset-bottom));
+  border-radius: 22px;
+  background: #FFFEF9;
+  box-shadow: 0 24px 60px rgba(0,0,0,.32);
+  color: #1D1A14;
+  text-align: left;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+    'Noto Sans KR', 'Malgun Gothic', sans-serif;
+}
+.ig-dialog h2{
+  margin: 0 36px 6px 0;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.4;
+  letter-spacing: -.03em;
+  color: #2A2114;
+  word-break: keep-all;
+}
+.ig-dialog .ig-lead{
+  margin: 0 0 14px;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.65;
+  color: #4A4232;
+  word-break: keep-all;
+}
+.ig-x{
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #F1E9D8;
+  color: #5A4A2A;
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 44px;
+  text-align: center;
+  cursor: pointer;
+}
+.ig-plat{
+  margin: 0 0 11px;
+  padding: 13px 13px 14px;
+  border: 2px solid #EADFCC;
+  border-radius: 16px;
+  background: #FFFFFF;
+}
+.ig-plat[data-os="iphone"]{ border-color: #E0E4EC; }
+.ig-plat-head{
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+.ig-plat-name{
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: -.02em;
+  color: #2A2114;
+}
+.ig-now{
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #0F8A80;
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+.ig-plat ol{
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: igstep;
+}
+.ig-plat li{
+  position: relative;
+  margin: 0 0 9px;
+  padding-left: 33px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #33291A;
+  word-break: keep-all;
+}
+.ig-plat li:last-child{ margin-bottom: 0; }
+.ig-plat li::before{
+  counter-increment: igstep;
+  content: counter(igstep);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #F3E4C2;
+  color: #7A4E00;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 24px;
+  text-align: center;
+}
+.ig-plat b{ font-weight: 800; color: #2A2114; }
+.ig-plat .ig-kbd{ background: #3D2400; color: #FFF3D6; }
+.ig-note{
+  margin: 9px 0 0;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #FFF6E0;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: #7A4E00;
+  word-break: keep-all;
+}
+.ig-ok{
+  display: block;
+  width: 100%;
+  min-height: 54px;
+  margin-top: 4px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #B8860B, #8A6106);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  cursor: pointer;
+}
+.ig-ok:active{ transform: translateY(1px); }
+
+/* 작은 화면에서 글자가 넘치지 않도록 */
+@media (max-width: 360px){
+  .ig-banner-title{ font-size: 17px; }
+  .ig-step{ font-size: 15px; }
+  .ig-dialog h2{ font-size: 20px; }
+  .ig-plat li{ font-size: 15.5px; }
+}
+
+/* 인쇄할 때는 안내 배너·설치 카드를 넣지 않습니다 */
+@media print{
+  .ig-banner, [data-ig-card], .ig-modal{ display: none !important; }
+}
