@@ -2117,7 +2117,7 @@
      ========================================================= */
   const VOICE_TRACK = {
     "01":46.40, "02":68.80, "03":35.40, "04":101.10, "05":77.30, "06":115.30,
-    "07":63.10, "08":77.50, "09":105.10, "10":35.10, "11":117.60, "12":36.40,
+    "07":63.10, "08":77.50, "09":105.10, "10":35.10, "11":117.30, "12":36.40,
     "13":56.00, "14":45.70, "15":22.10, "16":47.33
   };
   /* 2026-12-07 재녹음(v3) — 박사님이 대본을 읽으며 실제로 동작해 가며 녹음했습니다.
@@ -2764,7 +2764,7 @@
     });
 
     /* ③ 여덟 부위 전신 쓰다듬기 (트랙 10) */
-    steps.push(stepOf({dur:vDur("10"), kicker:c.kSweep, site:c.sweepSite,
+    steps.push(stepOf({dur:Math.round((VOICE_TRACK["10"] + 0.15) * 10) / 10, kicker:c.kSweep, site:c.sweepSite,
       count:0, caption:c.sweepCap, speech:[], group:"sweep", aud:[{t:0, id:"10"}]}));
 
     /* ④ 얼굴 톡톡 · 흉선 · 단전에 온기 (트랙 11) */
@@ -2773,10 +2773,10 @@
       fig:9, figAlt:"이마·눈가·눈아래·인중·입가·턱선을 톡톡 두드리는 지점"}));
 
     /* ⑤ 비우기 마무리 훅 (트랙 12) — 말이 끝나면 깊은 싱잉볼이 한 번, 온몸으로 퍼집니다 */
-    steps.push(stepOf({dur:Math.max(12, Math.round((VOICE_TRACK["12"] + 5) * 10) / 10),
+    steps.push(stepOf({dur:Math.round((VOICE_TRACK["12"] + 14) * 10) / 10,
       kicker:c.closeSite, site:c.closeAll, count:0, caption:c.lymphClose, speech:[],
       group:"close", aud:[{t:0, id:"12"}],
-      bellEnd:Math.round((VOICE_TRACK["12"] + 1.2) * 10) / 10, bellDeep:true}));
+      bellEnd:Math.round((VOICE_TRACK["12"] + 0.2) * 10) / 10, bellDeep:true}));
 
     return steps;
   }
@@ -2957,7 +2957,7 @@
       if(e >= bellAt){
         session.bell2 = true;
         if(s.bellDeep){
-          if(session.mode === "fifteen") playMusic("end", 2.0); else playDeepBowl();
+          if(session.mode === "fifteen") playMusic("end", 1.2); else playDeepBowl();
         } else playBell(1);
       }
     }
@@ -3223,7 +3223,7 @@
     stopSpeaking();
     stopVoice();
     stopMusic("start", 1.2);
-    stopMusic("end", 3.0);
+    stopMusic("end", 6.0);
     stopBGM();
     releaseWakeLock();
 
