@@ -1412,7 +1412,7 @@
         ["lang","voice","bell","bgm","beat","rate","pitch","danMin","danMode","lymphMin"].forEach(k=>{
           if(s[k] !== undefined) state[k] = s[k];
         });
-        /* 「남자 성우」 모드는 없앴습니다 — 예전에 골라 두었으면 박사님 목소리로 돌아옵니다 */
+        /* 예전 설정에 남아 있던 다른 모드 값은 박사님 목소리(guide)로 복구합니다 */
         if(state.danMode === "male") state.danMode = "guide";
         if(s.voiceURI && typeof s.voiceURI === "object"){
           state.voiceURI.ko = s.voiceURI.ko || "";
