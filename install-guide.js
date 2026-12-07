@@ -64,7 +64,10 @@
       cancelled: '설치를 취소하셨어요. 다시 하시려면 버튼을 한 번 더 눌러 주세요.',
       installed: '홈 화면에 설치했어요. 이제 아이콘을 눌러 바로 열 수 있어요.',
       cardTitle: '📲 홈 화면에 두고 쓰세요',
-      cardSub: '아이콘 한 번이면 바로 열려요. 한 번만 설치해 두세요.'
+      cardSub: '아이콘 한 번이면 바로 열려요. 한 번만 설치해 두세요.',
+      btnCopy: '🔗 링크 복사',
+      copyOk: '복사했어요. 카톡·문자에 붙여넣으면 바로 전달돼요.',
+      copyFail: '주소창의 주소를 길게 눌러 복사해 주세요.'
     },
     en: {
       kakaoTitle: '📱 You can’t add this to the Home Screen inside KakaoTalk',
@@ -92,7 +95,10 @@
       cancelled: 'Installation was cancelled. Tap the button again whenever you like.',
       installed: 'Added to your Home Screen. Tap the icon to open it.',
       cardTitle: '📲 Keep this on your Home Screen',
-      cardSub: 'One tap on the icon opens it. Set it up just once.'
+      cardSub: 'One tap on the icon opens it. Set it up just once.',
+      btnCopy: '🔗 Copy link',
+      copyOk: 'Copied. Paste it into KakaoTalk or a message to send it.',
+      copyFail: 'Press and hold the address bar to copy the link.'
     }
   };
 
@@ -182,6 +188,9 @@
     });
     document.querySelectorAll('[data-ig-help]').forEach(function (b) {
       b.hidden = !deferred;
+    });
+    document.querySelectorAll('[data-ig-copy]').forEach(function (b) {
+      b.innerHTML = t('btnCopy');
     });
   }
 
@@ -289,8 +298,45 @@
     }
     if (target.closest('[data-ig-help]')) {
       openModal();
+      return;
+    }
+    if (target.closest('[data-ig-copy]')) {
+      copyLink(target.closest('[data-ig-card]'));
     }
   });
+
+  /* ---------- 링크 복사 ---------- */
+  function copyLink(card) {
+    var url = location.origin + location.pathname;
+    var done = function (ok) {
+      var m = card ? card.querySelector('[data-ig-msg]') : null;
+      if (m) {
+        m.textContent = t(ok ? 'copyOk' : 'copyFail');
+        m.classList.add('on');
+      }
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { done(true); }, function () { legacyCopy(url, done); });
+        return;
+      }
+    } catch (e) {}
+    legacyCopy(url, done);
+  }
+  function legacyCopy(url, done) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      done(ok);
+    } catch (e) { done(false); }
+  }
 
   /* ---------- 언어 전환(림프 앱) ---------- */
   if (i18n) {
