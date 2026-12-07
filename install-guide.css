@@ -356,7 +356,7 @@ html.ig-inapp [data-ig-card] { display: none !important; }
   text-align: center;
 }
 .ig-plat b{ font-weight: 800; color: #2A2114; }
-.ig-plat .ig-kbd{ background: #3D2400; color: #FFF3D6; }
+.ig-plat .ig-kbd{ background-color: #3D2400; color: #FFF3D6; }
 .ig-note{
   margin: 9px 0 0;
   padding: 9px 11px;
