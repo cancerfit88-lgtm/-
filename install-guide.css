@@ -99,17 +99,45 @@ html.ig-inapp [data-ig-card] { display: none !important; }
 }
 .ig-kbd{
   display: inline-block;
+  box-sizing: border-box;
   min-width: 24px;
-  padding: 0 6px;
+  height: 24px;
+  padding: 0 7px;
   border-radius: 7px;
   background: #3D2400;
   color: #FFF3D6;
   font-size: 15px;
   font-weight: 800;
-  line-height: 1.5;
+  line-height: 22px;
   text-align: center;
-  vertical-align: 1px;
+  vertical-align: -2px;
 }
+/* ⋮ · ⋯ 은 기기 글꼴에 없을 때가 있어 직접 그립니다(글자는 화면에서만 감춥니다) */
+.ig-kbd.ig-dots,
+.ig-kbd.ig-dots-h{
+  width: 26px;
+  min-width: 26px;
+  padding: 0;
+  color: transparent;
+  font-size: 0;
+  line-height: 0;
+  letter-spacing: 0;
+  background-repeat: no-repeat;
+}
+.ig-kbd.ig-dots{
+  background-image:
+    radial-gradient(circle at 50% 29%, #FFF3D6 1.8px, transparent 2.1px),
+    radial-gradient(circle at 50% 50%, #FFF3D6 1.8px, transparent 2.1px),
+    radial-gradient(circle at 50% 71%, #FFF3D6 1.8px, transparent 2.1px);
+}
+.ig-kbd.ig-dots-h{
+  background-image:
+    radial-gradient(circle at 29% 50%, #FFF3D6 1.8px, transparent 2.1px),
+    radial-gradient(circle at 50% 50%, #FFF3D6 1.8px, transparent 2.1px),
+    radial-gradient(circle at 71% 50%, #FFF3D6 1.8px, transparent 2.1px);
+}
+.ig-plat .ig-kbd.ig-dots,
+.ig-plat .ig-kbd.ig-dots-h{ background-color: #3D2400; }
 
 /* ---------- 2. 홈 화면 설치 카드 ---------- */
 .ig-card{
