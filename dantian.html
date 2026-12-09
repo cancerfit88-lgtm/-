@@ -129,6 +129,9 @@
   .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chip{padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);background:#FFFFFF;color:var(--ink2);font-size:15px;font-weight:500;line-height:1.4}
   .chip.on{background:var(--cream);border-color:var(--gold-l);color:var(--gold-d);font-weight:700}
+  /* 설명 듣기 — 지금 울리고 있는 항목은 한눈에 보이게 */
+  #acc-guide .chip[data-note]{transition:background .15s,border-color .15s,color .15s}
+  #acc-guide .chip.speaking{background:var(--sage-l);border-color:var(--sage);color:var(--sage-d);font-weight:800;box-shadow:0 0 0 2px rgba(78,110,88,.12)}
 
   .entrybtn{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:12px;width:100%;margin-top:11px;padding:14px 16px;border-radius:16px;border:1px solid var(--sand);background:var(--cream-l);text-align:left}
   .entrybtn .ei{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--cream);border:1px solid var(--sand);color:var(--gold-d);line-height:0}
@@ -1621,6 +1624,35 @@
     });
   }
 
+  /* 설명 듣기 — 어느 항목이 지금 울리고 있는지 버튼에 그대로 보이고,
+     같은 버튼을 다시 누르면 곧바로 끕니다. */
+  let activeNoteKey = null;
+  const NOTE_NAMES = {
+    clear:{ko:"비우기", en:"Clearing"},
+    fill:{ko:"채우기", en:"Filling"},
+    effect:{ko:"기대 효과", en:"Benefits"},
+    caution:{ko:"주의할 점", en:"Cautions"}
+  };
+  function noteLabel(key, playing){
+    const n = NOTE_NAMES[key] || {ko:key, en:key};
+    const name = state.lang === "ko" ? n.ko : n.en;
+    if(!playing) return "▶ " + name;
+    return "■ " + (state.lang === "ko" ? "정지 · " : "Stop · ") + name;
+  }
+  function paintNoteButtons(){
+    const box = $("acc-guide");
+    if(!box) return;
+    const btns = box.querySelectorAll("button[data-note]");
+    for(let i = 0; i < btns.length; i++){
+      const key = btns[i].getAttribute("data-note");
+      const on = (activeNoteKey === key);
+      btns[i].classList.toggle("on", on);
+      btns[i].classList.toggle("speaking", on);
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+      btns[i].textContent = noteLabel(key, on);
+    }
+  }
+
   function renderGuide(){
     const box = $("acc-guide");
     if(!box) return;
@@ -1631,25 +1663,55 @@
     });
     html += '<div class="g-item"><div class="g-name">' + c.listen + '</div>' +
             '<div class="chips" style="margin-top:10px">' +
-            '<button class="chip" onclick="playNote(\'clear\')">' + (state.lang==="ko"?"▶ 비우기":"▶ Clearing") + '</button>' +
-            '<button class="chip" onclick="playNote(\'fill\')">' + (state.lang==="ko"?"▶ 채우기":"▶ Filling") + '</button>' +
-            '<button class="chip" onclick="playNote(\'effect\')">' + (state.lang==="ko"?"▶ 기대 효과":"▶ Benefits") + '</button>' +
-            '<button class="chip" onclick="playNote(\'caution\')">' + (state.lang==="ko"?"▶ 주의할 점":"▶ Cautions") + '</button>' +
+            '<button class="chip" data-note="clear" aria-pressed="false" onclick="playNote(\'clear\')">' + noteLabel("clear", false) + '</button>' +
+            '<button class="chip" data-note="fill" aria-pressed="false" onclick="playNote(\'fill\')">' + noteLabel("fill", false) + '</button>' +
+            '<button class="chip" data-note="effect" aria-pressed="false" onclick="playNote(\'effect\')">' + noteLabel("effect", false) + '</button>' +
+            '<button class="chip" data-note="caution" aria-pressed="false" onclick="playNote(\'caution\')">' + noteLabel("caution", false) + '</button>' +
             '</div></div>';
     box.innerHTML = html;
+    paintNoteButtons();
   }
 
   function toggleAcc(which){
     const body = $("acc-" + which);
     const btn = $("acc-" + which + "-btn");
     if(!body || !btn) return;
-    body.classList.toggle("open");
-    btn.classList.toggle("open");
+    const open = body.classList.toggle("open");
+    btn.classList.toggle("open", open);
+    /* 안내를 접으면 설명 듣기도 함께 끕니다 */
+    if(which === "guide" && !open) stopNote();
   }
 
   function playNote(key){
+    const script = C().scripts[key];
+    if(!script) return;
+    /* 같은 항목을 다시 누르면 끄기 */
+    if(activeNoteKey === key){ stopNote(); return; }
+    /* 음성 안내가 꺼져 있으면 아무 일도 일어나지 않으므로 이유를 알려 드립니다 */
+    if(!state.voice){
+      toast(state.lang === "ko"
+        ? "음성 안내가 꺼져 있습니다. 소리 설정에서 음성 안내를 켜 주세요."
+        : "Spoken guidance is off. Turn on Voice guidance in Sound settings.");
+      return;
+    }
+    if(!("speechSynthesis" in window)){ toast(C().noVoice); return; }
     unlockTTS(); ensureAudio();
-    speak(C().scripts[key]);
+    /* 다른 항목이 울리고 있으면 끊고 바로 그 항목으로 */
+    stopSpeaking();
+    activeNoteKey = key;
+    paintNoteButtons();
+    const started = speak(script, {force:true, onDone:function(){
+      if(activeNoteKey === key){ activeNoteKey = null; paintNoteButtons(); }
+    }});
+    if(!started){ activeNoteKey = null; paintNoteButtons(); }
+  }
+
+  /* 설명 듣기 끄기 — 버튼 상태와 소리를 함께 되돌립니다 */
+  function stopNote(){
+    if(activeNoteKey == null) return;
+    activeNoteKey = null;
+    stopSpeaking();
+    paintNoteButtons();
   }
 
   /* =========================================================
@@ -1795,6 +1857,8 @@
     cueLive = false;
     clearTimeout(chainTimer); chainTimer = null;
     clearTimeout(cueTimer); cueTimer = null;
+    /* 설명 듣기도 함께 멈췄다면 버튼을 원래대로 돌려놓습니다 */
+    if(activeNoteKey != null){ activeNoteKey = null; paintNoteButtons(); }
     if("speechSynthesis" in window){
       try{
         window.speechSynthesis.cancel();
@@ -1836,13 +1900,13 @@
     if(cueLive && !(opts && opts.force)){
       clearTimeout(cueTimer);
       cueTimer = setTimeout(()=> speak(text, opts), 400);
-      return;
+      return false;
     }
     cueLive = false;
-    if(!state.voice || !text || !("speechSynthesis" in window)) return;
+    if(!state.voice || !text || !("speechSynthesis" in window)) return false;
     const key = String(text).replace(/\s+/g, " ").slice(0, 90);
     const now = Date.now();
-    if(!(opts && opts.force) && key === lastCue && now - lastCueAt < 1500) return;
+    if(!(opts && opts.force) && key === lastCue && now - lastCueAt < 1500) return false;
     lastCue = key; lastCueAt = now;
 
     const my = ++seq;
@@ -1856,9 +1920,19 @@
     let i = 0;
     voiceUntil = performance.now() + Math.round(estSpeech(text) * 1000) + 250;
 
+    /* 이 줄이 다 읽혔을 때 — 부르는 쪽이 onDone으로 버튼 상태를 돌려놓을 수 있습니다 */
+    function endCue(){
+      noteCueDone(text);
+      cueLive = false;
+      duckBGM(false);
+      if(opts && typeof opts.onDone === "function"){
+        try{ opts.onDone(); }catch(e){}
+      }
+    }
+
     function next(){
       if(my !== seq) return;
-      if(i >= parts.length){ noteCueDone(text); cueLive = false; duckBGM(false); return; }
+      if(i >= parts.length){ endCue(); return; }
       const chunk = parts[i++];
       const u = new SpeechSynthesisUtterance(chunk);
       u.lang = state.lang === "ko" ? "ko-KR" : "en-US";
@@ -1873,7 +1947,7 @@
         if(done || my !== seq) return;
         done = true;
         clearTimeout(timer);
-        if(i >= parts.length){ noteCueDone(text); cueLive = false; duckBGM(false); return; }
+        if(i >= parts.length){ endCue(); return; }
         chainTimer = setTimeout(next, SPEECH_GAP_MS);
       };
       u.onend = advance;
@@ -1891,6 +1965,7 @@
       }, 60);
     }
     next();
+    return true;
   }
 
   function previewVoice(){
@@ -2532,6 +2607,8 @@
 
   function startSession(steps, mode, kick, opt){
     if(!steps.length) return;
+    /* 운동을 시작하면 설명 듣기는 먼저 거둡니다 */
+    stopNote();
     /* 싱잉볼만 모드는 말소리 0% — 음성 잠금 해제(무음 한 글자)도 부르지 않습니다 */
     if(!(mode === "dantian" && opt && opt.danMode === "bowl")) unlockTTS();
     ensureAudio(); unlockBowl();
