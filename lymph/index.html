@@ -1587,6 +1587,20 @@
     const src = (img.dataset && img.dataset.large) ? img.dataset.large : img.getAttribute("src");
     if(!src) return;
     big.src = src;
+    /* 지금 단계의 그림에 맞는 이름과 한 줄 설명 — 부위 그림이면 그 부위의 방향을,
+       얼굴 그림이면 얼굴 순서를 적습니다(전에는 어느 그림이든 FACE POINTS 로 나왔습니다) */
+    const ko = state.lang === "ko";
+    const cur = (session.active && session.steps[session.idx]) ? session.steps[session.idx] : null;
+    const large = (img.dataset && img.dataset.large) || "";
+    const isFace = /face-map/.test(large) || (cur && cur.fig === 9);
+    const kindEl = $("t-figkind"), noteEl = $("t-fignote");
+    if(kindEl) kindEl.textContent = isFace ? "FACE POINTS"
+      : (ko ? "림프절 위치와 방향" : "LYMPH NODE · POSITION AND DIRECTION");
+    if(noteEl) noteEl.textContent = isFace
+      ? (ko ? "이마 → 눈가 → 눈아래 → 인중 → 입가 → 턱선 순서로 톡톡, 흉선은 위아래로 가볍게 쓸어 줍니다."
+            : "Forehead → around the eyes → under the eyes → philtrum → mouth → jawline, tapping in that order; stroke the thymus lightly up and down.")
+      : ((cur && cur.caption) || (cur && cur.site) || "");
+    big.alt = (cur && cur.figAlt) || (cur && cur.site) || "림프절 그림";
     m.classList.remove("hidden");
     document.body.classList.add("modal-open");
   }
