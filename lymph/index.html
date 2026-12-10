@@ -15,10 +15,10 @@
 <meta name="apple-mobile-web-app-title" content="림프 · 선(禪) 리셋" />
 <link rel="canonical" href="https://drena.co.kr/lymph/" />
 <title>림프 · 선(禪) 리셋 · 하루 15분</title>
-<meta name="description" content="하루 15분, 배꼽 아래 단전에 숨 고르기 · 8부위 림프 비우기 · 전신 쓸기 · 온기 채우기 — 김진유 박사의 자기건강 웰니스 앱." />
+<meta name="description" content="하루 15분, 배꼽 아래 단전에 숨 고르기 · 8부위 림프절 순환 · 전신 쓰다듬기 · 단전주선 — 김진유 박사의 자기건강 웰니스 앱." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="림프 · 선(禪) 리셋 · 하루 15분" />
-<meta property="og:description" content="하루 15분 — 숨 고르기 · 8부위 림프 비우기 · 전신 쓸기 · 온기 채우기" />
+<meta property="og:description" content="하루 15분 — 숨 고르기 · 8부위 림프절 순환 · 전신 쓰다듬기 · 단전주선" />
 <meta property="og:url" content="https://drena.co.kr/lymph/" />
 <meta property="og:image" content="https://drena.co.kr/og-lymph.jpg?v=3" />
 <meta property="og:image:width" content="1200" />
@@ -27,7 +27,7 @@
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="림프 · 선(禪) 리셋 · 하루 15분" />
-<meta name="twitter:description" content="하루 15분 — 숨 고르기 · 8부위 림프 비우기 · 전신 쓸기 · 온기 채우기" />
+<meta name="twitter:description" content="하루 15분 — 숨 고르기 · 8부위 림프절 순환 · 전신 쓰다듬기 · 단전주선" />
 <meta name="twitter:image" content="https://drena.co.kr/og-lymph.jpg?v=3" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -294,20 +294,20 @@
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
   /* =========================================================
-     두 길, 두 빛깔 — 1 비우기(세이지) · 2 채우기(웜 골드)
+     두 길, 두 빛깔 — 1 림프절 순환(세이지) · 2 단전주선(웜 골드)
      ========================================================= */
   :root{
     --sage:#4E6E58; --sage-d:#3C5744; --sage-l:#EBF2EC; --sage-line:#CFDDD3;
     --warm:#8E6B23; --warm-d:#75581A; --warm-l:#F6EEDB; --warm-line:#E6D6AE;
   }
 
-  /* 1 비우기 · 림프 순환 — 세이지/올리브 그린 */
+  /* 1 림프절 순환 — 세이지/올리브 그린 */
   .duo-card.sage{border-color:var(--sage-line);box-shadow:0 10px 26px rgba(60,87,68,.13)}
   .duo-card.sage .duo-num{background:var(--sage-l);color:var(--sage-d)}
   .duo-card.sage .duo-time{background:var(--sage-l);border-color:var(--sage-line);color:var(--sage-d)}
   .duo-card.sage .duo-alt{background:none;border:none}
   .btn-sage{background:var(--sage);color:#FFFFFF;box-shadow:0 6px 16px rgba(60,87,68,.24)}
-  /* 2 채우기 · 단전주선 — 웜 골드 */
+  /* 2 단전주선 — 웜 골드 */
   .duo-card.reset{border-color:#CFE3EE;box-shadow:0 10px 26px rgba(47,126,168,.13)}
   .duo-card.reset .duo-num{background:#E4F0F7;color:#1F5F80}
   .duo-card.reset .duo-title{color:#1F5F80}
@@ -489,10 +489,10 @@
       <section class="duo-card sage" aria-labelledby="t-c1">
         <div class="duo-top">
           <span class="duo-num">1</span>
-          <span class="duo-title" id="t-c1">비우기 · 림프 순환</span>
+          <span class="duo-title" id="t-c1">림프절 순환</span>
           <span class="duo-time" id="t-c1t">15분</span>
         </div>
-        <div class="duo-sub" id="t-c1s">8부위 순환 · 전신 쓸기 · 온기 채우기</div>
+        <div class="duo-sub" id="t-c1s">8부위 순환 · 전신 쓰다듬기 · 얼굴·흉선</div>
         <button class="btn btn-sage duo-go" onclick="startFifteen()" id="t-start15">15분 시작하기</button>
         <button class="duo-alt" onclick="openLymph()" id="t-c1m">림프 지도 보기 ›</button>
         <div class="duo-last" id="c1-last"></div>
@@ -501,7 +501,7 @@
       <section class="duo-card warm" aria-labelledby="t-c2">
         <div class="duo-top">
           <span class="duo-num">2</span>
-          <span class="duo-title" id="t-c2">채우기 · 선(단전주선)</span>
+          <span class="duo-title" id="t-c2">단전주선</span>
         </div>
         <div class="duo-sub" id="t-c2s">내 숨 길이 그대로, 아랫배에 마음을 두기</div>
         <div class="chips duo-chips" id="min-chips"></div>
@@ -647,7 +647,7 @@
         <div class="mapcap" id="t-mapcap">1 쇄골 · 2 귀밑 · 3 목 옆선 · 4 겨드랑이 · 5 팔꿈치 · 6 복부 · 7 서혜부 · 8 무릎 뒤 오금</div>
       </div>
 
-      <div class="sec-note" style="margin:12px 0 0;text-align:center" id="t-lymtime">15분 코스 — 16트랙 녹음 그대로, 부위마다 35초~1분 55초</div>
+      <div class="sec-note" style="margin:12px 0 0;text-align:center" id="t-lymtime">15분 코스 — 17트랙 녹음 그대로, 부위마다 31초~1분 44초</div>
 
       <div style="margin-top:14px">
         <button class="btn btn-gold" onclick="startFifteen()" id="t-all8">15분 시작</button>
@@ -854,8 +854,8 @@
 
       <div class="field-label" style="margin-top:2px" id="t-check">오늘의 평가</div>
       <div class="kswitch" id="eval-kinds">
-        <button class="ks ks-lym on" data-kind="lymph" onclick="setEvalKind('lymph')" id="t-ksl">1 비우기 · 림프 순환</button>
-        <button class="ks ks-dan" data-kind="dan" onclick="setEvalKind('dan')" id="t-ksd">2 채우기 · 단전주선</button>
+        <button class="ks ks-lym on" data-kind="lymph" onclick="setEvalKind('lymph')" id="t-ksl">1 림프절 순환</button>
+        <button class="ks ks-dan" data-kind="dan" onclick="setEvalKind('dan')" id="t-ksd">2 단전주선</button>
       </div>
       <div class="ev-note" id="t-evhint">오늘 한 쪽만 골라 기록합니다. 두 쪽 다 했다면 하나씩 따로 남길 수 있습니다.</div>
       <div class="ck-lab leaf" id="t-ckhint">림프 순환 평가</div>
@@ -919,10 +919,10 @@
     "t-brandsub": {ko:"붓기와 피로를 비우고, 마음에 고요를 채웁니다", en:"Clear the heaviness, and fill the mind with quiet"},
     "t-hero1":    {ko:"오늘도 몸의 강물을 맑게", en:"Let the river of the body run clear"},
     "t-hero2":    {ko:"하루 15분, 한 번이면 충분합니다.", en:"Fifteen minutes a day is enough — once."},
-    "t-c1":       {ko:"비우기 · 림프 순환", en:"Empty · lymph flow"},
+    "t-c1":       {ko:"림프절 순환", en:"Lymphatic clearing"},
     "t-c1t":      {ko:"15분", en:"15 min"},
-    "t-c1s":      {ko:"8부위 순환 · 전신 쓸기 · 온기 채우기", en:"eight sites · full sweep · gathering warmth"},
-    "t-c2":       {ko:"채우기 · 선(단전주선)", en:"Fill · Seon (dantian sitting)"},
+    "t-c1s":      {ko:"8부위 순환 · 전신 쓰다듬기 · 얼굴·흉선", en:"eight sites · full sweep · face and thymus"},
+    "t-c2":       {ko:"단전주선", en:"Dantian sitting"},
     "t-c2t":      {ko:"5 · 10 · 20분", en:"5 · 10 · 20 min"},
     "t-c2go":     {ko:"바로 시작하기", en:"Begin now"},
     "t-c2s":      {ko:"내 숨 길이 그대로, 아랫배에 마음을 두기", en:"your own breath as it is, the mind resting in the lower belly"},
@@ -951,7 +951,7 @@
     "t-lymph":    {ko:"비우고 · 림프절 순환", en:"Empty · lymphatic clearing"},
     "t-lymphnote":{ko:"1 쇄골에서 8 오금까지, 한 부위 스무 번 이상, 내 몸이 편안한 만큼. 말단에서 중심으로 가볍게 쓸어 비웁니다.", en:"From the collarbone to behind the knee — twenty strokes or more at each site, as many as feel comfortable, always from the edge toward the centre."},
     "t-mapcap":   {ko:"1 쇄골 · 2 귀밑 · 3 목 옆선 · 4 겨드랑이 · 5 팔꿈치 · 6 복부 · 7 서혜부 · 8 무릎 뒤 오금", en:"1 collarbone · 2 under the ear · 3 side of the neck · 4 armpit · 5 elbow · 6 abdomen · 7 groin · 8 behind the knee"},
-    "t-lymtime":  {ko:"15분 코스 — 16트랙 녹음 그대로, 부위마다 35초~1분 55초", en:"The 15-minute course — the sixteen recorded tracks as they are, 35 seconds to 1 min 55 s a site"},
+    "t-lymtime":  {ko:"15분 코스 — 17트랙 녹음 그대로, 부위마다 31초~1분 44초", en:"The 15-minute course — the seventeen recorded tracks as they are, 31 seconds to 1 min 44 s a site"},
     "t-all8":     {ko:"15분 시작", en:"Start the 15 minutes"},
     "t-prev":     {ko:"‹ 이전", en:"‹ Back"},
     "t-restart":  {ko:"⟲ 처음부터", en:"⟲ Restart"},
@@ -963,8 +963,8 @@
     "t-lightmap": {ko:"림프 지도 보기", en:"Open the lymph map"},
     "t-lighthome":{ko:"홈으로", en:"Home"},
     "t-check":    {ko:"오늘의 평가", en:"Today's check-in"},
-    "t-ksl":      {ko:"1 비우기 · 림프", en:"1 Empty · lymph"},
-    "t-ksd":      {ko:"2 채우기 · 단전주선", en:"2 Fill · dantian"},
+    "t-ksl":      {ko:"1 림프절 순환", en:"1 Lymphatic clearing"},
+    "t-ksd":      {ko:"2 단전주선", en:"2 Dantian sitting"},
     "t-homeback": {ko:"← 홈으로 돌아가기", en:"← Back home"},
     "t-postclose":{ko:"닫기", en:"Close"},
     "t-poststart":{ko:"이대로 시작하기", en:"Begin like this"},
@@ -997,7 +997,7 @@
     "t-nosave":   {ko:"저장하지 않고 나가기", en:"Leave without saving"},
     "t-again":    {ko:"한 번 더 하기", en:"One more round"},
     "t-chart":    {ko:"최근 7회 · 감각일기", en:"Last seven entries · the sense journal"},
-    "t-legend":   {ko:"<span><i class=\"leaf\"></i>1 비우기 · 림프 순환</span><span><i class=\"gold\"></i>2 채우기 · 단전주선</span>", en:"<span><i class=\"leaf\"></i>1 Empty · lymph</span><span><i class=\"gold\"></i>2 Fill · dantian</span>"},
+    "t-legend":   {ko:"<span><i class=\"leaf\"></i>1 림프절 순환</span><span><i class=\"gold\"></i>2 단전주선</span>", en:"<span><i class=\"leaf\"></i>1 Lymphatic clearing</span><span><i class=\"gold\"></i>2 Dantian sitting</span>"},
     "t-journal":  {ko:"감각일기", en:"Sense journal"},
     "t-copy":     {ko:"전체 복사", en:"Copy all"},
     "t-navhome":  {ko:"림프·선", en:"Reset"},
@@ -1005,7 +1005,7 @@
     "t-effect":   {ko:"막힌 8곳의 림프길을 열어, 붓기·만성 염증·피로의 길을 비웁니다.", en:"Open the eight blocked lymphatic paths — the way out for swelling, chronic inflammation and fatigue."},
     "t-c1m":      {ko:"림프 지도 보기 ›", en:"lymph map ›"},
     "t-start15":  {ko:"15분 시작하기", en:"Start the 15 minutes"},
-    "t-starthint":{ko:"한 번 누르면 시작부터 전신 쓰다듬기·온기 채우기·마무리까지 15분이 이어집니다.", en:"One tap carries you from the opening through the full sweep, the warmth and the closing — 15 minutes."},
+    "t-starthint":{ko:"한 번 누르면 시작부터 여덟 부위 · 전신 쓰다듬기 · 얼굴·흉선 · 마무리까지 15분이 이어집니다.", en:"One tap carries you from the opening through the full sweep, the warmth and the closing — 15 minutes."},
     "t-after":    {ko:"오늘 한 번 하고 나면", en:"After one round today"},
     "t-afterbody":{ko:"<ul> <li>붓기와 무거움이 덜해지고, 손발이 따뜻해집니다.</li> <li>어깨·목이 풀리고 호흡이 한결 깊어집니다.</li> <li>머리가 맑아지고 마음이 가라앉습니다.</li> <li>매일 같은 시간에 하면 잠이 깊어지는 데 도움이 됩니다.</li> </ul>", en:"<ul><li>Swelling and heaviness ease, and the hands and feet grow warm.</li><li>Shoulders and neck let go, and the breath deepens.</li><li>The head clears and the mind settles.</li><li>Done at the same time each day, it helps sleep come deeper.</li></ul>"},
     "t-research": {ko:"매일 15분, 이 앱을 꾸준히 쓰는 과학적 근거 — 림프절 순환", en:"Scientific basis for daily 15-min use — Lymph node circulation"},
@@ -1020,9 +1020,9 @@
   const CONTENT = {
     ko:{
       appName:"림프 · 선(禪) 리셋",
-      fifteenTitle:"하루 15분 · 비우고 채우고",
-      dantianTitle:"채우고 · 단전주선",
-      lymphTitle:"비우고 · 림프절 순환",
+      fifteenTitle:"하루 15분 · 림프절 순환",
+      dantianTitle:"단전주선",
+      lymphTitle:"림프절 순환",
       lymphKind:"하루 15분 순환",
       lymphSite:"림프절 순환",
       lymphSub:"1 쇄골에서 8 오금까지, 한 부위 스무 번 이상, 내 몸이 편안한 만큼. 말단에서 중심으로 가볍게 쓸어 비웁니다.",
@@ -1065,16 +1065,29 @@
       restKind:"숨 고르기",
       restCap:"팔을 내려놓고 숨 고르기",
       ordinals:["첫 번째","두 번째","세 번째","네 번째","다섯 번째","여섯 번째","일곱 번째","여덟 번째"],
+      /* v5 대본의 단계 자막 — 녹음이 끝난 뒤에도 화면에 남는 한두 줄 */
+      v5Cap1:"가벼운 실내복으로 — 두꺼운 겉옷은 벗고, 어깨 힘을 툭 빼고 숨 한 번",
+      v5AreaCaps:[
+        "쇄골 위 우묵한 곳 → 목 중앙 · 쇄골 아래는 바깥에서 안쪽",
+        "귀밑 → 턱선 → 쇄골 쪽으로 살살",
+        "귀밑에서 목 옆선을 따라 쇄골까지",
+        "왼팔 올려 겨드랑이 바깥 → 가슴 쪽 (수술 부위는 덮기만)",
+        "왼팔 심장 높이 → 손등·팔꿈치 → 겨드랑이·쇄골",
+        "배꼽 둘레 시계 방향 (식후엔 손바닥만 얹어 온기)",
+        "사타구니 바깥 → 안쪽 · 엉덩이와 허리도 가볍게",
+        "앉거나 선 자세는 상체 숙여 · 누우면 한 발씩 들기"
+      ],
+      v5Cap10:"가슴에서 팔 · 배 · 허리 · 다리 끝까지 — \u201c내 몸을 사랑해\u201d",
       lymphClose:"오늘도 몸의 강물이 맑게 열렸습니다. 가볍고 편안한 하루 보내세요.",
       singleIntro:"한 부위만 골라 하겠습니다. 손바닥을 따뜻하게 비벼, 그 온기로 스무 번 이상 가볍게. 시작합니다.",
       singleIntroCap:"한 부위만, 스무 번 이상 가볍게.",
       singleClose:"한 부위를 가볍게 마쳤습니다. 수고하셨습니다.",
       closeSite:"마무리",
       closeAll:"여덟 부위 완료",
-      kLymph:"비우기",
-      kDan:"채우기",
+      kLymph:"림프절 순환",
+      kDan:"단전주선",
       kGather:"숨 고르기",
-      kFill:"온기 채우기",
+      kFill:"얼굴 · 흉선",
       kBridge:"이어서",
       countUnit:"회",
       minutes:[{v:15,l:"15분 · 스무 번 이상",strokes:20}],
@@ -1100,7 +1113,7 @@
         {say:"무릎 뒤 오금", title:"무릎 뒤 오금 림프절 순환", name:"무릎 뒤 오금(위중)", pos:"무릎 뒤 오금 주름 한가운데", dir:"오금 → 허벅지 → 서혜부", hand:"양손 동시에 · 손바닥 (+톡톡)",
          text:"몸을 천천히 숙여서, 양손으로 동시에 양쪽 무릎 뒤 오금을 감싸 쥐고, 아래에서 위로 부드럽게 쓸어 올립니다. 가볍게 톡톡 두드려 주셔도 좋습니다. 20번 이상 여유 있게 순환합니다."}
       ],
-      danTitle:"채우기 · 단전주선",
+      danTitle:"단전주선",
       danKind:"단전주선 · 集中禪",
       danSub:"숨은 그대로 두고, 마음을 배꼽 아래 하단전에 내려놓습니다.",
       danPosture:[
@@ -1136,7 +1149,7 @@
       evalHint:"오늘 한 쪽만 골라 기록합니다. 두 쪽 다 했다면 하나씩 따로 남길 수 있습니다.",
       evalTitleOf:{lymph:"림프 순환 평가", dan:"단전주선 평가"},
       danMinutes:[{v:5,l:"5분"},{v:10,l:"10분"},{v:20,l:"20분"}],
-      cmbTitle:"하루 15분 · 비우고 채우고",
+      cmbTitle:"하루 15분 · 림프절 순환",
       complete:"",
       doneTitle:"오늘의 순환을 마쳤습니다",
       evalTitle:"주관적 평가",
@@ -1146,12 +1159,12 @@
       guideTitle:"안내와 요령",
       guide:[
         {n:"1 · 숨 고르기 (아랫배·단전)", t:"시작하면 먼저 아랫배 단전에 마음을 모으고, 편안하게 몸과 마음을 이완하며 숨을 고릅니다. 두 손바닥을 비벼 따뜻해진 온기로 여덟 곳의 림프절을 스무 번 이상 부드럽게 순환합니다. 서서, 앉아서, 누워서 어느 자세든 좋습니다."},
-        {n:"2 · 비우기, 여덟 부위", t:"1 쇄골 — 한쪽씩. 오른손 검지·중지로 왼쪽 쇄골 위 우묵한 곳을 목 중앙 쪽으로 모으고, 쇄골 아래는 바깥에서 안쪽으로. 이어 왼손으로 오른쪽.\n\n2 귀밑 — 양손 끝으로 귀 밑과 턱 아래에서 목선 따라 아래로.\n\n3 목 옆선 — 한쪽씩. 오른손바닥으로 왼쪽 귀밑에서 쇄골까지, 이어 왼손바닥으로 오른쪽.\n\n4 겨드랑이 — 한쪽씩. 왼팔을 머리 위에 얹고 오른손으로 바깥에서 가슴 중앙으로, 톡톡. 수술·림프절 치료를 받으신 분은 두드리지 말고 덮기만.\n\n5 팔꿈치 — 왼팔을 심장 높이로 들고 손등에서 팔꿈치·어깨를 지나 쇄골로.\n\n6 복부 — 두 손 겹쳐, 따뜻한 두 손의 온기로, 시계 방향.\n\n7 서혜부 — 양손 동시에, 바깥에서 안쪽 중심으로 쓸거나 손날로 톡톡. 엉덩이·허리도 가볍게.\n\n8 오금 — 앉거나 서 있으면 상체를 살짝 숙이고, 누워 있으면 무릎을 세운 채 양손으로 오금을 감싸 쥐고 위로 쓸어 올리기.\n\n부위마다 스무 번 이상, 내 몸이 편안한 만큼. 언제나 말단에서 중심으로. 겨드랑이를 먼저 열어 두고 팔꿈치·팔을 쓸어 올리는 순서입니다."},
+        {n:"2 · 림프절 순환, 여덟 부위", t:"1 쇄골 — 한쪽씩. 오른손 검지·중지로 왼쪽 쇄골 위 우묵한 곳을 목 중앙 쪽으로 모으고, 쇄골 아래는 바깥에서 안쪽으로. 이어 왼손으로 오른쪽.\n\n2 귀밑 — 양손 끝으로 귀 밑과 턱 아래에서 목선 따라 아래로.\n\n3 목 옆선 — 한쪽씩. 오른손바닥으로 왼쪽 귀밑에서 쇄골까지, 이어 왼손바닥으로 오른쪽.\n\n4 겨드랑이 — 한쪽씩. 왼팔을 머리 위에 얹고 오른손으로 바깥에서 가슴 중앙으로, 톡톡. 수술·림프절 치료를 받으신 분은 두드리지 말고 덮기만.\n\n5 팔꿈치 — 왼팔을 심장 높이로 들고 손등에서 팔꿈치·어깨를 지나 쇄골로.\n\n6 복부 — 두 손 겹쳐, 따뜻한 두 손의 온기로, 시계 방향.\n\n7 서혜부 — 양손 동시에, 바깥에서 안쪽 중심으로 쓸거나 손날로 톡톡. 엉덩이·허리도 가볍게.\n\n8 오금 — 앉거나 서 있으면 상체를 살짝 숙여 손바닥으로 오금을 감싸고, 누워 있으면 한 발씩 가볍게 들어 올려 오금에서 엉덩이·사타구니 쪽으로 쓸어 올리기. 이어 발목 펌프로 발끝을 몸쪽으로 당겼다 밀어 내기를 10초, 발목을 안팎으로 돌리고 다리를 툭툭 털어 정리.\n\n부위마다 스무 번 이상, 내 몸이 편안한 만큼. 언제나 말단에서 중심으로. 겨드랑이를 먼저 열어 두고 팔꿈치·팔을 쓸어 올리는 순서입니다."},
         {n:"3 · 전신 쓰다듬기 · 얼굴과 흉선", t:"여덟 곳의 문이 모두 열리면, 머리끝과 귀밑에서 목과 가슴, 배, 다리 끝까지 위에서 아래로 크게 쓰다듬어 온몸의 흐름을 하나로 잇습니다. 이어 손끝을 가볍게 세워 이마와 눈 주변, 입 주변과 턱선을 톡톡 두드려 얼굴을 깨우고, 가슴 중앙 흉선을 톡톡 두드린 뒤 두 손을 아랫배 단전에 포개고 긴 숨을 내쉽니다. 동작이 끝나면 몸이 하나로 가벼워지는 느낌을 잠시 느껴 봅니다."},
-        {n:"4 · 채우기 — 단전주선 (5·10·20분)", t:"홈의 「2 채우기 · 단전주선」 카드에서 5·10·20분을 고르고 「김진유 목소리」·「싱잉볼만」 중 하나를 고른 뒤 「바로 시작하기」를 누르면, 자세 안내를 거치지 않고 곧장 시작합니다. 자리가 궁금하시면 카드의 「단전 자세 보기」로 상·중·하단전과 앉는 법을 먼저 살펴보실 수 있습니다.\n\n등받이 없이 앉거나 바닥에 평좌해 허리를 세우고, 두 손은 엄지와 검지를 가볍게 맞대어 허벅지 위에 올리거나 아랫배 아래에 포개어 둡니다. 눈은 감거나 반쯤 내리뜨고, 어깨와 배의 힘을 뺍니다.\n\n흐름은 입정으로 몸과 마음을 가라앉힌 뒤 상·중·하단전 안내 → 고요히 머물기 → 마무리 인사로 이어집니다. 10분은 5분 지점, 20분은 10분 지점에 마음을 다시 아랫배로 불러 모으는 짧은 안내가 한 번 들어갑니다.\n\n「싱잉볼만」은 말소리 없이 종소리만으로 흐릅니다 — 시작 2타 · 중간종 없음 · 마무리 3타. 종 한 타가 12초 넘게 여운을 남기므로 타종 사이를 넉넉히 띄워 겹쳐 울리게 했고, 화면에는 한 줄의 자막만 고요히 남습니다."},
-        {n:"5 · 감각일기 — 림프 / 단전", t:"림프절 순환이나 단전집중선을 마친 뒤, 또는 하루 중 아무 때나 오늘의 느낌을 골라 한 줄 메모와 함께 감각일기에 남깁니다. 림프와 단전을 따로 나누지 않고 한 목록에 쌓이며, 각 기록에 「림프 순환」·「단전주선」 태그가 붙습니다.\n\n평가는 세 항목입니다 — 1 비우기 · 림프 순환은 붓기·무거움, 어깨·목·몸 뭉침, 몸의 순환감을, 2 채우기 · 단전주선은 마음의 고요함, 하단전 집중도, 호흡의 편안함을 봅니다. 마친 쪽이 자동으로 골라지고, 필요하면 위에서 다른 쪽으로 바꿀 수 있습니다."},
+        {n:"4 · 단전주선 (5·10·20분)", t:"홈의 「단전주선」 카드에서 5·10·20분을 고르고 「김진유 목소리」·「싱잉볼만」 중 하나를 고른 뒤 「바로 시작하기」를 누르면, 자세 안내를 거치지 않고 곧장 시작합니다. 자리가 궁금하시면 카드의 「단전 자세 보기」로 상·중·하단전과 앉는 법을 먼저 살펴보실 수 있습니다.\n\n등받이 없이 앉거나 바닥에 평좌해 허리를 세우고, 두 손은 엄지와 검지를 가볍게 맞대어 허벅지 위에 올리거나 아랫배 아래에 포개어 둡니다. 눈은 감거나 반쯤 내리뜨고, 어깨와 배의 힘을 뺍니다.\n\n흐름은 13번 시작(자세와 입정)으로 몸과 마음을 가라앉힌 뒤 고요히 머무는 시간을 지나 17번 마무리로 닫힙니다. 20분은 시작 직후 14번 전주(상·중·하단전)가, 10분은 5분 무렵 15번 간주가, 20분은 8분 무렵 15번 간주와 14분 무렵 16번 종주(황금 같은 집중선)가 한 번씩 들어갑니다.\n\n「싱잉볼만」은 말소리 없이 종소리만으로 흐릅니다 — 시작 2타 · 중간종 없음 · 마무리 2타. 깊은 종 한 타가 16초를 울리므로 두 번째 타종은 8.6초 뒤에 울려, 앞 타의 여운이 충분히 퍼진 다음에 겹칩니다. 화면에는 한 줄의 자막만 고요히 남습니다."},
+        {n:"5 · 감각일기 — 림프 / 단전", t:"림프절 순환이나 단전집중선을 마친 뒤, 또는 하루 중 아무 때나 오늘의 느낌을 골라 한 줄 메모와 함께 감각일기에 남깁니다. 림프와 단전을 따로 나누지 않고 한 목록에 쌓이며, 각 기록에 「림프 순환」·「단전주선」 태그가 붙습니다.\n\n평가는 세 항목입니다 — 1 림프절 순환은 붓기·무거움, 어깨·목·몸 뭉침, 몸의 순환감을, 2 단전주선은 마음의 고요함, 하단전 집중도, 호흡의 편안함을 봅니다. 마친 쪽이 자동으로 골라지고, 필요하면 위에서 다른 쪽으로 바꿀 수 있습니다."},
         {n:"주의할 점", t:"림프절은 절대 세게 누르지 않습니다. 목 앞 기관과 수술한 쪽 겨드랑이는 누르지 말고 손바닥으로 덮기만 합니다.\n\n식사 후 가볍게 몸을 비우는 운동으로도 활용할 수 있으며, 식후라면 복부만 누르지 말고 따뜻한 손바닥을 배 위에 가만히 얹어 온기만 전합니다.\n\n음주 후에는 무리하지 마세요. 임신 중이거나 치료 중인 질환이 있으면 의료진과 상의해 주세요."},
-        {n:"코스에 대해", t:"1 비우기 · 림프 순환은 하루 한 번 15분입니다. 김진유 박사님이 직접 동작해 가며 녹음한 목소리를 그대로 들려 드리므로, 녹음의 길이가 곧 그 단계의 길이입니다 — 부위마다 35초에서 1분 55초.\n\n시작(인사와 자세) → ① 쇄골부터 ⑧ 오금까지 여덟 부위 → 전신 쓰다듬기 → 얼굴 톡톡·흉선·단전 온기 → 마무리 인사 순서이고, 부위가 바뀌면 타이머 원 안의 그림도 함께 바뀝니다. 톡톡·쓰윽 소리와 숨소리, 감탄은 녹음에 담긴 그대로입니다. 연습할 때는 [‹ 이전] [다음 ›]으로 단계를 건너뛸 수 있습니다.\n\n2 채우기 · 단전주선은 5·10·20분 중에 고르며, 입정 → 상·중·하단전 → 고요히 머물기 → 마무리 순서입니다."},
+        {n:"코스에 대해", t:"1 림프절 순환은 하루 한 번 15분입니다. 김진유 박사님이 v5 대본으로 직접 동작해 가며 녹음한 목소리를 그대로 들려 드리므로, 녹음의 길이가 곧 그 단계의 길이입니다 — 부위마다 31초에서 1분 44초이고, 부위가 끝나면 손을 내려놓고 숨을 고르는 15초의 여유가 더해집니다.\n\n시작(인사와 자세) → ① 쇄골부터 ⑧ 오금(누워서 한 발씩 · 발목 펌프 10초)까지 여덟 부위 → 전신 쓰다듬기 → 얼굴 톡톡·흉선·단전 → 마무리 인사 순서이고, 부위가 바뀌면 타이머 원 안의 그림도 함께 바뀝니다. 시작에는 맑은 음악이 옅게 깔렸다가 목소리 아래로 잦아들고, 마무리 인사 뒤에는 잔잔한 음악이 흐르며 15분이 닫힙니다. 톡톡·쓰윽 소리와 숨소리, 감탄은 녹음에 담긴 그대로입니다. 연습할 때는 [‹ 이전] [다음 ›]으로 단계를 건너뛸 수 있습니다.\n\n2 단전주선은 5·10·20분 중에 고르며, 13 시작 → (14 전주) → 고요히 머물기 → (15 간주) → (16 종주) → 17 마무리 순서로 코스 길이에 맞춰 트랙이 이어집니다."},
         {n:"기대 효과", t:"부기와 뭉침을 덜고, 호흡이 깊어지며 마음이 가라앉습니다. 매일 같은 시간에 하면 몸이 리듬을 기억합니다."}
       ],
       listen:"설명 듣기",
@@ -1188,7 +1201,7 @@
         if(n<=10) return "깊고 안정된 호흡입니다.";
         if(n<=15) return "고른 호흡입니다. 성인 안정 시 범위에 들어 있습니다.";
         if(n<=20) return "보통보다 조금 빠릅니다. 어깨를 풀고 숨을 고르게 해 보세요.";
-        return "긴장이 남아 있습니다. 비우기를 충분히 하고 짧은 채우기를 권합니다.";
+        return "긴장이 남아 있습니다. 림프절 순환을 충분히 하고 짧은 단전주선을 권합니다.";
       },
       duration:(sec)=>{
         const m=Math.floor(sec/60), s=sec%60;
@@ -1199,9 +1212,9 @@
 
     en:{
       appName:"Lymph · Seon Reset",
-      fifteenTitle:"15 minutes · empty and fill",
-      dantianTitle:"Fill · dantian sitting",
-      lymphTitle:"Empty · lymphatic clearing",
+      fifteenTitle:"15 minutes · lymphatic clearing",
+      dantianTitle:"Dantian sitting",
+      lymphTitle:"Lymphatic clearing",
       lymphKind:"15-MINUTE ROUND",
       lymphSite:"Lymphatic clearing",
       lymphSub:"From the collarbone to behind the knee, twenty strokes or more at each site — as many as feel comfortable. Always from the edge toward the centre.",
@@ -1250,10 +1263,10 @@
       singleClose:"One site, lightly done. Well done.",
       closeSite:"Closing",
       closeAll:"All eight done",
-      kLymph:"CLEAR",
-      kDan:"FILL",
+      kLymph:"LYMPH",
+      kDan:"DANTIAN",
       kGather:"SETTLE",
-      kFill:"WARMTH",
+      kFill:"FACE · THYMUS",
       kBridge:"NEXT",
       countUnit:"",
       minutes:[{v:15,l:"15 min · twenty strokes or more",strokes:20}],
@@ -1279,7 +1292,7 @@
         {say:"behind the knee", title:"Lymph nodes behind the knee", name:"Behind the knee (Weizhong)", pos:"the centre of the crease behind the knee", dir:"behind the knee → thigh → groin", hand:"both hands together · palm (+ patting)",
          text:"With both hands at once, hold both backs of the knees and sweep softly upward from below. You may pat lightly. Go round twenty times or more, unhurried."}
       ],
-      danTitle:"Fill · dantian sitting",
+      danTitle:"Dantian sitting",
       danKind:"DANTIAN SITTING · 集中禪",
       danSub:"The breath as it is; the mind set down in the lower belly.",
       danPosture:[
@@ -1315,7 +1328,7 @@
       evalHint:"Record one side today. If you did both, keep them as two separate entries.",
       evalTitleOf:{lymph:"Lymphatic clearing", dan:"Dantian sitting"},
       danMinutes:[{v:5,l:"5 min"},{v:10,l:"10 min"},{v:20,l:"20 min"}],
-      cmbTitle:"15 minutes · empty and fill",
+      cmbTitle:"15 minutes · lymphatic clearing",
       complete:"",
       doneTitle:"Today\u2019s round is complete",
       evalTitle:"Subjective check-in",
@@ -1325,12 +1338,12 @@
       guideTitle:"Practice notes",
       guide:[
         {n:"1 · Settling (lower belly · dantian)", t:"First the mind gathers in the lower belly, and the body and mind soften as the breath settles. Rub the palms warm, and with that warmth circulate the eight lymph sites gently, twenty strokes or more. Standing, sitting or lying down — any position is fine."},
-        {n:"2 · Emptying, the eight sites", t:"1 under the ear — both hands, from the hollow behind the ear toward the nape.\n\n2 neck — one side, right palm down the left side from under the ear to the collarbone, then the left palm for the right side.\n\n3 collarbone — one side, two fingers gathering the hollow toward the centre, the palm below sweeping from the outside in.\n\n4 armpit — one side, left arm over the head, right hand from the outside toward the centre of the chest, then pat. After surgery or lymph-node treatment, do not pat — only cover.\n\n5 elbow — one side, fingertips past the elbow toward the armpit and collarbone.\n\n6 abdomen — both palms, with the warmth of the two hands, clockwise.\n\n7 groin — both hands at once, from the outside toward the centre, or pat with the edge of the hand.\n\n8 behind the knee — both hands at once, holding the knees and sweeping up along the thigh toward the groin.\n\nTwenty strokes or more a site, as many as feel comfortable — always from the edges toward the centre. Each site ends by letting the arms down and shaking the fingertips, then one breath out carries you straight on to the next site."},
+        {n:"2 · Lymphatic clearing, the eight sites", t:"1 under the ear — both hands, from the hollow behind the ear toward the nape.\n\n2 neck — one side, right palm down the left side from under the ear to the collarbone, then the left palm for the right side.\n\n3 collarbone — one side, two fingers gathering the hollow toward the centre, the palm below sweeping from the outside in.\n\n4 armpit — one side, left arm over the head, right hand from the outside toward the centre of the chest, then pat. After surgery or lymph-node treatment, do not pat — only cover.\n\n5 elbow — one side, fingertips past the elbow toward the armpit and collarbone.\n\n6 abdomen — both palms, with the warmth of the two hands, clockwise.\n\n7 groin — both hands at once, from the outside toward the centre, or pat with the edge of the hand.\n\n8 behind the knee — both hands at once, holding the knees and sweeping up along the thigh toward the groin.\n\nTwenty strokes or more a site, as many as feel comfortable — always from the edges toward the centre. Each site ends by letting the arms down and shaking the fingertips, then one breath out carries you straight on to the next site."},
         {n:"3 · The sweep over all eight sites", t:"Once all eight are open, sweep the whole body — from under the ear through the neck and collarbone, the chest and the abdomen, down to the ends of the legs — from above downward toward the centre, and let the flow become one. Then rest a moment in how the body feels, lighter and joined together."},
-        {n:"4 · Filling — dantian sitting (5 · 10 · 20 min)", t:"On the home card for 「2 Fill · dantian sitting」, choose five, ten or twenty minutes, pick 「Guidance」 or 「Bowl only」, and tap 「Begin now」 — it starts straight away without a posture screen. If you want the seat first, 「Posture · the three dantian」 opens a picture of the upper, middle and lower dantian and how to sit.\n\nSit on a chair without leaning back, or cross-legged on the floor, the waist tall; rest the hands on the thighs with thumb and index finger lightly together, or fold them below the lower belly. Eyes closed or halfway down, shoulders and belly soft.\n\nThe crown (upper dantian), the centre of the chest (middle dantian) and below the navel (lower dantian) are all fine places for the mind; the guidance sets down busy thoughts at the crown, softens the tension at the chest, then gathers the mind below the navel into one quiet concentration (集中禪). The breath is neither counted nor controlled; it stays easy and natural. A short settling opens the sitting, then a clear singing bowl.\n\nWith 「Guidance」, a warm voice brings the mind back below the navel at intervals; with 「Bowl only」 the whole sitting flows on bells alone — two deep strikes to open, no bell in the middle, and three deep strikes to close, each ringing on for more than twelve seconds so the strikes are spaced widely and overlap — with a single quiet line on screen.\n\nWith 「Guidance」 it closes in the order of bowl → closing words, in which the rush and scattered thoughts settle → bowl, returning to a peaceful, wise day."},
-        {n:"5 · Subjective check-in (lymph / dantian)", t:"After lymphatic clearing or dantian focus, or at any point in the day: choose what you felt and keep it with a line in the sense journal. Lymph and dantian are not kept apart — they gather in one list, and each entry carries a lymph or dantian tag.\n\nThe check-in is split in two — 1 Empty · lymph looks at swelling and heaviness, shoulders and neck released, and a sense of the body flowing; 2 Fill · dantian looks at a still mind, attention below the navel, and an easy breath. The side you just finished is chosen for you, and you can switch above."},
+        {n:"4 · Dantian sitting (5 · 10 · 20 min)", t:"On the home card for 「Dantian sitting」, choose five, ten or twenty minutes, pick 「Guidance」 or 「Bowl only」, and tap 「Begin now」 — it starts straight away without a posture screen. If you want the seat first, 「Posture · the three dantian」 opens a picture of the upper, middle and lower dantian and how to sit.\n\nSit on a chair without leaning back, or cross-legged on the floor, the waist tall; rest the hands on the thighs with thumb and index finger lightly together, or fold them below the lower belly. Eyes closed or halfway down, shoulders and belly soft.\n\nThe crown (upper dantian), the centre of the chest (middle dantian) and below the navel (lower dantian) are all fine places for the mind; the guidance sets down busy thoughts at the crown, softens the tension at the chest, then gathers the mind below the navel into one quiet concentration (集中禪). The breath is neither counted nor controlled; it stays easy and natural. The recordings follow the chosen length: 13 opening → (14 the three dantian, 20 min) → quiet abiding → (15 a reminder at 5 min for the ten-minute course, at 8 min for the twenty) → (16 the golden line of focus at 14 min, 20 min) → 17 closing, each introduced and closed by a deep singing bowl.\n\nWith 「Bowl only」 the whole sitting flows on bells alone — two deep strikes to open, no bell in the middle, and two deep strikes to close. One deep strike rings on for sixteen seconds, so the second comes 8.6 seconds later, once the first has spread — with a single quiet line on screen.\n\nWith 「Guidance」 it closes in the order of bowl → closing words, in which the rush and scattered thoughts settle → bowl, returning to a peaceful, wise day."},
+        {n:"5 · Subjective check-in (lymph / dantian)", t:"After lymphatic clearing or dantian focus, or at any point in the day: choose what you felt and keep it with a line in the sense journal. Lymph and dantian are not kept apart — they gather in one list, and each entry carries a lymph or dantian tag.\n\nThe check-in is split in two — 1 Lymphatic clearing looks at swelling and heaviness, shoulders and neck released, and a sense of the body flowing; 2 Dantian sitting looks at a still mind, attention below the navel, and an easy breath. The side you just finished is chosen for you, and you can switch above."},
         {n:"Cautions", t:"Never press a lymph node hard. Do not press the windpipe or the armpit on the operated side — cover it with the palm.\n\nThe fifteen minutes can also serve as a light after-meal practice for clearing the body; right after eating, do not press the abdomen — rest a warm palm quietly on the belly and let only its warmth reach it.\n\nDo not overdo it after drinking. If you are pregnant or under treatment for an illness, please speak with your doctor first."},
-        {n:"About this course", t:"1 Empty · lymph is fifteen minutes once a day: the settling breath and the note on pressure, then the eight sites at about ninety-three seconds each — some eighty seconds of actual stroking, twenty strokes or more, forty seconds a side for the one-sided sites. Each site ends with the arms let down, one breath out, and a clear water-drop as the next site begins.\n\nThen one full sweep over all eight sites, the warmth gathered below the navel, and the closing words that ring out into a deep singing bowl — a little over fifteen minutes in all. In practice you can step forward and back between sites with [‹ Back] and [Next ›] under the ring.\n\n2 Fill · dantian comes in five, ten or twenty minutes: settling → sitting below the navel → quiet abiding → closing. There is no one-minute breath count in either mode."},
+        {n:"About this course", t:"1 Lymphatic clearing is fifteen minutes once a day, Dr Kim's own v5 recording played as it is — 31 seconds to 1 min 44 s a site, plus fifteen seconds of quiet with the arms down after each one.\n\nOpening (greeting and posture) → the eight sites from ① collarbone to ⑧ behind the knee (lying down, one leg at a time, then ten seconds of ankle pumps) → the full-body sweep → face tapping, thymus and lower belly → the closing words. A clear music opens the round, sinks below the voice, and a calm music carries the closing — a little over fifteen minutes in all. In practice you can step forward and back between sites with [‹ Back] and [Next ›] under the ring.\n\n2 Dantian sitting comes in five, ten or twenty minutes: 13 opening → (14 the three dantian) → quiet abiding → (15 a reminder) → (16 the golden line) → 17 closing, the recordings joined to the length you choose. There is no one-minute breath count in either mode."},
         {n:"What it may bring", t:"Less swelling and heaviness, a deeper breath and a quieter mind. Done at the same time each day, the body learns the rhythm."}
       ],
       listen:"Listen",
@@ -2173,6 +2186,19 @@
       step();
     }catch(e){}
   }
+  /* 목소리가 시작되면 음악을 그 아래로 낮춥니다 */
+  function duckMusic(key, to){
+    const m = MUSIC[key]; if(!m || !m.el) return;
+    try{
+      const el = m.el, v0 = el.volume, t0 = Date.now(), dur = 1400;
+      const step = ()=>{
+        const k = Math.min(1, (Date.now() - t0) / dur);
+        try{ el.volume = Math.max(0, v0 + (to - v0) * k); }catch(e){}
+        if(k < 1) setTimeout(step, 60);
+      };
+      step();
+    }catch(e){}
+  }
   function stopAllMusic(){
     ["start","end"].forEach((k)=>{ const m = MUSIC[k]; try{ if(m.el){ m.el.pause(); m.el.currentTime = 0; } }catch(e){} });
   }
@@ -2193,7 +2219,7 @@
     });
   }
   /* =========================================================
-     박사님이 직접 녹음한 안내 음성 (audio/01.mp3 ~ 16.mp3)
+     박사님이 직접 녹음한 안내 음성 (audio/01.mp3 ~ 17.mp3)
      ---------------------------------------------------------
      아래 dur 은 파일의 실제 길이(초)입니다. 단계의 길이는 이 길이보다
      짧아지지 않게 짜여 있어, 타이머가 다음 단계로 넘어가며 앞 트랙을
@@ -2202,24 +2228,21 @@
      아이폰 브라우저에서 타이머로 넘어가는 트랙도 차단되지 않습니다.
      ========================================================= */
   const VOICE_TRACK = {
-    "01":46.40, "02":68.80, "03":35.40, "04":101.10, "05":77.30, "06":115.30,
-    "07":63.10, "08":77.50, "09":105.10, "10":35.10, "11":117.30, "12":36.40,
-    "13":56.00, "14":45.70, "15":22.10, "16":47.33
+    "01":65.30, "02":57.34, "03":31.07, "04":43.74, "05":92.27, "06":82.52,
+    "07":37.82, "08":88.95, "09":103.96, "10":54.88, "11":54.93, "12":17.51,
+    "13":41.86, "14":44.34, "15":18.79, "16":27.18, "17":47.04
   };
-  /* 2026-12-07 재녹음(v3) — 박사님이 대본을 읽으며 실제로 동작해 가며 녹음했습니다.
-     톡톡·쓰윽 소리와 숨소리, 감탄이 트랙 안에 그대로 들어 있어 자르지 않았고,
-     그래서 트랙의 길이가 곧 그 단계의 길이입니다. */
-  const AUDIO_V = "20261207";
-  /* 10번(전신 쓸기)만 끝의 5.4초 무음을 잘라 냈습니다 — 폰에 남은 예전 파일을
-     받지 않도록 이 트랙만 판올림 표시를 따로 붙입니다 */
-  const AUDIO_V_10 = "20261207b";
+  /* 2026-12-10 v5 녹음(17트랙) — 1부 01~12는 무음 압축본 그대로,
+     2부 13~17은 명상 호흡 여백을 살리려고 압축 없이 원래 길이대로 썼습니다.
+     위 숫자는 audio/*.mp3 의 실제 길이(ffprobe)입니다. */
+  const AUDIO_V = "20261210a";
   const VOICE_BASE = "audio/";
   let voiceEl = null;        /* 탭 한 번으로 열어 둔 공용 재생기 */
   let voiceId = "";          /* 지금 재생 중인 트랙 번호 */
   const voiceWarm = {};      /* 미리 받아 둔 트랙 */
   let previewTimer = null;
 
-  function voiceSrc(id){ return VOICE_BASE + id + ".mp3?v=" + (id === "10" ? AUDIO_V_10 : AUDIO_V); }
+  function voiceSrc(id){ return VOICE_BASE + id + ".mp3?v=" + AUDIO_V; }
   function voiceDur(id){ return VOICE_TRACK[id] || 0; }
 
   function ensureVoice(){
@@ -2756,7 +2779,7 @@
     const silent = (mode === "bowl");
 
     /* ① 입정 — 안내 멘트 모드는 자세를 읽어 주고 마지막 말 뒤에 종이 울립니다.
-       싱잉볼만 모드는 말 없이, 여운이 겹치는 깊은 종 세 타(약 4초 간격)로 입정합니다. */
+       싱잉볼만 모드는 말 없이, 깊은 종 두 타(8.6초 간격)로 입정합니다. */
     const psp = [];
     let t = 0;
     if(!silent){
@@ -2765,7 +2788,10 @@
       });
     }
     const prepBellAt = Math.max(12, Math.round(t + 0.4));
-    const prepDur = silent ? 20 : prepBellAt + 4;
+    /* 싱잉볼만 모드의 타종 간격 — 원본 bowl-deep-ring.mp3 은 16.0초짜리라,
+       첫 타의 여운이 충분히 퍼진 8.6초 뒤에 두 번째 타를 울립니다(절대 겹쳐 치지 않음). */
+    const BOWL_GAP = 8.6;
+    const prepDur = silent ? 26 : prepBellAt + 4;
 
     /* ③ 마무리 — 안내 멘트 모드: 싱잉볼 → 마무리 말 → 싱잉볼
        싱잉볼만 모드: 말 없이 깊은 종 세 타(약 4초 간격)로 여운 있게 닫습니다 */
@@ -2774,25 +2800,25 @@
     const cEnd = silent ? 0 : pushSentences(csp, c.danEnd, closeLead, G);
     csp.forEach(u=>{ u.at = Math.round(u.at * 10) / 10; });
     const finalBellAt = Math.round((closeLead + cEnd + 1.0) * 10) / 10;
-    const closeDur = silent ? 32 : Math.round(finalBellAt + 2.8);
+    const closeDur = silent ? 30 : Math.round(finalBellAt + 2.8);
 
     const span = Math.max(60, total - prepDur - closeDur);
 
     if(silent){
-      /* 싱잉볼만 — 시작·중간·예비종·마무리 모두 종소리만. 화면에는 한 줄의 자막만 고요히 */
-      /* 시작 — 깊은 종 두 타. 여운이 겹쳐 퍼지도록 6.4초 간격 */
+      /* 싱잉볼만 — 시작·마무리 모두 종소리만. 화면에는 한 줄의 자막만 고요히 */
+      /* 시작 — 깊은 종 두 타, 8.6초 간격 */
       steps.push(stepOf({dur:prepDur, kicker:c.kPrep, site:c.danSite, count:0,
         caption:c.danPrepareCap, speech:[], group:"prep",
-        bellSeq:[{at:0.8,kind:"deep"},{at:7.2,kind:"deep"}]}));
+        bellSeq:[{at:0.8,kind:"deep"},{at:Math.round((0.8 + BOWL_GAP) * 10) / 10,kind:"deep"}]}));
 
       /* 고요히 머물기 — 중간종 없음. 종 한 타의 여운이 끝까지 흐릅니다 */
       steps.push(stepOf({dur:span, kicker:c.kDan, site:c.danSite, count:0,
         caption:c.danQuiet, speech:[], group:"dan", bellSeq:[]}));
 
-      /* 마무리 — 깊은 종 세 타, 7.2초 간격으로 여운을 겹쳐 */
+      /* 마무리 — 깊은 종 두 타, 8.6초 간격 */
       steps.push(stepOf({dur:closeDur, kicker:c.closeSite, site:c.closeSite, count:0,
         caption:c.danEndCap, speech:[], group:"close",
-        bellSeq:[{at:0.6,kind:"deep"},{at:7.8,kind:"deep"},{at:15.0,kind:"deep"}]}));
+        bellSeq:[{at:0.6,kind:"deep"},{at:Math.round((0.6 + BOWL_GAP) * 10) / 10,kind:"deep"}]}));
       return steps;
     }
 
@@ -2819,98 +2845,109 @@
     return steps;
   }
 
-  /* ---------- 박사님 목소리로 하는 코스 (한국어 안내) ----------
-     트랙 01~12는 1부, 13~16은 2부입니다. 단계의 길이는 트랙의 실제 길이보다
-     짧아지지 않으므로, 다음 단계가 앞 트랙을 잘라먹지 않습니다. 목소리가
-     끝난 뒤에도 스무 번을 세는 시간과 숨 고르기 시간은 그대로 남깁니다. */
-  const VOICE_COURSE = {pad:2.4, area:93, areaTransAt:62, areaRest:80};
-  /* 단전주선 흐름 안의 1분 호흡 재기 — 종 한 타 · 60초 · 끝 종, 2초의 여유 */
-  const BREATH1_SEC = 62;
-  const cDur = id => Math.ceil(VOICE_TRACK[id] + VOICE_COURSE.pad);
+  /* ---------- 박사님 목소리로 하는 코스 (한국어 안내) — v5 · 17트랙 ----------
+     1부 01~12 (림프절 순환, 약 15분) · 2부 13~17 (단전주선, 5·10·20분).
+     단계의 길이는 트랙의 실제 길이보다 짧아지지 않으므로, 다음 단계가 앞 트랙을
+     잘라먹지 않습니다. 트랙이 끝난 뒤 손을 내려놓고 숨을 고르는 여유를 둡니다. */
+  const V5_REST = 15;                                  /* 부위가 끝난 뒤의 여유(초) */
+  const V5 = {prepTail:7, kneeTail:18, sweepTail:12, faceTail:10, closeTail:24};
+  function v5Dur(id, tail){ return Math.round((VOICE_TRACK[id] + tail) * 10) / 10; }
 
+  /* 1부 — v5 대본 01~12 */
   function buildFifteenVoice(){
     const c = C();
     const steps = [];
     const NL = c.areas.length;
-    /* 트랙마다 0.8초의 여유만 둡니다 — 트랙 길이가 곧 그 단계의 길이입니다 */
-    const vDur = id => Math.round((VOICE_TRACK[id] + 0.8) * 10) / 10;
+    const caps = c.v5AreaCaps || [];
 
-    /* ① 시작 · 훅 & 자세 (트랙 01) — v3 대본에는 전중혈 안내가 없습니다 */
-    steps.push(stepOf({dur:Math.max(30, vDur("01")), kicker:c.kGather, site:c.gatherSite,
-      count:0, caption:c.gatherCap, speech:[], group:"gather", aud:[{t:0, id:"01"}]}));
+    /* ① 시작 · 자세 & 손 열기 (01) — 말이 끝난 뒤 숨 한 번의 여유 */
+    steps.push(stepOf({dur:v5Dur("01", V5.prepTail), kicker:c.kGather, site:c.gatherSite,
+      count:0, caption:c.v5Cap1 || c.gatherCap, speech:[], group:"gather",
+      aud:[{t:0, id:"01"}]}));
 
-    /* ② 여덟 부위 (트랙 02~09) — ① 쇄골 ② 귀밑 ③ 목 ④ 겨드랑이 ⑤ 팔꿈치 ⑥ 복부 ⑦ 서혜부 ⑧ 오금.
-          전환 멘트 트랙도, 아랫배 온기 단계도 따로 넣지 않습니다(녹음 안에 이미 들어 있음) */
+    /* ② 여덟 부위 (02~09) — ⑧ 오금은 누워서 한 발씩 들기 · 발목 펌프 10초 */
     c.areas.forEach((a, i)=>{
-      const id = String(i + 2).padStart(2, "0");     /* 02 … 09 */
-      steps.push(stepOf({dur:vDur(id), kicker:(i + 1) + " / " + NL,
+      const id = String(i + 2).padStart(2, "0");       /* 02 … 09 */
+      const tail = (i === 7) ? V5.kneeTail : V5_REST;
+      steps.push(stepOf({dur:v5Dur(id, tail), kicker:(i + 1) + " / " + NL,
         site:(i + 1) + ". " + a.title, count:0,
-        caption:a.pos + " · " + a.dir, speech:[], group:"area" + i, area:i,
-        aud:[{t:0, id:id}]}));
+        caption:caps[i] || (a.pos + " · " + a.dir),
+        restAt:Math.round(VOICE_TRACK[id] * 10) / 10,
+        speech:[], group:"area" + i, area:i, aud:[{t:0, id:id}]}));
     });
 
-    /* ③ 여덟 부위 전신 쓰다듬기 (트랙 10) */
-    steps.push(stepOf({dur:Math.round((VOICE_TRACK["10"] + 0.15) * 10) / 10, kicker:c.kSweep, site:c.sweepSite,
-      count:0, caption:c.sweepCap, speech:[], group:"sweep", aud:[{t:0, id:"10"}]}));
+    /* ③ 여덟 부위 전신 쓰다듬기 (10) */
+    steps.push(stepOf({dur:v5Dur("10", V5.sweepTail), kicker:c.kSweep, site:c.sweepSite,
+      count:0, caption:c.v5Cap10 || c.sweepCap, speech:[], group:"sweep",
+      aud:[{t:0, id:"10"}]}));
 
-    /* ④ 얼굴 톡톡 · 흉선 · 단전에 온기 (트랙 11) */
-    steps.push(stepOf({dur:vDur("11"), kicker:c.kFill, site:c.fillSite,
+    /* ④ 얼굴 톡톡 · 흉선 · 단전 (11) */
+    steps.push(stepOf({dur:v5Dur("11", V5.faceTail), kicker:c.kFill, site:c.fillSite,
       count:0, caption:c.fillFace, speech:[], group:"fill", aud:[{t:0, id:"11"}],
       fig:9, figAlt:"이마·눈가·눈아래·인중·입가·턱선을 톡톡 두드리는 지점"}));
 
-    /* ⑤ 비우기 마무리 훅 (트랙 12) — 말이 끝나면 깊은 싱잉볼이 한 번, 온몸으로 퍼집니다 */
-    steps.push(stepOf({dur:Math.round((VOICE_TRACK["12"] + 14) * 10) / 10,
-      kicker:c.closeSite, site:c.closeAll, count:0, caption:c.lymphClose, speech:[],
-      group:"close", aud:[{t:0, id:"12"}],
-      bellEnd:Math.round((VOICE_TRACK["12"] + 0.2) * 10) / 10, bellDeep:true}));
+    /* ⑤ 비우기 마무리 훅 (12) — 말이 끝나면 잔잔한 음악이 흐르며 천천히 잦아듭니다 */
+    steps.push(stepOf({dur:v5Dur("12", V5.closeTail), kicker:c.closeSite, site:c.closeAll,
+      count:0, caption:c.lymphClose, speech:[], group:"close", aud:[{t:0, id:"12"}],
+      bellEnd:Math.round((VOICE_TRACK["12"] + 0.6) * 10) / 10, bellDeep:true}));
 
     return steps;
   }
 
-  /* 단전주선 · 안내 멘트 — 13 입정 → 1분 호흡 → 14 상·중·하단전 → (중간 리마인드 15) → 16 마무리 */
+  /* 2부 — v5 대본 13~17. 코스 길이에 맞춰 트랙을 잇습니다.
+     5분  : 13 시작 → 고요히 머물기 → 17 마무리
+     10분 : 13 시작 → (5분 무렵) 15 간주 → 17 마무리
+     20분 : 13 시작 → 14 전주 → (8분 무렵) 15 간주 → (14분 무렵) 16 종주 → 17 마무리 */
   function buildDantianVoice(min){
     const c = C();
     const steps = [];
-    const total = Math.max(180, Math.round(min * 60));
+    const m = Math.round(min);
+    const total = Math.max(180, m * 60);
+    const prepDur = Math.round((VOICE_TRACK["13"] + 8) * 10) / 10;
+    const closeDur = Math.round((1.8 + VOICE_TRACK["17"] + 1.2 + 5) * 10) / 10;
 
-    /* ① 입정 (트랙 13) — 자세를 읽어 주고, 말이 끝난 자리에서 깊은 종 한 타 */
-    const prepDur = Math.max(20, Math.round((VOICE_TRACK["13"] + 0.8 + 3) * 10) / 10);
+    /* ① 입정 (13) — 자세 안내가 끝난 자리에 깊은 종 한 타 */
     steps.push(stepOf({dur:prepDur, kicker:c.kPrep, site:c.danSite, count:0,
       caption:c.danPrepareCap, speech:[], group:"prep", aud:[{t:0, id:"13"}],
-      bellAt:Math.round((VOICE_TRACK["13"] + 1.4) * 10) / 10}));
+      bellAt:Math.round((VOICE_TRACK["13"] + 1.2) * 10) / 10}));
 
-    /* ② 상·중·하단전 사용법 (트랙 14) — 집중선으로 내려가는 안내 */
-    const introDur = Math.round((VOICE_TRACK["14"] + 0.8) * 10) / 10;
-    steps.push(stepOf({dur:introDur, kicker:c.kDan, site:c.danSite, count:0,
-      caption:c.danIntroCap, speech:[], group:"dan", aud:[{t:0, id:"14"}]}));
+    /* ② 20분만 — 전주(14) 상·중·하단전 안내를 초반에 */
+    let head = prepDur;
+    if(m === 20){
+      const d14 = Math.round((VOICE_TRACK["14"] + 2) * 10) / 10;
+      steps.push(stepOf({dur:d14, kicker:c.kDan, site:c.danSite, count:0,
+        caption:c.danIntroCap, speech:[], group:"dan", aud:[{t:0, id:"14"}]}));
+      head += d14;
+    }
 
-    /* ⑤ 마무리 (트랙 16) — 싱잉볼 한 타 → 마무리 말 → 마지막 싱잉볼 */
-    const closeDur = Math.max(24, Math.round((1.8 + VOICE_TRACK["16"] + 1.2 + 4) * 10) / 10);
-    const span = Math.max(60, total - prepDur - introDur - closeDur);
-
-    /* ④ 고요히 머무는 시간 — 60~80초마다 한 줄의 자막,
-         10분은 5분 지점, 20분은 10분 지점에 중간 리마인드(트랙 15) 한 번 */
-    const n = Math.max(1, Math.min(14, Math.round(span / 62)));
+    /* ③ 고요히 머물기 — 70초 안팎마다 한 줄의 자막, 간주(15)·종주(16)는 정해진 자리에 */
+    const quietTo = Math.max(head + 60, total - closeDur);
+    const span = quietTo - head;
+    const cues = [];
+    if(m === 10) cues.push({at:300, id:"15"});                        /* 5분 무렵 */
+    if(m === 20) cues.push({at:480, id:"15"}, {at:840, id:"16"});     /* 8분 · 14분 무렵 */
+    const n = Math.max(1, Math.min(14, Math.round(span / 70)));
     const each = Math.floor(span / n);
-    const midAt = (Math.round(min) === 20) ? 600 : (Math.round(min) === 10 ? 300 : null);
-    const midOffset = (midAt != null) ? midAt - prepDur - introDur : null;
-    let left = span, acc = 0;
+    let left = span, acc = head;
     for(let i = 0; i < n; i++){
-      const d = (i === n - 1) ? left : each;
-      const start = acc;
-      left -= d; acc += d;
+      const dur = (i === n - 1) ? left : each;
+      left -= dur;
+      const start = acc; acc += dur;
       const aud = [];
-      if(midOffset != null && midOffset >= start && midOffset < start + d){
-        const at = Math.max(0, Math.min(d - VOICE_TRACK["15"] - 2, midOffset - start + 2));
-        aud.push({t:Math.round(at * 10) / 10, id:"15"});
-      }
-      steps.push(stepOf({dur:Math.max(20, d), kicker:c.kDan, site:c.danSite, count:0,
+      cues.forEach(cue=>{
+        if(cue.used || cue.at < start || cue.at >= start + dur) return;
+        const at = Math.max(0.4, Math.min(dur - VOICE_TRACK[cue.id] - 1.5, cue.at - start + 1.2));
+        aud.push({t:Math.round(at * 10) / 10, id:cue.id});
+        cue.used = true;
+      });
+      steps.push(stepOf({dur:Math.max(20, dur), kicker:c.kDan, site:c.danSite, count:0,
         caption:c.danRemind[i % c.danRemind.length], speech:[], group:"dan", aud:aud}));
     }
 
+    /* ④ 마무리 (17) — 싱잉볼 한 타 → 마무리 말 → 마지막 싱잉볼 */
     steps.push(stepOf({dur:closeDur, kicker:c.closeSite, site:c.closeSite, count:0,
-      caption:c.danEndCap, speech:[], group:"close", aud:[{t:1.8, id:"16"}],
-      bellAt:0.4, bellEnd:Math.round((1.8 + VOICE_TRACK["16"] + 1.2) * 10) / 10}));
+      caption:c.danEndCap, speech:[], group:"close", aud:[{t:1.8, id:"17"}],
+      bellAt:0.4, bellEnd:Math.round((1.8 + VOICE_TRACK["17"] + 1.2) * 10) / 10}));
 
     return steps;
   }
@@ -2925,10 +2962,12 @@
     /* 한국어 안내는 박사님 녹음 음성으로 — 재생기를 이 탭 안에서 열어 둡니다 */
     if(state.lang === "ko") ensureVoice();
 
-    /* 림프 코스는 시작 멘트 위로 맑은 음악이 옅게 깔립니다 */
+    /* 1부 림프절 순환 — 시작 멘트 위로 맑은 음악이 옅게 흐르고,
+       목소리 아래로 잦아든 뒤 26초쯤에 6초에 걸쳐 사라집니다 */
     if(mode === "fifteen"){
-      playMusic("start", 1.4);
-      setTimeout(()=>{ if(session.active && session.mode === "fifteen") stopMusic("start", 4.0); }, 30000);
+      playMusic("start", 2.5);
+      setTimeout(()=>{ if(session.active && session.mode === "fifteen") duckMusic("start", 0.05); }, 8000);
+      setTimeout(()=>{ if(session.active && session.mode === "fifteen") stopMusic("start", 6.0); }, 26000);
     }
 
     session.steps = steps;
@@ -3045,7 +3084,7 @@
       if(e >= bellAt){
         session.bell2 = true;
         if(s.bellDeep){
-          if(session.mode === "fifteen") playMusic("end", 1.2); else playDeepBowl();
+          if(session.mode === "fifteen") playMusic("end", 2.6); else playDeepBowl();
         } else playBell(1);
       }
     }
@@ -3160,7 +3199,7 @@
     $("p-kick").textContent = session.paused ? C().paused : (resting ? C().restKind : s.kicker);
     $("p-site").textContent = s.site;
 
-    const FIG_V = "20261207n";
+    const FIG_V = "20261210a";
   /* 타이머 원 안 그림 — 여덟 부위는 그 부위 확대 그림(fig/1~8),
        얼굴 톡톡 단계는 지점 도해(fig/9)를 단계가 직접 지정합니다 */
     const ringEl = $("ring");
