@@ -56,7 +56,7 @@
     letter-spacing:-0.01em;background-color:#FFFFFF;
     background-image:linear-gradient(180deg,#FBF6EC 0px,#FFFFFF 400px);
     background-repeat:no-repeat;
-    padding-bottom:calc(92px + env(safe-area-inset-bottom));
+    padding-bottom:calc(28px + env(safe-area-inset-bottom));
     -webkit-font-smoothing:antialiased;
   }
   button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
@@ -241,8 +241,7 @@
   .row3 .pr-stop{width:auto;min-width:0;margin-top:0;padding:13px 2px;font-size:15px;letter-spacing:-.04em;white-space:nowrap;overflow:hidden}
   .row3 .pr-stop.skip{background:var(--cream-l);border-color:var(--sand);color:var(--gold-d)}
   body.mode-lym .row3 .pr-stop.skip{color:var(--sage-d)}
-  .hide-nav{padding-bottom:44px}
-  .hide-nav .bnav{display:none}
+  .hide-nav{padding-bottom:16px}
   .hide-nav .top{display:none}
 
   /* ---------- breath ---------- */
@@ -282,15 +281,7 @@
   .d-tag.gold{background:var(--cream);border-color:var(--gold-l);color:var(--gold-d)}
   .empty-note{color:var(--muted);font-size:15.5px;text-align:center;padding:18px 0;line-height:1.7}
 
-  /* ---------- bottom nav ---------- */
-  .bnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-  .bnav-in{max-width:540px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
-  .bnav button{padding:11px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);font-size:12.5px;font-weight:700;line-height:1.3}
-  .bnav button .ic{width:23px;height:23px;line-height:0;display:inline-flex;align-items:center;justify-content:center}
-  .bnav button .ic svg{width:23px;height:23px;display:block}
-  .bnav button.on{color:var(--gold-d)}
-
-  .toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);opacity:0;pointer-events:none;background:#2B2B2B;color:#FFFFFF;padding:12px 20px;border-radius:999px;font-size:15px;line-height:1.4;max-width:88vw;text-align:center;transition:opacity .2s, transform .2s;z-index:60}
+  .toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);opacity:0;pointer-events:none;background:#2B2B2B;color:#FFFFFF;padding:12px 20px;border-radius:999px;font-size:15px;line-height:1.4;max-width:88vw;text-align:center;transition:opacity .2s, transform .2s;z-index:60}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
   /* =========================================================
@@ -453,7 +444,6 @@
   .homefold[open]>summary::after{content:"\2212"}
   .homefold .afterbody{padding-bottom:16px}
   .mode-pills .mpill{flex:1;text-align:center;padding:8px 4px;font-size:13.5px;letter-spacing:-.02em}
-  .bnav-in{grid-template-columns:repeat(2,1fr)}
 </style>
 <link rel="stylesheet" href="/install-guide.css?v=4" />
 <script src="/install-guide.js?v=4" data-banner-mount=".app" data-i18n="1"
@@ -515,16 +505,6 @@
         <div class="duo-last" id="c2-last"></div>
       </section>
     </div>
-
-    <section class="duo-card reset" style="margin-top:14px" aria-labelledby="t-c3">
-      <div class="duo-top">
-        <span class="duo-num">3</span>
-        <span class="duo-title" id="t-c3">리셋 · 주관적 평가</span>
-      </div>
-      <div class="duo-sub" id="t-c3s">오늘 몸이 달라졌는지 스스로 확인하는 자리</div>
-      <button class="btn btn-reset duo-go" onclick="openEval()" id="t-c3go">오늘의 평가 남기기</button>
-      <div class="duo-last" id="t-c3m">감각일기 · 오늘의 느낌 · 한 줄 메모</div>
-    </section>
 
     <div class="ig-card ig-lymph" data-ig-card
          style="--ig-accent:#8A6106;--ig-accent-l:#B8860B;--ig-bg:#FFFDF6;--ig-line:#EADFCC;--ig-sub:#574C3C">
@@ -817,7 +797,7 @@
       <button class="pr-stop skip" onclick="nextSegment()" id="t-next">다음 ›</button>
     </div>
 
-    <button class="pr-stop quiet" onclick="stopSession()" id="t-stop">마치고 기록하기</button>
+    <button class="pr-stop quiet" onclick="stopSession()" id="t-stop">여기서 마치기</button>
   </section>
 
   <!-- ================= LIGHT (one lymph site) ================= -->
@@ -829,7 +809,7 @@
     </div>
 
     <div class="card" style="text-align:center">
-      <div class="sec-note" style="text-align:center;margin:0 0 16px" id="t-lightnote">한 부위만 하셨으니 평가는 생략합니다. 여덟 부위를 모두 마치면 오늘의 몸을 기록할 수 있습니다.</div>
+      <div class="sec-note" style="text-align:center;margin:0 0 16px" id="t-lightnote">한 부위만 가볍게 마쳤습니다. 여덟 부위를 모두 마치면 오늘의 순환을 온전히 채웁니다.</div>
       <button class="btn btn-gold" onclick="openLymph()" id="t-lightmap">림프 지도 보기</button>
       <div style="margin-top:10px">
         <button class="btn btn-line" style="font-size:16px" onclick="showTab('home')" id="t-lighthome">홈으로</button>
@@ -839,68 +819,19 @@
 
   <!-- ================= COMPLETE ================= -->
   <section id="screen-complete" class="screen hidden">
-    <div class="pr-top" style="padding:6px 0 0;justify-content:flex-start">
-      <button class="backlink" onclick="showTab('home')" id="t-homeback">← 홈으로 돌아가기</button>
-    </div>
-    <div class="card" style="text-align:center;margin-top:12px">
-      <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.6v-6.3"/><path d="M12 14.3c0-3.6-2.5-6.5-6.5-6.5 0 3.6 2.5 6.5 6.5 6.5z"/><path d="M12 14.3c0-3.6 2.5-6.5 6.5-6.5 0 3.6-2.5 6.5-6.5 6.5z"/></svg></div>
-      <div class="sec-title" style="justify-content:center;margin-top:10px"><span id="t-done">오늘의 순환을 마쳤습니다</span></div>
+    <div class="card" style="text-align:center;margin-top:28px">
+      <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.6v-6.3"/><path d="M12 14.3c0-3.6-2.5-6.5-6.5-6.5 0 3.6 2.5 6.5 6.5 6.5z"/><path d="M12 14.3c0-3.6 2.5-6.5 6.5-6.5 0 3.6 2.5 6.5-6.5 6.5z"/></svg></div>
+      <div class="sec-title" style="justify-content:center;margin-top:10px"><span id="t-done">오늘도 수고하셨습니다</span></div>
       <div class="sec-note" style="text-align:center;margin-bottom:0" id="complete-summary"></div>
       <div class="done-time" id="complete-time"></div>
-    </div>
-
-    <div class="card">
-      <div id="breath-compare" class="result-box hidden" style="margin-top:0"></div>
-
-      <div class="field-label" style="margin-top:2px" id="t-check">오늘의 평가</div>
-      <div class="kswitch" id="eval-kinds">
-        <button class="ks ks-lym on" data-kind="lymph" onclick="setEvalKind('lymph')" id="t-ksl">1 림프절 순환</button>
-        <button class="ks ks-dan" data-kind="dan" onclick="setEvalKind('dan')" id="t-ksd">2 단전주선</button>
+      <div class="sec-note" style="text-align:center;margin:16px 0 0" id="t-completenote">몸의 강물이 한 번 맑게 흘렀습니다. 이 따뜻함 그대로, 편안한 하루 보내세요.</div>
+      <div style="margin-top:18px">
+        <button class="btn btn-gold" onclick="showTab('home')" id="t-homeback">홈으로 돌아가기</button>
       </div>
-      <div class="ev-note" id="t-evhint">오늘 한 쪽만 골라 기록합니다. 두 쪽 다 했다면 하나씩 따로 남길 수 있습니다.</div>
-      <div class="ck-lab leaf" id="t-ckhint">림프 순환 평가</div>
-      <div class="chips" id="eval-chips"></div>
-
-      <div class="field-label" id="t-feel">주관적 느낌 · 여러 개 고르셔도 됩니다</div>
-      <div class="chips" id="feel-chips"></div>
-
-      <div class="field-label" id="t-memo">한 줄 메모</div>
-      <textarea id="memo" placeholder="오늘 몸과 마음에서 느껴진 점을 한 줄로 남겨 보세요."></textarea>
-
-      <div style="margin-top:20px">
-        <button class="btn btn-gold" onclick="saveDiary()" id="t-save">일기 저장하기</button>
-      </div>
-      <div class="row2" style="margin-top:10px">
-        <button class="btn btn-line" style="font-size:16px" onclick="showTab('home')" id="t-nosave">저장하지 않고 나가기</button>
-        <button class="btn btn-soft" style="font-size:16px" onclick="again()" id="t-again">한 번 더 하기</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= DIARY ================= -->
-  <section id="screen-diary" class="screen hidden">
-    <div class="card">
-      <div class="sec-title"><span id="t-chart">최근 7회 · 림프절과 단전</span></div>
-      <div class="bars" id="chart"></div>
-      <div class="legend" id="t-legend"></div>
-    </div>
-    <div class="card">
-      <div class="sec-title">
-        <span id="t-journal">건강 일기</span>
-        <button class="chip" style="font-size:14px;padding:7px 13px" onclick="copyAll()" id="t-copy">전체 복사</button>
-      </div>
-      <div id="diary-list"></div>
     </div>
   </section>
 
 </div>
-
-<nav class="bnav">
-  <div class="bnav-in">
-    <button id="nav-home" class="on" onclick="showTab('home')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"/><path d="M12 6.9v6.5"/><path d="M6.9 9.4 12 10.9l5.1-1.5"/><path d="m12 13.4-3.1 6.4"/><path d="m12 13.4 3.1 6.4"/></svg></span><span id="t-navhome">림프·선</span></button>
-    <button id="nav-diary" onclick="showTab('diary')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.2A1.7 1.7 0 0 1 6.7 3.5H19v15.3H6.7A1.7 1.7 0 0 0 5 20.5z"/><path d="M5 17.4h14"/><path d="M8.6 7.4h6.6"/><path d="M8.6 10.6h4.4"/></svg></span><span id="t-navdiary">일기</span></button>
-  </div>
-</nav>
 
 <div class="toast" id="toast"></div>
 
@@ -930,10 +861,6 @@
     "t-dm-guide": {ko:"김진유 목소리", en:"Dr Kim"},
     "t-dm-bowl":  {ko:"싱잉볼만", en:"Bowl only"},
     "t-c2h":      {ko:"선은 어렵지 않습니다. 숨을 고르게 하고 마음을 아랫배에 두는 것 — 오늘 마음에 맞는 쪽으로 고르세요.", en:"Seon is not difficult: even the breath and set the mind below the navel — choose what today's mind asks for."},
-    "t-c3":       {ko:"리셋 · 주관적 평가", en:"Reset · your own check-in"},
-    "t-c3go":     {ko:"오늘의 평가 남기기", en:"Leave today’s check-in"},
-    "t-c3s":      {ko:"오늘 몸이 달라졌는지 스스로 확인하는 자리", en:"Where you check for yourself how the body has changed"},
-    "t-c3m":      {ko:"감각일기 · 오늘의 느낌 · 한 줄 메모", en:"The sense journal · today’s feeling · a line to keep"},
     "t-guide":    {ko:"안내 — 처음이신가요", en:"Guide — first time here"},
     "t-sound":    {ko:"소리 설정", en:"Sound settings"},
     "t-soundnote":{ko:"한국어 안내는 김진유 박사님이 직접 녹음한 목소리입니다. 아래 목록은 설명 듣기와 영어 안내에 쓰입니다.", en:"Choosing one of your device's own voices sounds the most natural."},
@@ -956,20 +883,16 @@
     "t-prev":     {ko:"‹ 이전", en:"‹ Back"},
     "t-restart":  {ko:"⟲ 처음부터", en:"⟲ Restart"},
     "t-next":     {ko:"다음 ›", en:"Next ›"},
-    "t-stop":     {ko:"마치고 기록하기", en:"Finish and record"},
-    "t-done":     {ko:"오늘의 순환을 마쳤습니다", en:"Today\u2019s round is complete"},
+    "t-stop":     {ko:"여기서 마치기", en:"Finish here"},
+    "t-done":     {ko:"오늘도 수고하셨습니다", en:"Well done today"},
+    "t-completenote":{ko:"몸의 강물이 한 번 맑게 흘렀습니다. 이 따뜻함 그대로, 편안한 하루 보내세요.", en:"The river of the body has run clear once more. Keep this warmth with you, and have an easy day."},
     "t-light":    {ko:"가볍게 마쳤습니다", en:"That's a light round done"},
-    "t-lightnote":{ko:"한 부위만 하셨으니 평가는 생략합니다. 여덟 부위를 모두 마치면 오늘의 몸을 기록할 수 있습니다.", en:"One site only, so we skip the check-in. After all eight, you can record today's body."},
+    "t-lightnote":{ko:"한 부위만 가볍게 마쳤습니다. 여덟 부위를 모두 마치면 오늘의 순환을 온전히 채웁니다.", en:"One site, lightly done. After all eight, today's round is complete."},
     "t-lightmap": {ko:"림프 지도 보기", en:"Open the lymph map"},
     "t-lighthome":{ko:"홈으로", en:"Home"},
-    "t-check":    {ko:"오늘의 평가", en:"Today's check-in"},
-    "t-ksl":      {ko:"1 림프절 순환", en:"1 Lymphatic clearing"},
-    "t-ksd":      {ko:"2 단전주선", en:"2 Danjeonju Meditation"},
-    "t-homeback": {ko:"← 홈으로 돌아가기", en:"← Back home"},
+    "t-homeback": {ko:"홈으로 돌아가기", en:"Back home"},
     "t-postclose":{ko:"닫기", en:"Close"},
     "t-poststart":{ko:"이대로 시작하기", en:"Begin like this"},
-    "t-evhint":   {ko:"오늘 한 쪽만 골라 기록합니다. 두 쪽 다 했다면 하나씩 따로 남길 수 있습니다.", en:"Record one side today. If you did both, keep them as two separate entries."},
-    "t-ckhint":   {ko:"림프 순환 평가", en:"Lymphatic clearing"},
     "t-dankind":  {ko:"단전주선 · 集中禪", en:"DANJEONJU MEDITATION · 集中禪"},
     "t-dantitle": {ko:"자세를 갖추고 시작합니다", en:"Settle into the posture"},
     "t-dannote":  {ko:"의자에 앉거나 바닥에 평좌해 허리를 세웁니다. 등받이에 기대지 말고, 두 손은 무릎 위에 올려 엄지와 검지 끝을 가볍게 맞대어 둡니다.", en:"Sit on a chair or cross-legged on the floor, keeping the waist tall. Do not lean back on the backrest; rest the hands on the knees with the tips of the thumb and index finger lightly touching."},
@@ -983,7 +906,6 @@
     "t-dp3s":     {ko:"눈은 감거나 반쯤 내리뜨고, 어깨를 한 번 올렸다 내리며 힘을 뺍니다. 배에는 힘을 주지 않습니다.", en:"Close the eyes or lower them halfway; lift the shoulders once and let them drop. Keep the belly soft."},
     "t-dancore":  {ko:"상단전(정수리), 중단전(가슴 중앙), 하단전(배꼽 아래) 중 어느 곳에 마음을 두어도 좋으나, 결국 <b>하단전(배꼽 아래)에 마음을 모아 집중선(集中禪)</b>이 되도록 합니다. 호흡은 편하고 자연스럽게 이어갑니다.", en:"The crown (upper dantian), the centre of the chest (middle dantian) and below the navel (lower dantian) are all fine places for the mind — in the end we gather it <b>below the navel so that it becomes one quiet concentration (集中禪)</b>. The breath stays easy and natural."},
     "t-danhint":  {ko:"‘이대로 시작하기’를 누르면 고른 시간으로 바로 시작합니다.", en:"Tap “Begin like this” to start right away with the minutes you chose."},
-    "t-feel":     {ko:"주관적 느낌 · 여러 개 고르셔도 됩니다", en:"How you felt · choose as many as you like"},
     "t-breathin": {ko:"1분 호흡 (분당 회수)", en:"Breaths per minute"},
     "t-bb":       {ko:"운동 전", en:"Before"},
     "t-ba":       {ko:"운동 후", en:"After"},
@@ -991,17 +913,6 @@
     "t-b1u":      {ko:"회", en:""},
     "t-b1skip":   {ko:"건너뛰기", en:"Skip"},
     "t-b1lab":    {ko:"1분 호흡 — 내쉰 숨 (단전)", en:"One-minute breath — out-breaths (dantian)"},
-    "t-b1c":      {ko:"내쉰 숨", en:"Out-breaths"},
-    "t-memo":     {ko:"한 줄 메모", en:"A line to keep"},
-    "t-save":     {ko:"일기 저장하기", en:"Save to journal"},
-    "t-nosave":   {ko:"저장하지 않고 나가기", en:"Leave without saving"},
-    "t-again":    {ko:"한 번 더 하기", en:"One more round"},
-    "t-chart":    {ko:"최근 7회 · 감각일기", en:"Last seven entries · the sense journal"},
-    "t-legend":   {ko:"<span><i class=\"leaf\"></i>1 림프절 순환</span><span><i class=\"gold\"></i>2 단전주선</span>", en:"<span><i class=\"leaf\"></i>1 Lymphatic clearing</span><span><i class=\"gold\"></i>2 Danjeonju Meditation</span>"},
-    "t-journal":  {ko:"감각일기", en:"Sense journal"},
-    "t-copy":     {ko:"전체 복사", en:"Copy all"},
-    "t-navhome":  {ko:"림프·선", en:"Reset"},
-    "t-navdiary": {ko:"일기", en:"Journal"},
     "t-effect":   {ko:"막힌 8곳의 림프길을 열어, 붓기·만성 염증·피로의 길을 비웁니다.", en:"Open the eight blocked lymphatic paths — the way out for swelling, chronic inflammation and fatigue."},
     "t-c1m":      {ko:"림프 지도 보기 ›", en:"lymph map ›"},
     "t-start15":  {ko:"15분 시작하기", en:"Start the 15 minutes"},
@@ -1147,13 +1058,10 @@
       kPrep:"입정",
       danStart:(m)=> m + "분 단전주선 시작하기",
       evalHint:"오늘 한 쪽만 골라 기록합니다. 두 쪽 다 했다면 하나씩 따로 남길 수 있습니다.",
-      evalTitleOf:{lymph:"림프 순환 평가", dan:"단전주선 평가"},
       danMinutes:[{v:5,l:"5분"},{v:10,l:"10분"},{v:20,l:"20분"}],
       cmbTitle:"하루 15분 · 림프절 순환",
       complete:"",
       doneTitle:"오늘의 순환을 마쳤습니다",
-      evalTitle:"주관적 평가",
-      evalNote:"오늘 몸과 마음에서 느낀 것을 그대로 남겨 둡니다.",
       minLabel:"분",
       perAreaNote:(s,m,rest,strokes)=> "부위당 " + s + " · 한 부위 " + strokes + "회 · 부위 끝 숨 고르기 " + rest + "초",
       guideTitle:"안내와 요령",
@@ -1161,10 +1069,9 @@
         {n:"1 · 숨 고르기 (아랫배·단전)", t:"시작하면 먼저 아랫배 단전에 마음을 모으고, 편안하게 몸과 마음을 이완하며 숨을 고릅니다. 두 손바닥을 비벼 따뜻해진 온기로 여덟 곳의 림프절을 스무 번 이상 부드럽게 순환합니다. 서서, 앉아서, 누워서 어느 자세든 좋습니다."},
         {n:"2 · 림프절 순환, 여덟 부위", t:"1 쇄골 — 한쪽씩. 오른손 검지·중지로 왼쪽 쇄골 위 우묵한 곳을 목 중앙 쪽으로 모으고, 쇄골 아래는 바깥에서 안쪽으로. 이어 왼손으로 오른쪽.\n\n2 귀밑 — 양손 끝으로 귀 밑과 턱 아래에서 목선 따라 아래로.\n\n3 목 옆선 — 한쪽씩. 오른손바닥으로 왼쪽 귀밑에서 쇄골까지, 이어 왼손바닥으로 오른쪽.\n\n4 겨드랑이 — 한쪽씩. 왼팔을 머리 위에 얹고 오른손으로 바깥에서 가슴 중앙으로, 톡톡. 수술·림프절 치료를 받으신 분은 두드리지 말고 덮기만.\n\n5 팔꿈치 — 왼팔을 심장 높이로 들고 손등에서 팔꿈치·어깨를 지나 쇄골로.\n\n6 복부 — 두 손 겹쳐, 따뜻한 두 손의 온기로, 시계 방향.\n\n7 서혜부 — 양손 동시에, 바깥에서 안쪽 중심으로 쓸거나 손날로 톡톡. 엉덩이·허리도 가볍게.\n\n8 오금 — 앉거나 서 있으면 상체를 살짝 숙여 손바닥으로 오금을 감싸고, 누워 있으면 한 발씩 가볍게 들어 올려 오금에서 엉덩이·사타구니 쪽으로 쓸어 올리기. 이어 발목 펌프로 발끝을 몸쪽으로 당겼다 밀어 내기를 10초, 발목을 안팎으로 돌리고 다리를 툭툭 털어 정리.\n\n부위마다 스무 번 이상, 내 몸이 편안한 만큼. 언제나 말단에서 중심으로. 겨드랑이를 먼저 열어 두고 팔꿈치·팔을 쓸어 올리는 순서입니다."},
         {n:"3 · 전신 쓰다듬기 · 얼굴과 흉선", t:"여덟 곳의 문이 모두 열리면, 머리끝과 귀밑에서 목과 가슴, 배, 다리 끝까지 위에서 아래로 크게 쓰다듬어 온몸의 흐름을 하나로 잇습니다. 이어 손끝을 가볍게 세워 이마와 눈 주변, 입 주변과 턱선을 톡톡 두드려 얼굴을 깨우고, 가슴 중앙 흉선을 톡톡 두드린 뒤 두 손을 아랫배 단전에 포개고 긴 숨을 내쉽니다. 동작이 끝나면 몸이 하나로 가벼워지는 느낌을 잠시 느껴 봅니다."},
-        {n:"4 · 단전주선 (5·10·20분)", t:"홈의 「단전주선」 카드에서 5·10·20분을 고르고 「김진유 목소리」·「싱잉볼만」 중 하나를 고른 뒤 「바로 시작하기」를 누르면, 자세 안내를 거치지 않고 곧장 시작합니다. 자리가 궁금하시면 카드의 「단전 자세 보기」로 상·중·하단전과 앉는 법을 먼저 살펴보실 수 있습니다.\n\n등받이 없이 앉거나 바닥에 평좌해 허리를 세우고, 두 손은 엄지와 검지를 가볍게 맞대어 허벅지 위에 올리거나 아랫배 아래에 포개어 둡니다. 눈은 감거나 반쯤 내리뜨고, 어깨와 배의 힘을 뺍니다.\n\n흐름은 13번 시작(자세와 입정)으로 몸과 마음을 가라앉힌 뒤 고요히 머무는 시간을 지나 17번 마무리로 닫힙니다. 20분은 시작 직후 14번 전주(상·중·하단전)가, 10분은 5분 무렵 15번 간주가, 20분은 8분 무렵 15번 간주와 14분 무렵 16번 종주(황금 같은 집중선)가 한 번씩 들어갑니다.\n\n「싱잉볼만」은 말소리 없이 종소리만으로 흐릅니다 — 시작 2타 · 중간종 없음 · 마무리 2타. 깊은 종 한 타가 16초를 울리므로 두 번째 타종은 8.6초 뒤에 울려, 앞 타의 여운이 충분히 퍼진 다음에 겹칩니다. 화면에는 한 줄의 자막만 고요히 남습니다."},
-        {n:"5 · 감각일기 — 림프 / 단전", t:"림프절 순환이나 단전집중선을 마친 뒤, 또는 하루 중 아무 때나 오늘의 느낌을 골라 한 줄 메모와 함께 감각일기에 남깁니다. 림프와 단전을 따로 나누지 않고 한 목록에 쌓이며, 각 기록에 「림프 순환」·「단전주선」 태그가 붙습니다.\n\n평가는 세 항목입니다 — 1 림프절 순환은 붓기·무거움, 어깨·목·몸 뭉침, 몸의 순환감을, 2 단전주선은 마음의 고요함, 하단전 집중도, 호흡의 편안함을 봅니다. 마친 쪽이 자동으로 골라지고, 필요하면 위에서 다른 쪽으로 바꿀 수 있습니다."},
+        {n:"4 · 단전주선 (5·10·20분)", t:"홈의 「단전주선」 카드에서 5·10·20분을 고르고 「김진유 목소리」·「싱잉볼만」 중 하나를 고른 뒤 「바로 시작하기」를 누르면, 깊은 싱잉볼 한 타와 함께 자세 안내를 거치지 않고 곧장 시작합니다. 자리가 궁금하시면 카드의 「단전 자세 보기」로 상·중·하단전과 앉는 법을 먼저 살펴보실 수 있습니다.\n\n등받이 없이 앉거나 바닥에 평좌해 허리를 세우고, 두 손은 엄지와 검지를 가볍게 맞대어 허벅지 위에 올리거나 아랫배 아래에 포개어 둡니다. 눈은 감거나 반쯤 내리뜨고, 어깨와 배의 힘을 뺍니다.\n\n흐름은 13번 시작(자세와 입정)으로 몸과 마음을 가라앉힌 뒤 고요히 머무는 시간을 지나 17번 마무리로 닫힙니다. 20분은 시작 직후 14번 전주(상·중·하단전)가, 10분은 5분 무렵 15번 간주가, 20분은 8분 무렵 15번 간주와 14분 무렵 16번 종주(황금 같은 집중선)가 한 번씩 들어갑니다.\n\n「김진유 목소리」는 시작하자마자 깊은 종 한 타가 울려 시작을 알리고, 이어 13번 입정 안내가 시작됩니다. 중간 타종 없이 17번 마무리 말이 끝난 뒤 깊은 종 한 타가 울려 닫습니다.\n\n「싱잉볼만」은 말소리 없이 종소리만으로 흐릅니다 — 시작 2타 · 중간종 없음 · 마무리 2타. 깊은 종 한 타가 16초를 울리므로 두 번째 타종은 8.6초 뒤에 울려, 앞 타의 여운이 충분히 퍼진 다음에 겹칩니다. 화면에는 한 줄의 자막만 고요히 남습니다."},
         {n:"주의할 점", t:"림프절은 절대 세게 누르지 않습니다. 목 앞 기관과 수술한 쪽 겨드랑이는 누르지 말고 손바닥으로 덮기만 합니다.\n\n식사 후 가볍게 몸을 비우는 운동으로도 활용할 수 있으며, 식후라면 복부만 누르지 말고 따뜻한 손바닥을 배 위에 가만히 얹어 온기만 전합니다.\n\n음주 후에는 무리하지 마세요. 임신 중이거나 치료 중인 질환이 있으면 의료진과 상의해 주세요."},
-        {n:"코스에 대해", t:"1 림프절 순환은 하루 한 번 15분입니다. 김진유 박사님이 v5 대본으로 직접 동작해 가며 녹음한 목소리를 그대로 들려 드리므로, 녹음의 길이가 곧 그 단계의 길이입니다 — 부위마다 48초에서 2분 33초이고, 부위가 끝나면 손을 내려놓고 숨을 고르는 3초의 여유가 더해집니다.\n\n시작(인사와 자세) → ① 쇄골부터 ⑧ 오금(누워서 한 발씩 · 발목 펌프 10초)까지 여덟 부위 → 전신 쓰다듬기 → 얼굴 톡톡·흉선·단전 → 마무리 인사 순서이고, 부위가 바뀌면 타이머 원 안의 그림도 함께 바뀝니다. 시작에는 맑은 음악이 옅게 깔렸다가 목소리 아래로 잦아들고, 부위가 바뀌는 자리마다 맑은 전환음이 한 번 울리며, 마무리 인사 뒤에는 잔잔한 음악이 흐르며 15분이 닫힙니다. 톡톡·쓰윽 소리와 숨소리, 감탄은 녹음에 담긴 그대로입니다. 연습할 때는 [‹ 이전] [다음 ›]으로 단계를 건너뛸 수 있습니다.\n\n2 단전주선은 5·10·20분 중에 고르며, 13 시작 → (14 전주) → 고요히 머물기 → (15 간주) → (16 종주) → 17 마무리 순서로 코스 길이에 맞춰 트랙이 이어집니다. 중간 타종은 없고, 시작과 마무리에만 깊은 종이 울립니다."},
+        {n:"코스에 대해", t:"1 림프절 순환은 하루 한 번 15분입니다. 김진유 박사님이 v5 대본으로 직접 동작해 가며 녹음한 목소리를 그대로 들려 드리므로, 녹음의 길이가 곧 그 단계의 길이입니다 — 부위마다 48초에서 2분 33초이고, 부위가 끝나면 손을 내려놓고 숨을 고르는 3초의 여유가 더해집니다.\n\n시작(인사와 자세) → ① 쇄골부터 ⑧ 오금(누워서 한 발씩 · 발목 펌프 10초)까지 여덟 부위 → 전신 쓰다듬기 → 얼굴 톡톡·흉선·단전 → 마무리 인사 순서이고, 부위가 바뀌면 타이머 원 안의 그림도 함께 바뀝니다. 시작에는 맑은 음악이 옅게 깔렸다가 목소리 아래로 잦아들고, 부위가 바뀌는 자리마다 맑은 전환음이 한 번 울리며, 마무리 인사 뒤에는 잔잔한 음악이 흐르며 15분이 닫힙니다. 톡톡·쓰윽 소리와 숨소리, 감탄은 녹음에 담긴 그대로입니다. 연습할 때는 [‹ 이전] [다음 ›]으로 단계를 건너뛸 수 있습니다.\n\n2 단전주선은 5·10·20분 중에 고르며, 13 시작 → (14 전주) → 고요히 머물기 → (15 간주) → (16 종주) → 17 마무리 순서로 코스 길이에 맞춰 트랙이 이어집니다. 중간 타종은 없습니다 — 「바로 시작하기」를 누르면 곧바로 깊은 종 한 타가 울려 시작을 알리고 잠시 뒤 13번 입정 안내가 시작되며, 17번 마무리 말이 끝난 뒤에 깊은 종 한 타가 울려 닫습니다."},
         {n:"기대 효과", t:"부기와 뭉침을 덜고, 호흡이 깊어지며 마음이 가라앉습니다. 매일 같은 시간에 하면 몸이 리듬을 기억합니다."}
       ],
       listen:"설명 듣기",
@@ -1326,13 +1233,10 @@
       kPrep:"SETTLING",
       danStart:(m)=> "Begin " + m + " minutes",
       evalHint:"Record one side today. If you did both, keep them as two separate entries.",
-      evalTitleOf:{lymph:"Lymphatic clearing", dan:"Danjeonju Meditation"},
       danMinutes:[{v:5,l:"5 min"},{v:10,l:"10 min"},{v:20,l:"20 min"}],
       cmbTitle:"15 minutes · lymphatic clearing",
       complete:"",
       doneTitle:"Today\u2019s round is complete",
-      evalTitle:"Subjective check-in",
-      evalNote:"A quiet place to keep what today\u2019s body and mind felt like.",
       minLabel:" min",
       perAreaNote:(s,m,rest,strokes)=> s + " per site · " + strokes + " strokes · " + rest + " seconds of breath at its end",
       guideTitle:"Practice notes",
@@ -1340,10 +1244,9 @@
         {n:"1 · Settling (lower belly · dantian)", t:"First the mind gathers in the lower belly, and the body and mind soften as the breath settles. Rub the palms warm, and with that warmth circulate the eight lymph sites gently, twenty strokes or more. Standing, sitting or lying down — any position is fine."},
         {n:"2 · Lymphatic clearing, the eight sites", t:"1 under the ear — both hands, from the hollow behind the ear toward the nape.\n\n2 neck — one side, right palm down the left side from under the ear to the collarbone, then the left palm for the right side.\n\n3 collarbone — one side, two fingers gathering the hollow toward the centre, the palm below sweeping from the outside in.\n\n4 armpit — one side, left arm over the head, right hand from the outside toward the centre of the chest, then pat. After surgery or lymph-node treatment, do not pat — only cover.\n\n5 elbow — one side, fingertips past the elbow toward the armpit and collarbone.\n\n6 abdomen — both palms, with the warmth of the two hands, clockwise.\n\n7 groin — both hands at once, from the outside toward the centre, or pat with the edge of the hand.\n\n8 behind the knee — both hands at once, holding the knees and sweeping up along the thigh toward the groin.\n\nTwenty strokes or more a site, as many as feel comfortable — always from the edges toward the centre. Each site ends by letting the arms down and shaking the fingertips, then one breath out carries you straight on to the next site."},
         {n:"3 · The sweep over all eight sites", t:"Once all eight are open, sweep the whole body — from under the ear through the neck and collarbone, the chest and the abdomen, down to the ends of the legs — from above downward toward the centre, and let the flow become one. Then rest a moment in how the body feels, lighter and joined together."},
-        {n:"4 · Danjeonju Meditation (5 · 10 · 20 min)", t:"On the home card for 「Danjeonju Meditation」, choose five, ten or twenty minutes, pick 「Guidance」 or 「Bowl only」, and tap 「Begin now」 — it starts straight away without a posture screen. If you want the seat first, 「Posture · the three dantian」 opens a picture of the upper, middle and lower dantian and how to sit.\n\nSit on a chair without leaning back, or cross-legged on the floor, the waist tall; rest the hands on the thighs with thumb and index finger lightly together, or fold them below the lower belly. Eyes closed or halfway down, shoulders and belly soft.\n\nThe crown (upper dantian), the centre of the chest (middle dantian) and below the navel (lower dantian) are all fine places for the mind; the guidance sets down busy thoughts at the crown, softens the tension at the chest, then gathers the mind below the navel into one quiet concentration (集中禪). The breath is neither counted nor controlled; it stays easy and natural. The recordings follow the chosen length: 13 opening → (14 the three dantian, 20 min) → quiet abiding → (15 a reminder at 5 min for the ten-minute course, at 8 min for the twenty) → (16 the golden line of focus at 14 min, 20 min) → 17 closing, each introduced and closed by a deep singing bowl.\n\nWith 「Bowl only」 the whole sitting flows on bells alone — two deep strikes to open, no bell in the middle, and two deep strikes to close. One deep strike rings on for sixteen seconds, so the second comes 8.6 seconds later, once the first has spread — with a single quiet line on screen.\n\nWith 「Guidance」 the voice alone carries the sit — one deep bowl after the posture guidance opens it, and one deep bowl after the closing words closes it. No bowl in between."},
-        {n:"5 · Subjective check-in (lymph / dantian)", t:"After lymphatic clearing or dantian focus, or at any point in the day: choose what you felt and keep it with a line in the sense journal. Lymph and dantian are not kept apart — they gather in one list, and each entry carries a lymph or dantian tag.\n\nThe check-in is split in two — 1 Lymphatic clearing looks at swelling and heaviness, shoulders and neck released, and a sense of the body flowing; 2 Danjeonju Meditation looks at a still mind, attention below the navel, and an easy breath. The side you just finished is chosen for you, and you can switch above."},
+        {n:"4 · Danjeonju Meditation (5 · 10 · 20 min)", t:"On the home card for 「Danjeonju Meditation」, choose five, ten or twenty minutes, pick 「Guidance」 or 「Bowl only」, and tap 「Begin now」 — one deep singing bowl marks the start and it begins straight away, without a posture screen. If you want the seat first, 「Posture · the three dantian」 opens a picture of the upper, middle and lower dantian and how to sit.\n\nSit on a chair without leaning back, or cross-legged on the floor, the waist tall; rest the hands on the thighs with thumb and index finger lightly together, or fold them below the lower belly. Eyes closed or halfway down, shoulders and belly soft.\n\nThe crown (upper dantian), the centre of the chest (middle dantian) and below the navel (lower dantian) are all fine places for the mind; the guidance sets down busy thoughts at the crown, softens the tension at the chest, then gathers the mind below the navel into one quiet concentration (集中禪). The breath is neither counted nor controlled; it stays easy and natural. The recordings follow the chosen length: 13 opening → (14 the three dantian, 20 min) → quiet abiding → (15 a reminder at 5 min for the ten-minute course, at 8 min for the twenty) → (16 the golden line of focus at 14 min, 20 min) → 17 closing, each introduced and closed by a deep singing bowl.\n\nWith 「Bowl only」 the whole sitting flows on bells alone — two deep strikes to open, no bell in the middle, and two deep strikes to close. One deep strike rings on for sixteen seconds, so the second comes 8.6 seconds later, once the first has spread — with a single quiet line on screen.\n\nWith 「Guidance」 one deep bowl rings at the very start, as you tap Begin, before the opening words of 13 — so the start is heard. The voice alone then carries the sit, and one deep bowl after the closing words of 17 closes it. No bowl in between."},
         {n:"Cautions", t:"Never press a lymph node hard. Do not press the windpipe or the armpit on the operated side — cover it with the palm.\n\nThe fifteen minutes can also serve as a light after-meal practice for clearing the body; right after eating, do not press the abdomen — rest a warm palm quietly on the belly and let only its warmth reach it.\n\nDo not overdo it after drinking. If you are pregnant or under treatment for an illness, please speak with your doctor first."},
-        {n:"About this course", t:"1 Lymphatic clearing is fifteen minutes once a day, Dr Kim's own v5.1 recording played as it is — 33 seconds to 2 min 33 s a site, plus fifteen seconds of quiet with the arms down after each one.\n\nOpening (greeting and posture) → the eight sites from ① collarbone to ⑧ behind the knee (lying down, one leg at a time, then ten seconds of ankle pumps) → the full-body sweep → face tapping, thymus and lower belly → the closing words. A clear music opens the round and sinks below the voice, a short clear chime rings once at each change of site, and a calm music carries the closing — a little over fifteen minutes in all. In practice you can step forward and back between sites with [‹ Back] and [Next ›] under the ring.\n\n2 Danjeonju Meditation comes in five, ten or twenty minutes: 13 opening → (14 the three dantian) → quiet abiding → (15 a reminder) → (16 the golden line) → 17 closing, the recordings joined to the length you choose. There is no one-minute breath count in either mode."},
+        {n:"About this course", t:"1 Lymphatic clearing is fifteen minutes once a day, Dr Kim's own v5.1 recording played as it is — 33 seconds to 2 min 33 s a site, plus fifteen seconds of quiet with the arms down after each one.\n\nOpening (greeting and posture) → the eight sites from ① collarbone to ⑧ behind the knee (lying down, one leg at a time, then ten seconds of ankle pumps) → the full-body sweep → face tapping, thymus and lower belly → the closing words. A clear music opens the round and sinks below the voice, a short clear chime rings once at each change of site, and a calm music carries the closing — a little over fifteen minutes in all. In practice you can step forward and back between sites with [‹ Back] and [Next ›] under the ring.\n\n2 Danjeonju Meditation comes in five, ten or twenty minutes: 13 opening → (14 the three dantian) → quiet abiding → (15 a reminder) → (16 the golden line) → 17 closing, the recordings joined to the length you choose. No bell in the middle — tap Begin now and one deep bowl marks the start a moment before the opening words of 13, then one deep bowl after the closing words of 17 closes it. There is no one-minute breath count in either mode."},
         {n:"What it may bring", t:"Less swelling and heaviness, a deeper breath and a quieter mind. Done at the same time each day, the body learns the rhythm."}
       ],
       listen:"Listen",
@@ -1440,7 +1343,7 @@
     lastDone:{fifteen:0, dantian:0}
   };
   const SETTINGS_KEY = "dantian_settings_v4";
-  const DIARY_KEY = "dantian_diary_v1";
+  const DIARY_KEY = "dantian_diary_v1";   /* 예전 감각일기 기록 — 읽지 않고 그대로 둡니다 */
 
   function loadSettings(){
     try{
@@ -1508,10 +1411,6 @@
       b.textContent = state[k] ? (state.lang === "ko" ? "켜짐" : "On") : (state.lang === "ko" ? "꺼짐" : "Off");
     });
 
-    $("memo").placeholder = state.lang === "ko"
-      ? "오늘 몸과 마음에서 느껴진 점을 한 줄로 남겨 보세요."
-      : "Leave a line about what you felt in body and mind today.";
-
     $("map-img").alt = state.lang === "ko" ? "림프절 부위 지도" : "Map of the eight lymph sites";
     /* 자세 그림 두 장의 상·중·하단전 이름표 */
     [["l1a","상단전","Upper"],["l1b","정수리","crown"],["l2a","중단전","Middle"],["l2b","가슴 중앙","chest centre"],
@@ -1527,14 +1426,10 @@
     renderGuide();
     populateVoices();
     refreshPlayLabel();
-    renderDiary();
-    renderEval();
     updateDanStart();
     renderCompleteSummary();
     renderLastDone();
-    updateBreathCompare();
     if(session.active) renderPractice();
-    applyCompleteHeading();
     if(!$("screen-light").classList.contains("hidden")) renderLightSummary();
     saveSettings();
   }
@@ -1542,7 +1437,7 @@
   /* =========================================================
      Screen / nav
      ========================================================= */
-  const SCREENS = ["home","lymph","practice","light","complete","diary"];
+  const SCREENS = ["home","lymph","practice","light","complete"];
 
   function showScreen(name){
     if(name !== "lymph") stopMarkTour();
@@ -1554,12 +1449,7 @@
     window.scrollTo(0, 0);
   }
   function showTab(name){
-    showScreen(name);
-    ["home","diary"].forEach(k=>{
-      const b = $("nav-" + k);
-      if(b) b.classList.toggle("on", k === name);
-    });
-    if(name === "diary") renderDiary();
+    showScreen(name === "diary" ? "home" : name);
   }
   function openLymph(){
     showScreen("lymph");
@@ -2814,20 +2704,20 @@
     const G = SPEECH_GAP_MS / 1000;
     const silent = (mode === "bowl");
 
-    /* ① 입정 — 안내 멘트 모드는 자세를 읽어 주고 마지막 말 뒤에 종이 울립니다.
-       싱잉볼만 모드는 말 없이, 깊은 종 두 타(8.6초 간격)로 입정합니다. */
+    /* ① 입정 — 안내 멘트 모드는 시작하자마자(0초) 깊은 종 한 타를 울려 시작을 알리고
+       1.8초 뒤 자세 안내를 읽습니다. 싱잉볼만 모드는 말 없이, 깊은 종 두 타(8.6초 간격)로 입정합니다. */
     const psp = [];
-    let t = 0;
+    const PREP_LEAD = 1.8;
+    let t = PREP_LEAD;
     if(!silent){
       c.danPrepare.forEach((line)=>{
         t = pushSentences(psp, line, t, G) + 0.8;
       });
     }
-    const prepBellAt = Math.max(12, Math.round(t + 0.4));
     /* 싱잉볼만 모드의 타종 간격 — 원본 bowl-deep-ring.mp3 은 16.0초짜리라,
        첫 타의 여운이 충분히 퍼진 8.6초 뒤에 두 번째 타를 울립니다(절대 겹쳐 치지 않음). */
     const BOWL_GAP = 8.6;
-    const prepDur = silent ? 26 : prepBellAt + 4;
+    const prepDur = silent ? 26 : Math.max(12, Math.round(t + 4));
 
     /* ③ 마무리 — 안내 멘트 모드: 싱잉볼 → 마무리 말 → 싱잉볼
        싱잉볼만 모드: 말 없이 깊은 종 세 타(약 4초 간격)로 여운 있게 닫습니다 */
@@ -2852,14 +2742,14 @@
         caption:c.danQuiet, speech:[], group:"dan", bellSeq:[]}));
 
       /* 마무리 — 깊은 종 두 타, 8.6초 간격 */
-      steps.push(stepOf({dur:closeDur, kicker:c.closeSite, site:c.closeSite, count:0,
+      steps.push(stepOf({dur:closeDur, kicker:c.closeSite, site:c.danSite, count:0,
         caption:c.danEndCap, speech:[], group:"close",
         bellSeq:[{at:0.6,kind:"deep"},{at:Math.round((0.6 + BOWL_GAP) * 10) / 10,kind:"deep"}]}));
       return steps;
     }
 
     steps.push(stepOf({dur:prepDur, kicker:c.kPrep, site:c.danSite, count:0,
-      caption:c.danPrepareCap, speech:psp, group:"prep", bellAt:prepBellAt}));
+      caption:c.danPrepareCap, speech:psp, group:"prep", bellKind:"deep", bellAt:0.05}));
 
     /* ② 안내 멘트 — 5·10·20분에 맞춰 60~80초마다 짧은 리마인드. 숨은 세지 않습니다 */
     {
@@ -2943,13 +2833,16 @@
     const steps = [];
     const m = Math.round(min);
     const total = Math.max(180, m * 60);
-    const prepDur = Math.round((VOICE_TRACK["13"] + 8) * 10) / 10;
+    /* 입정 — 깊은 종 한 타가 먼저 울려 시작을 알리고, 1.8초 뒤 13번 안내가 시작됩니다 */
+    const PREP_LEAD = 1.8;
+    const prepDur = Math.round((PREP_LEAD + VOICE_TRACK["13"] + 6) * 10) / 10;
     const closeDur = Math.round((1.8 + VOICE_TRACK["17"] + 1.2 + 5) * 10) / 10;
 
-    /* ① 입정 (13) — 자세 안내가 끝난 자리에 깊은 종 한 타 */
+    /* ① 입정 (13) — 시작하자마자(0초) 깊은 종 한 타, 이어 13번 입정 안내.
+       13번이 끝난 자리에는 종을 두지 않습니다 (5·10·20분 모두 중간 타종 없음) */
     steps.push(stepOf({dur:prepDur, kicker:c.kPrep, site:c.danSite, count:0,
-      caption:c.danPrepareCap, speech:[], group:"prep", aud:[{t:0, id:"13"}],
-      bellAt:Math.round((VOICE_TRACK["13"] + 1.2) * 10) / 10}));
+      caption:c.danPrepareCap, speech:[], group:"prep", aud:[{t:PREP_LEAD, id:"13"}],
+      bellKind:"deep", bellAt:0.05}));
 
     /* ② 20분만 — 전주(14) 상·중·하단전 안내를 초반에 */
     let head = prepDur;
@@ -2985,7 +2878,7 @@
     }
 
     /* ④ 마무리 (17) — 목소리 안내만, 마지막 말이 끝난 바로 그 자리에 깊은 종 한 타 */
-    steps.push(stepOf({dur:closeDur, kicker:c.closeSite, site:c.closeSite, count:0,
+    steps.push(stepOf({dur:closeDur, kicker:c.closeSite, site:c.danSite, count:0,
       caption:c.danEndCap, speech:[], group:"close", aud:[{t:1.8, id:"17"}],
       bellKind:"deep",
       bellEnd:Math.round((1.8 + VOICE_TRACK["17"] + 1.2) * 10) / 10}));
@@ -3377,16 +3270,15 @@
     finish("stopped");
   }
 
-  let lastSession = {mode:"", minutes:0, label:"", areaIndex:0, min:0};
-  let completeKind = "session";   /* "session" after practice, "eval" when opened from section 3 */
-
-  function applyCompleteHeading(){
-    const el = $("t-done");
-    if(!el) return;
-    const c = C();
-    el.textContent = completeKind === "eval" ? c.evalTitle : c.doneTitle;
+  function numOrNull(v){
+    if(v === null || v === undefined) return null;
+    const t = String(v).trim();
+    if(t === "") return null;
+    const n = Number(t);
+    return isNaN(n) ? null : n;
   }
 
+  let lastSession = {mode:"", minutes:0, label:"", areaIndex:0, min:0};
   function finish(reason){
     clearInterval(session.timer);
     stopSpeaking();
@@ -3425,13 +3317,8 @@
        15분 순환은 마지막 깊은 싱잉볼이 그 자리에서 울렸습니다 */
     refreshPlayLabel();
 
-    completeKind = "session";
-    applyCompleteHeading();
     showScreen("complete");
     renderCompleteSummary();
-    prepareComplete();
-    updateBreathCompare();
-    if(reason === "done" && C().complete) speak(C().complete);
   }
 
   function sessionLabel(){
@@ -3458,12 +3345,8 @@
     const done = $("complete-time");
     if(!lastSession.mode){ el.textContent = ""; if(done) done.textContent = ""; return; }
     const ko = state.lang === "ko";
-    if(lastSession.mode === "eval"){
-      el.textContent = C().evalNote;
-      if(done) done.textContent = "";
-      return;
-    }
-    let txt = diaryLabel(lastSession);
+    const c = C();
+    let txt = (lastSession.mode === "dantian") ? c.dantianTitle : c.fifteenTitle;
     if(lastSession.minutes) txt += " · " + lastSession.minutes + (ko ? "분" : " min");
     el.textContent = txt;
     if(done) done.textContent = lastSession.doneAt ? (doneLabel(lastSession.doneAt, true) + (ko ? " 완료" : "")) : "";
@@ -3503,300 +3386,12 @@
     });
   }
 
-  function again(){
-    if(!lastSession.mode){ showTab("home"); return; }
-    /* 예전 감각일에 남은 한 부위 기록은 15분 코스로 이어 갑니다 */
-    if(lastSession.mode === "lymphOne") startFifteen();
-    else if(lastSession.mode === "dantian") startDantian(lastSession.min || lastSession.minutes || state.danMin, lastSession.danMode);
-    else startFifteen();
-  }
-
   function startFifteen(){ startSession(state.lang === "ko" ? buildFifteenVoice() : buildFifteen(), "fifteen", C().lymphKind, {min:18}); }
   function startDantian(min, mode){
     const m = min || state.danMin || 5;
     const md = mode || state.danMode || "guide";
     const voiced = (state.lang === "ko" && md !== "bowl");
     startSession(voiced ? buildDantianVoice(m) : buildDantian(m, md), "dantian", C().danKind, {min:m, danMode:md});
-  }
-
-  /* ---------- the subjective evaluation, opened on its own ---------- */
-  function openEval(){
-    if(session.active) finish("stopped");
-    stopSpeaking();
-    stopBGM();
-    lastSession = {mode:"eval", kick:C().evalTitle, minutes:0, areaIndex:0, min:0};
-    completeKind = "eval";
-    applyCompleteHeading();
-    showScreen("complete");
-    renderCompleteSummary();
-    prepareComplete();
-    updateBreathCompare();
-  }
-
-  /* =========================================================
-     Complete / diary chips
-     ========================================================= */
-  function chipLabel(list, key){
-    const f = list.find(x => x.k === key);
-    return f ? f[state.lang] : key;
-  }
-  function selectedKeys(boxId){
-    const box = $(boxId);
-    if(!box) return [];
-    return Array.from(box.querySelectorAll(".chip.on")).map(b => b.dataset.k);
-  }
-  function fillChips(box, src, multi, keep){
-    if(!box) return;
-    const on = keep || [];
-    box.innerHTML = "";
-    src.forEach(item=>{
-      const b = document.createElement("button");
-      b.className = "chip" + (on.indexOf(item.k) > -1 ? " on" : "");
-      b.dataset.k = item.k;
-      if(item.v) b.dataset.v = item.v;
-      b.textContent = item[state.lang];
-      b.onclick = ()=>{
-        if(multi) b.classList.toggle("on");
-        else {
-          box.querySelectorAll(".chip").forEach(c => c.classList.remove("on"));
-          b.classList.add("on");
-        }
-      };
-      box.appendChild(b);
-    });
-  }
-  let evalKind = "lymph";
-  function evalLabel(kind, k){
-    const f = (EVAL[kind] || []).find(x => x.k === k);
-    if(f) return f[state.lang];
-    return kind === "dan" ? chipLabel(DAN_CK, k) : chipLabel(LYMPH_CK, k);
-  }
-  function renderEval(){
-    const chips = $("eval-chips");
-    if(chips){
-      const keep = selectedKeys("eval-chips");
-      chips.classList.toggle("dan", evalKind === "dan");
-      fillChips(chips, EVAL[evalKind], true, keep);
-    }
-    const lab = $("t-ckhint");
-    if(lab){
-      lab.textContent = C().evalTitleOf[evalKind];
-      lab.className = "ck-lab " + (evalKind === "dan" ? "gold" : "leaf");
-    }
-    const h = $("t-evhint");
-    if(h) h.textContent = C().evalHint;
-    const box = $("eval-kinds");
-    if(box) box.querySelectorAll(".ks").forEach(b => b.classList.toggle("on", b.dataset.kind === evalKind));
-  }
-  function setEvalKind(kind){
-    evalKind = (kind === "dan") ? "dan" : "lymph";
-    const chips = $("eval-chips");
-    if(chips) chips.innerHTML = "";
-    renderEval();
-  }
-  function ckValue(boxId){
-    const el = document.querySelector("#" + boxId + " .chip.on");
-    return el && el.dataset.v ? Number(el.dataset.v) : null;
-  }
-  function prepareComplete(){
-    const bb = $("breath-before-in"), ba = $("breath-after-in");
-    if(bb) bb.value = (state.breathBefore === null || state.breathBefore === undefined) ? "" : state.breathBefore;
-    const b1 = $("b1-diary-in");
-    if(b1) b1.value = (state.breath1 === null || state.breath1 === undefined) ? "" : state.breath1;
-    const feel = $("feel-chips");
-    if(feel) feel.querySelectorAll(".chip.on").forEach(c => c.classList.remove("on"));
-    if(feel) feel.querySelectorAll(".chip.on").forEach(c => c.classList.remove("on"));
-    /* 마친 쪽의 평가가 먼저 열립니다 — 두 쪽 다 했다면 위에서 바꿔 하나씩 남깁니다 */
-    evalKind = (lastSession.mode === "dantian") ? "dan" : "lymph";
-    const chips = $("eval-chips");
-    if(chips) chips.innerHTML = "";
-    renderEval();
-    if($("memo")) $("memo").value = "";
-  }
-  function updateBreathCompare(){
-    const cmp = $("breath-compare");
-    if(!cmp) return;
-    const before = (state.breathBefore === null || state.breathBefore === undefined) ? "-" : state.breathBefore;
-    const after = (state.breathAfter === null || state.breathAfter === undefined) ? "-" : state.breathAfter;
-    if(before === "-" && after === "-"){ cmp.classList.add("hidden"); return; }
-    const ko = state.lang === "ko";
-    let txt;
-    if(before === "-") txt = ko ? ("운동 후 " + after + "회 · 운동 전은 재지 않았습니다") : ("After " + after + " · no before count");
-    else if(after === "-") txt = ko ? ("운동 전 " + before + "회 · 운동 후는 아직") : ("Before " + before + " · no after count yet");
-    else txt = C().breath.cmp(before, after);
-    cmp.innerHTML = "<strong>" + txt + "</strong>";
-    cmp.classList.remove("hidden");
-  }
-
-  /* =========================================================
-     Diary
-     ========================================================= */
-  function getDiaries(){
-    try{ return JSON.parse(localStorage.getItem(DIARY_KEY) || "[]"); }catch(e){ return []; }
-  }
-  function numOrNull(v){
-    if(v === null || v === undefined) return null;
-    const t = String(v).trim();
-    if(t === "") return null;
-    const n = Number(t);
-    return isNaN(n) ? null : n;
-  }
-  function saveDiary(){
-    const now = new Date();
-    const pad = n => String(n).padStart(2, "0");
-    const dateStr = now.getFullYear() + "-" + pad(now.getMonth()+1) + "-" + pad(now.getDate()) +
-                    " " + pad(now.getHours()) + ":" + pad(now.getMinutes());
-    const feelSel = selectedKeys("feel-chips");
-    const evalSel = selectedKeys("eval-chips");
-    const bbIn = numOrNull($("breath-before-in") ? $("breath-before-in").value : "");
-    const baIn = numOrNull($("breath-after-in") ? $("breath-after-in").value : "");
-    const b1In = numOrNull($("b1-diary-in") ? $("b1-diary-in").value : "");
-    const mode = lastSession.mode || "breath";
-    const score = Math.min(3, evalSel.length);
-    const list = getDiaries();
-    list.unshift({
-      date: dateStr,
-      mode: mode,
-      areaIndex: lastSession.areaIndex || 0,
-      min: lastSession.min || 0,
-      minutes: lastSession.minutes || 0,
-      evalKind: evalKind,
-      evalKeys: evalSel,
-      evalScore: score,
-      lymphV: evalKind === "lymph" ? score : null,
-      danV: evalKind === "dan" ? score : null,
-      feel: feelSel,
-      b1: (b1In === null ? state.breath1 : b1In),
-      breathBefore: bbIn === null ? state.breathBefore : bbIn,
-      breathAfter: baIn === null ? state.breathAfter : baIn,
-      memo: $("memo").value.trim()
-    });
-    if(b1In !== null) state.breath1 = b1In;
-    try{ localStorage.setItem(DIARY_KEY, JSON.stringify(list)); }catch(e){}
-    const feel = $("feel-chips");
-    if(feel) feel.querySelectorAll(".chip.on").forEach(c => c.classList.remove("on"));
-    const ev = $("eval-chips");
-    if(ev) ev.querySelectorAll(".chip.on").forEach(c => c.classList.remove("on"));
-    $("memo").value = "";
-    showTab("diary");
-    toast(state.lang === "ko" ? "일기를 저장했습니다." : "Saved to your journal.");
-  }
-
-  const BREATH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 8.2h9.5a2.55 2.55 0 1 0-2.55-2.55"/><path d="M3.4 13.2h11.7a2.55 2.55 0 1 1-2.55 2.55"/><path d="M3.4 18.2h6.3"/></svg>';
-
-  function diaryLabel(item){
-    const c = C();
-    if(item.mode === "dantian") return c.dantianTitle;
-    if(item.mode === "fifteen" || item.mode === "lymph" || item.mode === "combined") return c.fifteenTitle;
-    if(item.mode === "lymphOne") return c.areas[item.areaIndex || 0] ? c.areas[item.areaIndex || 0].name : c.lymphTitle;
-    if(item.mode === "eval") return c.evalTitle;
-    if(item.mode === "breath") return c.breath.label;
-    return item.label || item.mode || c.breath.label;
-  }
-
-  function renderDiary(){
-    const list = getDiaries();
-    const ko = state.lang === "ko";
-    const chart = $("chart");
-    if(chart){
-      chart.innerHTML = "";
-      const recent = list.slice(0, 7).reverse();
-      if(!recent.length){
-        chart.innerHTML = '<div class="empty-note" style="align-self:center;width:100%">' + C().breath.chartEmpty + '</div>';
-      }else{
-        recent.forEach(item=>{
-          const kind = item.evalKind || (item.danV && !item.lymphV ? "dan" : "lymph");
-          const raw = (item.evalScore != null) ? item.evalScore : (kind === "dan" ? (item.danV || 0) : (item.lymphV || 0));
-          const sc = Math.min(3, raw || 0);
-          const col = document.createElement("div");
-          col.className = "bar-col";
-          let inner = '<div class="bar-pair">';
-          if(sc) inner += '<div class="bar-thin ' + (kind === "dan" ? "dan" : "lym") + '" style="height:' + (sc * 32) + '%"></div>';
-          inner += '</div>';
-          col.innerHTML = inner + '<div class="bar-date">' + String(item.date || "").slice(5, 10) + '</div>';
-          chart.appendChild(col);
-        });
-      }
-    }
-
-    const dl = $("diary-list");
-    if(!dl) return;
-    if(!list.length){
-      dl.innerHTML = '<div class="empty-note">' + C().breath.none + '</div>';
-      return;
-    }
-    dl.innerHTML = list.map(item=>{
-      const feel = (item.feel || []).map(k => chipLabel(FEEL, k));
-      let meta = diaryLabel(item);
-      if(item.minutes) meta += " · " + item.minutes + (ko ? "분" : " min");
-      let html = '<div class="d-item">' +
-        '<div class="d-top"><span>' + item.date + '</span></div>' +
-        '<div class="d-meta">' + meta + '</div>';
-      const hasB = (item.breathBefore !== null && item.breathBefore !== undefined) ||
-                   (item.breathAfter !== null && item.breathAfter !== undefined);
-      if(hasB){
-        const bb = (item.breathBefore === null || item.breathBefore === undefined) ? "-" : item.breathBefore;
-        const ba = (item.breathAfter === null || item.breathAfter === undefined) ? "-" : item.breathAfter;
-        html += '<div class="d-meta">' + BREATH_ICON + ' ' + (ko ? "호흡 " : "breath ") + bb + " → " + ba +
-                (ko ? "회/분" : " per min") + '</div>';
-      }
-      if(item.b1 !== null && item.b1 !== undefined){
-        html += '<div class="d-meta">' + BREATH_ICON + ' ' +
-          (ko ? ("내쉰 숨 " + item.b1 + "회 · 1분 호흡") : (item.b1 + " out-breaths · one minute")) + '</div>';
-      }
-      /* 어느 길의 평가인지 — 그린(림프) / 골드(선) 배지 */
-      const kind = item.evalKind || (item.danV && !item.lymphV ? "dan" : (item.lymphV ? "lymph" : ""));
-      const keys = item.evalKeys && item.evalKeys.length
-        ? item.evalKeys
-        : (kind === "dan" ? (item.danV ? ["d" + item.danV] : []) : (item.lymphV ? ["l" + item.lymphV] : []));
-      if(kind){
-        html += '<div><span class="d-tag ' + (kind === "dan" ? "gold" : "leaf") + '">' +
-          (kind === "dan" ? (ko ? "단전주선" : "dantian") : (ko ? "림프 순환" : "lymph")) +
-          '</span></div>';
-      }
-      if(keys.length){
-        html += '<div>' + keys.map(k => '<span class="d-tag">' + evalLabel(kind || "lymph", k) + '</span>').join("") + '</div>';
-      }
-      if(feel.length){
-        html += '<div>' + feel.map(t => '<span class="d-tag">' + t + '</span>').join("") + '</div>';
-      }
-      if(item.memo) html += '<div class="d-memo">“' + item.memo + '”</div>';
-      html += '</div>';
-      return html;
-    }).join("");
-  }
-
-  function copyAll(){
-    const list = getDiaries();
-    const ko = state.lang === "ko";
-    if(!list.length){
-      toast(ko ? "복사할 일기가 없습니다." : "There is nothing to copy yet.");
-      return;
-    }
-    const txt = list.map(i=>{
-      const feel = (i.feel || []).map(k => chipLabel(FEEL, k)).join(", ");
-      const bits = [];
-      const kind = i.evalKind || (i.danV && !i.lymphV ? "dan" : (i.lymphV ? "lymph" : ""));
-      const keys = i.evalKeys && i.evalKeys.length ? i.evalKeys
-        : (kind === "dan" ? (i.danV ? ["d" + i.danV] : []) : (i.lymphV ? ["l" + i.lymphV] : []));
-      if(kind) bits.push((kind === "dan" ? (ko ? "단전주선" : "dantian") : (ko ? "림프 순환" : "lymph")) +
-        (keys.length ? "(" + keys.map(k => evalLabel(kind, k)).join("·") + ")" : ""));
-      if(i.b1 !== null && i.b1 !== undefined) bits.push((ko ? "내쉰 숨 " : "") + i.b1 + (ko ? "회" : " out-breaths"));
-      if(i.breathBefore !== null && i.breathBefore !== undefined || i.breathAfter !== null && i.breathAfter !== undefined){
-        bits.push("호흡 " + ((i.breathBefore === null || i.breathBefore === undefined) ? "-" : i.breathBefore) + " → " + ((i.breathAfter === null || i.breathAfter === undefined) ? "-" : i.breathAfter));
-      }
-      if(feel) bits.push(feel);
-      return "[" + i.date + "] " + diaryLabel(i) +
-        (i.minutes ? " · " + i.minutes + (ko ? "분" : " min") : "") +
-        (bits.length ? " · " + bits.join(" · ") : "") +
-        (i.memo ? "\n" + i.memo : "");
-    }).join("\n\n");
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(txt).then(
-        ()=> toast(ko ? "전체 일기를 복사했습니다." : "Copied all entries."),
-        ()=> toast(ko ? "복사하지 못했습니다." : "Could not copy.")
-      );
-    }
   }
 
   /* =========================================================
@@ -3866,10 +3461,8 @@
   window.closeFigModal = closeFigModal;
   window.startFromPosture = startFromPosture;
   window.setDanMode = setDanMode;
-  window.setEvalKind = setEvalKind;
   window.startFifteen = startFifteen;
   window.startDantian = startDantian;
-  window.openEval = openEval;
   window.togglePause = togglePause;
   window.restartSession = restartSession;
   window.prevSegment = prevSegment;
@@ -3881,9 +3474,6 @@
   window.playNote = playNote;
   window.toggleAcc = toggleAcc;
   window.skipBreath1 = skipBreath1;
-  window.saveDiary = saveDiary;
-  window.copyAll = copyAll;
-  window.again = again;
 
 })();
 </script>
