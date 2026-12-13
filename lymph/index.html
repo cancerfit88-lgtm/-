@@ -81,13 +81,15 @@
   .mark svg{width:27px;height:27px;display:block}
   .d-meta svg{width:14px;height:14px;display:inline-block;vertical-align:-2.5px;margin-right:3px}
 
-  /* ---------- hero ---------- */
-  .hero{margin-top:12px;border-radius:22px;overflow:hidden;background:linear-gradient(150deg,#FFF8EA 0%,#F9EDD7 52%,#F0E0C2 100%);border:1px solid #E7D3AC;box-shadow:0 8px 22px rgba(140,110,60,.09);display:flex;align-items:center;gap:12px;padding:9px 14px 9px 10px}
-  .hero-art{flex:0 0 auto;width:98px;height:98px;display:block;border-radius:50%;overflow:hidden}
-  .hero-art img{width:98px;height:98px;display:block;border-radius:50%;object-fit:cover;box-shadow:0 4px 12px rgba(40,70,58,.18)}
-  .hero-txt{padding:2px 0;flex:1;min-width:0}
-  .hero-txt .h1{font-size:20px;font-weight:900;color:#1B1810;line-height:1.42;letter-spacing:-.025em;word-break:keep-all}
-  .hero-txt .h2{font-size:14.5px;font-weight:600;color:#4E4331;line-height:1.55;margin-top:4px;word-break:keep-all}
+  /* ---------- hero — 두 카드에 자리를 내주고 얇은 한 줄로 ---------- */
+  .hero-line{margin-top:9px;display:flex;align-items:center;justify-content:center;gap:9px;padding:0 2px}
+  .hl-art{flex:0 0 auto;width:32px;height:32px;display:block;border-radius:50%;overflow:hidden}
+  .hl-art img{width:32px;height:32px;display:block;border-radius:50%;object-fit:cover;box-shadow:0 3px 9px rgba(40,70,58,.18)}
+  .hl-tx{font-size:13px;font-weight:600;color:#4E4331;line-height:1.5;letter-spacing:-.01em;word-break:keep-all}
+  .hl-tx b{font-size:13.5px;font-weight:900;color:#1B1810;letter-spacing:-.02em}
+  .hl-sep{margin:0 6px;color:#B8860B;font-weight:900}
+  html[lang="en"] .hl-tx, html[lang="en"] .hl-tx b{font-size:11.5px;line-height:1.45}
+  html[lang="en"] .hl-sep{margin:0 4px}
 
   /* ---------- section cards ---------- */
   .pcards{margin-top:16px;display:flex;flex-direction:column;gap:11px}
@@ -103,23 +105,23 @@
 
   /* ---------- two equal ways in ---------- */
   .duo{margin-top:11px;display:grid;grid-template-columns:1fr;gap:10px}
-  .duo-card{display:flex;flex-direction:column;background:#FFFFFF;border:1.5px solid var(--sand);border-radius:20px;padding:12px 15px 10px;box-shadow:0 10px 26px rgba(140,110,60,.12)}
+  .duo-card{display:flex;flex-direction:column;background:#FFFFFF;border:1.5px solid var(--sand);border-radius:22px;padding:15px 17px 13px;box-shadow:0 10px 26px rgba(140,110,60,.12)}
   .duo-top{display:flex;align-items:center;gap:10px}
-  .duo-num{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:var(--cream);color:var(--gold-d);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;line-height:1}
-  .duo-title{flex:1;min-width:0;font-size:19.5px;font-weight:900;color:var(--ink);line-height:1.3;letter-spacing:-.03em;word-break:keep-all}
-  .duo-time{flex:0 0 auto;margin-left:auto;padding:4px 9px;border-radius:999px;background:var(--cream-l);border:1px solid var(--sand);color:#6E4F00;font-size:12.5px;font-weight:800;line-height:1.35;white-space:nowrap}
-  .duo-sub{margin-top:4px;font-size:14.5px;color:#4B4234;font-weight:600;line-height:1.55;word-break:keep-all}
-  .duo-alt{display:inline-flex;align-self:center;align-items:center;justify-content:center;width:auto;margin-top:5px;padding:4px 8px;border:none;background:none;color:var(--gold-d);font-size:14px;font-weight:800;line-height:1.4;word-break:keep-all;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-  .duo-chips{margin-top:7px;display:flex;gap:7px}
-  .duo-chips .chip{flex:1;display:flex;align-items:center;justify-content:center;padding:9px 4px;border-radius:12px;font-size:16.5px;font-weight:800}
-  .duo-go{margin-top:8px;font-size:18.5px;padding:13px}
+  .duo-num{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:var(--cream);color:var(--gold-d);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;line-height:1}
+  .duo-title{flex:1;min-width:0;font-size:22px;font-weight:900;color:var(--ink);line-height:1.3;letter-spacing:-.03em;word-break:keep-all}
+  .duo-time{flex:0 0 auto;margin-left:auto;padding:5px 11px;border-radius:999px;background:var(--cream-l);border:1px solid var(--sand);color:#6E4F00;font-size:13px;font-weight:800;line-height:1.35;white-space:nowrap}
+  .duo-sub{margin-top:5px;font-size:16px;color:#4B4234;font-weight:600;line-height:1.55;word-break:keep-all}
+  .duo-alt{display:inline-flex;align-self:center;align-items:center;justify-content:center;width:auto;margin-top:6px;padding:6px 10px;border:none;background:none;color:var(--gold-d);font-size:14.5px;font-weight:800;line-height:1.4;word-break:keep-all;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  .duo-chips{margin-top:9px;display:flex;gap:7px}
+  .duo-chips .chip{flex:1;display:flex;align-items:center;justify-content:center;padding:11px 4px;border-radius:13px;font-size:19px;font-weight:800}
+  .duo-go{margin-top:10px;font-size:20px;padding:16px;border-radius:15px}
   /* 안내 멘트 / 싱잉볼만 — 작은 알약 토글 */
   .mode-pills{display:flex;gap:7px;margin-top:6px}
-  .mpill{padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:#FFFFFF;color:#4B4234;font-size:14px;font-weight:800;line-height:1.3;white-space:nowrap;letter-spacing:-.01em}
+  .mpill{padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);background:#FFFFFF;color:#4B4234;font-size:15.5px;font-weight:800;line-height:1.3;white-space:nowrap;letter-spacing:-.01em}
   .mpill.on{background:var(--warm-l);border-color:var(--warm-line);color:var(--warm-d)}
-  .duo-hint{margin-top:5px;font-size:12.5px;color:#5A4E3C;line-height:1.5;word-break:keep-all;text-align:center}
+  .duo-hint{margin-top:6px;font-size:13.5px;color:#5A4E3C;line-height:1.5;word-break:keep-all;text-align:center}
   .duo-toplink{flex:0 0 auto;margin-left:auto;padding:3px 2px;color:var(--gold-d);font-size:13.5px;font-weight:800;line-height:1.35;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-  .duo-last{margin-top:1px;font-size:13.5px;font-weight:700;color:#7A6E5C;line-height:1.5;text-align:center;letter-spacing:-.01em}
+  .duo-last{margin-top:3px;font-size:14px;font-weight:700;color:#7A6E5C;line-height:1.5;text-align:center;letter-spacing:-.01em}
   .done-time{margin-top:7px;font-size:14px;font-weight:800;color:#8E6B23;line-height:1.5;text-align:center;letter-spacing:-.01em}
   .done-time:empty{display:none}
   .pcard.solo{grid-template-columns:1fr auto}
@@ -184,12 +186,15 @@
   .mmk.on::after{border-color:rgba(231,185,92,.95);animation-duration:1.8s}
   @keyframes mmkpulse{0%{transform:scale(.55);opacity:0}22%{opacity:.8}70%{transform:scale(1.7);opacity:0}100%{transform:scale(1.7);opacity:0}}
   .mapcap{font-size:13px;color:#8A7A5C;line-height:1.6;padding:2px 8px 6px;word-break:keep-all}
-  .credit{margin:28px 6px 0;text-align:center;color:#8A8173;line-height:1.75}
-  .credit .cr1{font-size:15px;letter-spacing:.01em}
-  .credit .cr2{font-size:14px;color:#6B6357}
-  .credit .cr3{font-size:14px;margin-top:2px}
-  .credit .cr3 a{color:#8A6106;text-decoration:none;border-bottom:1px solid #E6D6AE;padding-bottom:1px}
-  .credit b{color:#4A443B;font-weight:700}
+  /* 명함으로 가는 버튼 — 홈 맨 아래, 손가락이 편히 닿는 크기로 */
+  .profile-card{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:26px 0 0;padding:15px 17px;border-radius:18px;background:var(--cream-l);border:1.5px solid var(--sand);text-align:left;text-decoration:none;box-shadow:0 6px 16px rgba(140,110,60,.08)}
+  .profile-card:active{transform:translateY(1px)}
+  .pc-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .pc-tx b{font-size:16.5px;font-weight:900;color:var(--gold-d);line-height:1.4;letter-spacing:-.02em;word-break:keep-all}
+  .pc-tx span{font-size:12.5px;font-weight:600;color:#6B6357;line-height:1.45;word-break:keep-all}
+  .credit{margin:10px 4px 0;text-align:center;color:#8A8173;line-height:1.6}
+  .credit .cr1{font-size:11px;font-weight:500;color:#8A8173;letter-spacing:0}
+  .credit b{color:#5D564A;font-weight:700}
   .effectline{margin:2px 0 14px;padding:13px 16px;border-radius:15px;background:linear-gradient(180deg,#FFF9EC,#FCF2DC);border:1px solid var(--sand);color:var(--gold-d);font-size:15px;font-weight:800;line-height:1.65;text-align:center;word-break:keep-all;letter-spacing:-.01em}
   .afterbody{font-size:14.5px;color:var(--ink2);line-height:1.85;word-break:keep-all}
   .afterbody ul{margin:4px 0 0;padding-left:18px}
@@ -230,6 +235,10 @@
 
   .caption{margin-top:14px;padding:20px 20px;border-radius:22px;background:#FFFCF4;border:1.5px solid #DCC69C;min-height:150px;box-shadow:inset 0 1px 0 #FFFFFF,0 2px 10px rgba(140,110,60,.06);display:flex;flex-direction:column;justify-content:center}
   .cap-text{font-size:22px;line-height:1.6;font-weight:700;color:#2B2519;letter-spacing:-.01em;word-break:keep-all}
+  /* 지금 목소리가 말하는 방향·부위 — 자막 위에 작게 한 줄 */
+  .cap-dir{display:none;font-size:13.5px;font-weight:800;line-height:1.45;letter-spacing:.005em;color:#3C5744;margin-bottom:7px;word-break:keep-all}
+  .cap-dir.on{display:block}
+  body.mode-dan .cap-dir{color:#75581A}
 
   .controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px}
   .ctrl-main{width:100%;height:64px;border-radius:999px;background:var(--gold-d);color:#FFFFFF;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 8px 20px rgba(138,97,6,.24)}
@@ -400,21 +409,20 @@
   .core-note{line-height:1.75}
   /* 상단 히어로 부제목 — 한 줄로 정돈 */
   .brand-sub{margin-top:7px;line-height:1.55;text-align:center;font-size:14.5px}
-  .hero-txt .h2{text-wrap:balance}
   html[lang="en"] .brand-sub{font-size:13.5px;line-height:1.55}
-  html[lang="en"] .hero-txt .h1{font-size:17.5px;line-height:1.33}
-  html[lang="en"] .hero-txt .h2{font-size:13.5px;line-height:1.5}
-  html[lang="en"] .duo-hint{font-size:12px;line-height:1.4}
+  html[lang="en"] .hl-tx{font-size:11.5px}
+  html[lang="en"] .hl-tx b{font-size:11.5px}
+  html[lang="en"] .duo-hint{font-size:12.5px;line-height:1.45}
   /* 작은 화면(360px급) — 첫 화면에 두 카드의 시작 버튼이 다 들어오도록 */
   @media (max-width:374px){
     .brand{font-size:27px}
     .brand-sub{font-size:13.5px}
-    .hero-art,.hero-art img{width:92px;height:92px}
-    .hero-txt .h1{font-size:18px;line-height:1.36}
-    .hero-txt .h2{font-size:13px;line-height:1.5;margin-top:3px}
-    .duo-title{font-size:18px}
-    .duo-time{font-size:12px;padding:3px 8px}
-    .duo-go{font-size:17.5px;padding:12px}
+    .hl-art,.hl-art img{width:28px;height:28px}
+    .hl-tx b{font-size:12.5px}
+    .duo-title{font-size:20px}
+    .duo-time{font-size:12px;padding:4px 8px}
+    .duo-go{font-size:18.5px;padding:14px}
+    .duo-chips .chip{font-size:17.5px;padding:10px 3px}
   }
 
   /* ---------- v3: 부위 그림 · 1분 호흡 · 접힌 홈 블록 ---------- */
@@ -445,8 +453,24 @@
   .homefold .afterbody{padding-bottom:16px}
   .mode-pills .mpill{flex:1;text-align:center;padding:8px 4px;font-size:13.5px;letter-spacing:-.02em}
 </style>
-<link rel="stylesheet" href="/install-guide.css?v=4" />
-<script src="/install-guide.js?v=4" data-banner-mount=".app" data-i18n="1"
+<link rel="stylesheet" href="/install-guide.css?v=5" />
+<script src="/install-guide.js?v=5" data-banner-mount=".app" data-i18n="1"
+        data-t-card-title-ko="🌱 매일 실천하고 소중한 분과 나누기"
+        data-t-card-sub-ko="매일 한 번 내 몸을 챙기는 15분 — 가까운 분께도 이 시간을 건네 보세요."
+        data-t-btn-install-ko="📱 내 폰에 두고 매일 실천하기"
+        data-t-btn-help-ko="📱 내 폰에 두고 매일 실천하기"
+        data-t-btn-copy-ko="💛 소중한 분께 선물하기 (링크 복사)"
+        data-t-copy-ok-ko="복사했어요 — 소중한 분께 붙여넣어 보내 보세요. 그분의 하루도 조금 가벼워집니다."
+        data-t-copy-fail-ko="주소창의 주소를 길게 눌러 복사한 뒤, 소중한 분께 보내 주세요."
+        data-t-installed-ko="홈 화면에 두었어요. 내일도 아이콘 한 번으로 이 15분을 이어가세요."
+        data-t-card-title-en="🌱 Practice daily, share with loved ones"
+        data-t-card-sub-en="Fifteen minutes for your own body each day — pass the same time on to someone close."
+        data-t-btn-install-en="📱 Save to phone for daily practice"
+        data-t-btn-help-en="📱 Save to phone for daily practice"
+        data-t-btn-copy-en="💛 Gift to a loved one (Copy link)"
+        data-t-copy-ok-en="Copied — paste it to someone close and send it. Their day gets a little lighter too."
+        data-t-copy-fail-en="Press and hold the address bar to copy the link, then send it to someone close."
+        data-t-installed-en="Saved to your Home Screen. Tomorrow, one tap keeps the fifteen minutes going."
         data-kakao-title-ko="📱 카카오톡에서는 소리가 끊기거나 홈 화면 설치가 안 돼요" defer></script>
 </head>
 <body>
@@ -464,15 +488,12 @@
 
   <!-- ================= HOME ================= -->
   <section id="screen-home" class="screen">
-    <div class="hero">
-      <picture class="hero-art">
+    <div class="hero-line">
+      <picture class="hl-art">
         <source srcset="/lymph/hero-flow.webp" type="image/webp" />
-        <img src="/lymph/hero-flow.jpg" alt="맑은 청록 물결과 그 위를 도는 금빛 순환의 빛" width="106" height="106" />
+        <img src="/lymph/hero-flow.jpg" alt="" width="32" height="32" />
       </picture>
-      <div class="hero-txt">
-        <div class="h1" id="t-hero1">오늘도 몸의 강물을 맑게</div>
-        <div class="h2" id="t-hero2">하루 15분, 한 번이면 충분합니다.</div>
-      </div>
+      <span class="hl-tx"><b id="t-hero1">오늘도 몸의 강물을 맑게</b></span>
     </div>
 
     <div class="duo">
@@ -592,10 +613,11 @@
       </div>
     </details>
 
+      <a class="profile-card" href="https://drena.co.kr/" target="_blank" rel="noopener" id="profile-card">
+        <span class="pc-tx"><b id="t-prof">김진유 박사 명함 · 소개 보기 ›</b><span id="t-profsub">이학박사 · 미국 RMCRI 암운동전문가</span></span>
+      </a>
       <div class="credit">
-        <div class="cr1">기획 · 제작 &nbsp;<b>김진유</b></div>
-        <div class="cr2">이학박사 · 미국 RMCRI 암운동전문가</div>
-        <div class="cr3"><a href="https://drena.co.kr">drena.co.kr</a></div>
+        <div class="cr1" id="t-credit">기획·제작 김진유 · AI 제작 지원 채근씨 (Pickle)</div>
       </div>
       <div class="hint" style="text-align:center;margin:10px 4px 6px" id="t-foot">교육과 자기관리를 위한 안내이며, 진단과 치료를 대신하지 않습니다.</div>
   </section>
@@ -776,6 +798,7 @@
     </div>
 
     <div class="caption">
+      <div class="cap-dir" id="p-dir"></div>
       <div class="cap-text" id="p-caption">편안히 앉아 호흡을 고릅니다.</div>
     </div>
 
@@ -874,6 +897,9 @@
     "t-beathint": {ko:"스무 번을 세기 어려울 때 아주 여린 물방울 소리로 박자를 알려 드립니다. 목소리 안내 중에는 울리지 않습니다.", en:"A very soft water-drop tone marks each of the twenty strokes when counting is hard. It stays quiet while the voice is speaking."},
     "t-hint":     {ko:"소리가 안 들리면 휴대폰 음량과 이어폰을 확인해 주세요. 카카오톡 안의 브라우저라면 크롬이나 삼성 인터넷으로 열어 주세요.", en:"If you hear nothing, check the phone volume and your earphones. Inside an in-app browser (KakaoTalk, etc.), open this page in Chrome or Samsung Internet."},
     "t-foot":     {ko:"교육과 자기관리를 위한 안내이며, 진단과 치료를 대신하지 않습니다.", en:"Guidance for education and self-care; it does not replace diagnosis or treatment."},
+    "t-prof":     {ko:"김진유 박사 명함 · 소개 보기 ›", en:"Dr. Jinyou Kim · Profile & Card ›"},
+    "t-profsub":  {ko:"이학박사 · 미국 RMCRI 암운동전문가", en:"Ph.D. · Cancer Exercise Specialist, RMCRI (USA)"},
+    "t-credit":   {ko:"기획·제작 김진유 · AI 제작 지원 채근씨 (Pickle)", en:"Created by Dr. Jinyou Kim · AI support by Chaegeun-ssi (Pickle)"},
     "t-lymphkind":{ko:"LYMPHATIC CLEARING", en:"LYMPHATIC CLEARING"},
     "t-lymph":    {ko:"림프절 순환", en:"Lymphatic clearing"},
     "t-lymphnote":{ko:"1 쇄골에서 8 오금까지, 한 부위 스무 번 이상, 내 몸이 편안한 만큼. 말단에서 중심으로 가볍게 쓸어 비웁니다.", en:"From the collarbone to behind the knee — twenty strokes or more at each site, as many as feel comfortable, always from the edge toward the centre."},
@@ -990,6 +1016,7 @@
       ],
       v5Cap10:"가슴에서 팔 · 배 · 허리 · 다리 끝까지 — \u201c내 몸을 사랑해\u201d",
       lymphClose:"오늘도 내 몸의 막혔던 물길이 맑게 열렸습니다. 고마운 내 몸을 가만히 토닥이며, 이제 고요히 채우는 시간으로.",
+      sideOther:"반대쪽도 같은 방향으로",
       singleIntro:"한 부위만 골라 하겠습니다. 손바닥을 따뜻하게 비벼, 그 온기로 스무 번 이상 가볍게. 시작합니다.",
       singleIntroCap:"한 부위만, 스무 번 이상 가볍게.",
       singleClose:"한 부위를 가볍게 마쳤습니다. 수고하셨습니다.",
@@ -1165,6 +1192,7 @@
       restCap:"Arms down, let the breath settle",
       ordinals:["First","Second","Third","Fourth","Fifth","Sixth","Seventh","Eighth"],
       lymphClose:"Today the river of the body has opened clear again. Have a light and comfortable day.",
+      sideOther:"the other side, the same way",
       singleIntro:"Just one site. Warm the palms, and with that warmth go lightly, twenty strokes or more. Let us begin.",
       singleIntroCap:"Just one site, twenty light strokes or more.",
       singleClose:"One site, lightly done. Well done.",
@@ -1489,7 +1517,7 @@
     if(noteEl) noteEl.textContent = isFace
       ? (ko ? "이마 → 눈가 → 눈아래 → 인중 → 입가 → 턱선 순서로 톡톡, 흉선은 위아래로 가볍게 쓸어 줍니다."
             : "Forehead → around the eyes → under the eyes → philtrum → mouth → jawline, tapping in that order; stroke the thymus lightly up and down.")
-      : ((cur && cur.caption) || (cur && cur.site) || "");
+      : ((cur && cueNow(cur, stepElapsed()).cap) || (cur && cur.caption) || (cur && cur.site) || "");
     big.alt = (cur && cur.figAlt) || (cur && cur.site) || "림프절 그림";
     m.classList.remove("hidden");
     document.body.classList.add("modal-open");
@@ -2140,6 +2168,146 @@
      사용자가 직접 낭독한 호흡·동작 대기 간격 그대로입니다. 트랙 맨 앞뒤의
      불필요한 무음만 0.3초 남기고 잘랐고, 음량은 전 트랙 -25.5 LUFS로 맞췄습니다.
      위 숫자는 audio/*.mp3 의 실제 길이(ffprobe)입니다. */
+  /* 2026-12-13 v5.2 — 트랙 하나가 한 부위를 말하는 동안에도, 목소리가 다음 구절로
+     넘어가는 그 순간에 자막·방향·그림이 함께 넘어가도록 만든 표입니다.
+     01~12 트랙을 Whisper로 받아써 문장·구절의 시작 시각을 얻고, ffmpeg silencedetect의
+     말소리 시작점과 대조해 0.1초 단위로 맞췄습니다. (측정: 자막 시각은 실제 말소리
+     시작보다 0.1~0.2초 앞 — 목소리가 나기 직전에 화면이 먼저 바뀝니다)
+       t    그 구절의 목소리가 시작되는 트랙 안 시각(초)
+       cap  그 순간의 자막
+       dir  방향·부위 한 줄(자막 위에 작게)
+       site 생략하면 단계 이름 그대로, 적으면 좌/우처럼 부위 이름이 바뀝니다
+       fig  생략하면 그 단계 그림 그대로, null 이면 그림 없이 */
+  const V5_CUES = {
+    "01": [
+      {t:0.0, cap:"하루 15분 — 내 몸의 막힌 물길을 여는 시간입니다.", dir:"앉아서 · 서서 · 누워서, 편한 자세로"},
+      {t:4.4, cap:"의자에 앉아도, 서서 해도, 편히 누워도 좋습니다.", dir:"가장 편한 자세 고르기"},
+      {t:10.9, cap:"가장 편한 자세로 어깨 힘을 툭 빼고, 숨을 한 번 내쉽니다.", dir:"어깨 힘 빼고 숨 고르기"},
+      {t:20.3, cap:"두 손바닥을 삭삭 비벼 따뜻하게 데웁니다.", dir:"손바닥 → 따뜻한 온기"},
+      {t:26.1, cap:"자, 이제 림프의 큰 문 여덟 곳을 순서대로 엽니다.", dir:"① 쇄골부터 ⑧ 오금까지"}
+    ],
+    "02": [
+      {t:0.0, cap:"첫째, 가장 중요한 쇄골 림프절입니다.", dir:"온몸의 물이 모이는 큰 문", site:"2. 쇄골 림프절 순환"},
+      {t:3.7, cap:"오른손 두 손가락으로 왼쪽 쇄골 위 우묵한 곳을 목 중앙 쪽으로 모읍니다.", dir:"왼쪽 쇄골 위 → 목 중앙", site:"2. 쇄골 림프절 순환 · 왼쪽"},
+      {t:19.8, cap:"쇄골 아래도 손바닥으로 바깥에서 안쪽으로 쓸어 모읍니다.", dir:"쇄골 아래 바깥 → 안쪽"},
+      {t:26.6, cap:"쇄골은 온몸의 노폐물이 마지막으로 빠져나가는 큰 문입니다.", dir:"쇄골 · 마지막 배출구", site:"2. 쇄골 림프절 순환"},
+      {t:31.0, cap:"온몸 림프의 대부분이 왼쪽 쇄골 아래로 모여, 왼쪽부터 먼저 엽니다.", dir:"왼쪽부터 여는 이유"},
+      {t:38.3, cap:"이제 왼손 두 손가락으로 오른쪽 쇄골 위를 목 중앙 쪽으로 모읍니다.", dir:"오른쪽 쇄골 위 → 목 중앙", site:"2. 쇄골 림프절 순환 · 오른쪽"},
+      {t:54.8, cap:"오른쪽 쇄골 아래도 바깥에서 안쪽으로 똑같이 쓸어 모읍니다.", dir:"쇄골 아래 바깥 → 안쪽"},
+      {t:69.0, cap:"자, 숨 한 번 내쉬고 양손끝을 가볍게 털어 줍니다.", dir:"숨 고르기 · 손끝 털기", site:"2. 쇄골 림프절 순환"}
+    ],
+    "03": [
+      {t:0.0, cap:"둘째, 귀밑 림프절입니다.", dir:"귀밑 · 턱 아래", site:"3. 귀밑 림프절 순환"},
+      {t:4.3, cap:"양손끝으로 귀 바로 아래 우묵한 곳에서부터 쇄골 쪽으로 꼼꼼히 흘려보냅니다.", dir:"귀밑 → 쇄골 쪽으로"},
+      {t:14.8, cap:"힘은 주지 말고, 천천히 쇄골 쪽으로 흘려보냅니다.", dir:"가볍게 · 천천히"},
+      {t:22.1, cap:"한 번 더, 귀 바로 아래에서 쇄골 쪽으로 꼼꼼하게.", dir:"귀밑 → 쇄골 · 한 번 더"},
+      {t:36.4, cap:"숨을 들이마시고 후 내쉬며, 양손목을 바깥으로 부드럽게 돌려 줍니다.", dir:"숨 고르기 · 손목 돌리기"}
+    ],
+    "04": [
+      {t:0.0, cap:"셋째, 목 옆선과 뒷목 림프절입니다.", dir:"목 앞은 피하고, 옆선과 뒷목", site:"4. 목 림프절 순환"},
+      {t:5.2, cap:"목 앞쪽은 피하고, 목 옆선과 뒷목을 쇄골 쪽으로 쓸어내립니다.", dir:"목 옆선 · 뒷목 → 쇄골"},
+      {t:15.7, cap:"고개를 정면으로 두고 양손을 뒷목에 올려, 뒷목에서 목 옆선을 지나 쇄골까지 둥글게.", dir:"뒷목 → 목 옆선 → 쇄골"},
+      {t:36.2, cap:"양손 바닥으로 목 양옆을 감싸서 쇄골까지 천천히 쓸어내립니다.", dir:"목 양옆 → 쇄골"},
+      {t:55.0, cap:"팔을 내리고, 두 어깨를 귀 쪽으로 으쓱 올렸다가 툭 내려놓습니다.", dir:"어깨 으쓱 → 툭"},
+      {t:64.2, cap:"한 번 더 — 어깨를 으쓱 올렸다 툭 내려놓습니다.", dir:"어깨 한 번 더"}
+    ],
+    "05": [
+      {t:0.0, cap:"넷째, 겨드랑이 림프절입니다.", dir:"겨드랑이 · 등 옆", site:"5. 겨드랑이 림프절 순환"},
+      {t:4.2, cap:"왼팔을 머리 위에 가볍게 올립니다.", dir:"왼팔 머리 위로", site:"5. 겨드랑이 림프절 순환 · 왼쪽"},
+      {t:7.2, cap:"오른손으로 겨드랑이 바깥에서 가슴 쪽으로 쓸어 모읍니다.", dir:"겨드랑이 바깥 → 가슴"},
+      {t:16.5, cap:"가슴이나 겨드랑이 수술 치료를 받으셨으면 두드리지 마시고,", dir:"수술 부위는 두드리지 않기"},
+      {t:22.2, cap:"손바닥으로 그 부위를 가만히 덮어만 줍니다.", dir:"손바닥으로 덮기만"},
+      {t:27.0, cap:"자, 이제 가볍게 톡톡 두드려 줍니다.", dir:"톡톡 두드리기"},
+      {t:36.5, cap:"오른팔을 머리 위에 올리고, 왼손으로 오른쪽 겨드랑이를 바깥에서 가슴 쪽으로.", dir:"오른팔 머리 위로 · 오른쪽", site:"5. 겨드랑이 림프절 순환 · 오른쪽"},
+      {t:54.8, cap:"그리고 가볍게 톡톡 두드려 줍니다.", dir:"톡톡 두드리기"},
+      {t:66.2, cap:"팔을 내리고, 열 손가락을 쫙 폈다 주먹을 쥐었다 펴며 손끝을 털어 줍니다.", dir:"손끝 털기 · 숨 고르기", site:"5. 겨드랑이 림프절 순환"}
+    ],
+    "06": [
+      {t:0.0, cap:"다섯째, 팔꿈치 림프절입니다.", dir:"팔꿈치 안쪽 · 팔", site:"6. 팔꿈치 림프절 순환"},
+      {t:3.2, cap:"왼팔을 심장 높이로 들고, 오른손으로 왼손등과 손바닥을 쓸어 줍니다.", dir:"왼팔 심장 높이 · 손등 → 손바닥", site:"6. 팔꿈치 림프절 순환 · 왼쪽"},
+      {t:13.2, cap:"손목 안쪽, 팔꿈치 안쪽을 세심하게 쓸어서,", dir:"손목 → 팔꿈치 안쪽"},
+      {t:22.4, cap:"왼쪽 겨드랑이와 쇄골까지 길게 쓱 쓸어올립니다.", dir:"팔꿈치 → 겨드랑이 → 쇄골"},
+      {t:35.1, cap:"이제 오른팔을 심장 높이로 들고, 왼손으로 오른쪽 손등과 손바닥을 쓸어 줍니다.", dir:"오른팔 심장 높이 · 손등 → 손바닥", site:"6. 팔꿈치 림프절 순환 · 오른쪽"},
+      {t:44.5, cap:"손목과 팔꿈치 안쪽을 세심하게 쓸어서,", dir:"손목 → 팔꿈치 안쪽"},
+      {t:55.6, cap:"오른쪽 겨드랑이와 쇄골까지 길게 쓱 쓸어올립니다.", dir:"팔꿈치 → 겨드랑이 → 쇄골"},
+      {t:65.1, cap:"양팔을 편히 내리고 두 손바닥을 비벼서,", dir:"손바닥 비비기", site:"6. 팔꿈치 림프절 순환"},
+      {t:72.6, cap:"손에 따뜻한 온기를 채우면서 숨을 고릅니다.", dir:"온기 채우기 · 숨 고르기"}
+    ],
+    "07": [
+      {t:0.0, cap:"여섯째, 복부 림프절입니다.", dir:"배꼽 둘레", site:"7. 복부 림프절 순환"},
+      {t:3.6, cap:"따뜻한 두 손을 배 위에 포갭니다.", dir:"두 손 포개기"},
+      {t:6.5, cap:"코로 숨을 들이마시고 입으로 길게 내쉽니다.", dir:"들이마시고 · 길게 내쉬기"},
+      {t:15.3, cap:"배꼽을 중심으로 시계 방향으로 둥글게 쓱 쓰다듬습니다.", dir:"배꼽 둘레 · 시계 방향"},
+      {t:42.5, cap:"식사 직후라면 누르지 말고, 따뜻한 손바닥의 온기만 전합니다.", dir:"식후엔 온기만"},
+      {t:49.8, cap:"두 손을 아랫배에 얹은 채 몸을 좌우로 살랑살랑 흔들며 숨을 고릅니다.", dir:"좌우로 살랑 · 숨 고르기"}
+    ],
+    "08": [
+      {t:0.0, cap:"일곱째, 서혜부 림프절입니다.", dir:"사타구니 · 엉덩이 · 허리", site:"8. 서혜부 림프절 순환"},
+      {t:3.3, cap:"하체의 붓기와 피로가 올라오는 큰 관문입니다.", dir:"하체의 큰 관문"},
+      {t:7.9, cap:"양손으로 양쪽 사타구니 접히는 선을 바깥에서 안쪽으로 쓱 쓸어 줍니다.", dir:"사타구니 바깥 → 안쪽"},
+      {t:21.0, cap:"골반이나 하복부 수술 치료를 받으셨으면 두드리지 말고 부드럽게 쓰다듬습니다.", dir:"수술 부위는 쓰다듬기만"},
+      {t:27.2, cap:"손날로 가볍게 두드려 줍니다.", dir:"손날 톡톡"},
+      {t:39.9, cap:"엉덩이와 허리도 주먹 쥔 손이나 손바닥으로 가볍게 풀어 줍니다.", dir:"엉덩이 · 허리 풀기"},
+      {t:57.9, cap:"양손목을 들고 엉덩이를 좌우로 살랑 움직이며 긴장을 풉니다.", dir:"엉덩이 좌우로 살랑"}
+    ],
+    "09": [
+      {t:0.0, cap:"여덟째, 무릎 뒤 오금 림프절입니다.", dir:"오금 · 발목", site:"9. 무릎 뒤 오금 림프절 순환"},
+      {t:5.7, cap:"앉거나 서 계시면 상체를 천천히 숙여 손바닥으로 오금을 감싸 줍니다.", dir:"서서 · 앉아서"},
+      {t:12.7, cap:"누워 계시면 한 발씩 가볍게 들어 올려 오금을 감싸 줍니다.", dir:"누워서 · 한 발씩"},
+      {t:18.1, cap:"먼저 왼 다리, 오금에서 허벅지 뒤를 따라", dir:"왼 다리 · 오금 → 허벅지 뒤", site:"9. 무릎 뒤 오금 · 왼쪽"},
+      {t:30.4, cap:"엉덩이와 사타구니 쪽으로 쓱쓱 모읍니다.", dir:"허벅지 → 엉덩이 → 사타구니"},
+      {t:41.1, cap:"이번에는 오른쪽 다리입니다.", dir:"오른 다리", site:"9. 무릎 뒤 오금 · 오른쪽"},
+      {t:44.4, cap:"오른쪽 오금에서 허벅지 뒤쪽,", dir:"오금 → 허벅지 뒤"},
+      {t:57.2, cap:"엉덩이와 사타구니 쪽으로 부드럽게 쓱쓱 모읍니다.", dir:"허벅지 → 엉덩이 → 사타구니"},
+      {t:67.7, cap:"숨을 고르고 천천히 제자리로 돌아옵니다.", dir:"숨 고르기", site:"9. 무릎 뒤 오금 림프절 순환"},
+      {t:77.0, cap:"이제 발목 펌프로 종아리 깊은 림프까지 짜올립니다.", dir:"발목 펌프"},
+      {t:83.6, cap:"누우셨으면 다리를 바닥에 내려놓고, 앉으셨으면 다리를 편히 뻗습니다.", dir:"다리 편히 두기"},
+      {t:90.0, cap:"발끝을 몸쪽으로 쭉 당겼다가 다시 앞으로 밀어냅니다.", dir:"발끝 당기기 → 밀어내기"},
+      {t:96.0, cap:"서 계시면 의자나 벽을 잡고 뒷꿈치를 가볍게 들었다 내립니다.", dir:"뒤꿈치 들었다 내리기"},
+      {t:104.1, cap:"종아리가 기분 좋게 당겨질 만큼만 반복합니다.", dir:"당겨질 만큼만"},
+      {t:109.7, cap:"하나, 둘, 셋 — 천천히 여덟까지 이어갑니다.", dir:"발목 펌프 세기"},
+      {t:136.3, cap:"자, 발과 다리 전체를 진동하듯 가볍게 털어냅니다.", dir:"다리 털기"},
+      {t:149.3, cap:"이제 발목을 안팎으로 둥글게 돌려 줍니다.", dir:"발목 돌리기"}
+    ],
+    "10": [
+      {t:0.0, cap:"여덟 곳의 림프를 모두 시원하게 흘렸습니다.", dir:"여덟 곳 완료", site:"여덟 부위 전신 쓸기"},
+      {t:4.9, cap:"이제 가슴 앞에 두 손을 포갑니다.", dir:"두 손 가슴 앞에"},
+      {t:10.3, cap:"마음을 담아 사랑을 건네며 천천히 내 몸을 어루만져 줍니다.", dir:"내 몸을 사랑으로"},
+      {t:18.3, cap:"먼저 가슴에서 시작해서,", dir:"가슴에서 시작"},
+      {t:29.0, cap:"배, 허리, 엉덩이를 거쳐 다리 바깥으로 내려갑니다.", dir:"배 → 허리 → 엉덩이 → 다리 바깥"},
+      {t:38.2, cap:"종아리와 발목까지 쓸어내립니다.", dir:"종아리 → 발목"},
+      {t:45.3, cap:"다리 안쪽과 무릎 안쪽,", dir:"다리 안쪽 · 무릎 안쪽"},
+      {t:51.0, cap:"안쪽 허벅지를 따라 올라와서,", dir:"안쪽 허벅지 → 위로"},
+      {t:60.9, cap:"배와 가슴으로 고요히 돌아옵니다.", dir:"배 · 가슴으로"},
+      {t:69.7, cap:"마지막으로 어깨에서,", dir:"어깨에서"},
+      {t:74.3, cap:"팔꿈치, 손끝까지 시원하게 쓸어내립니다.", dir:"팔꿈치 → 손끝"},
+      {t:81.3, cap:"아이고, 시원하다!", dir:"한 번 더 느껴 보기"},
+      {t:84.3, cap:"반대팔도 합니다.", dir:"반대팔도"},
+      {t:90.3, cap:"아이고, 시원하다!", dir:"양팔 다 시원하게"},
+      {t:93.6, cap:"묵은 노폐물과 피로를 내보냅니다.", dir:"노폐물 · 피로 내보내기"}
+    ],
+    "11": [
+      {t:0.0, cap:"자, 이제 손끝을 가볍게 마주대면서 톡톡 두드려 줍니다.", dir:"손끝 마주대기", site:"얼굴 · 흉선 · 단전", fig:9},
+      {t:10.3, cap:"손끝을 세워 정수리와 머리를 가볍게 톡톡 두드려 머리를 맑게 깨웁니다.", dir:"정수리 · 머리 톡톡", site:"얼굴 톡톡 · 머리"},
+      {t:29.1, cap:"뒷머리, 머리 옆, 머리 앞도 고루 톡톡.", dir:"뒷머리 · 머리 옆 · 머리 앞"},
+      {t:38.9, cap:"이제 이마와 눈 주변을 톡톡 가볍게 두드려 줍니다.", dir:"이마 · 눈 주변", site:"얼굴 톡톡"},
+      {t:51.9, cap:"입 주변과 턱선도 톡톡 기분 좋게 두드립니다.", dir:"입 주변 · 턱선"},
+      {t:60.6, cap:"입꼬리를 활짝 올려 미소 지어 봅니다.", dir:"미소 짓기"},
+      {t:66.6, cap:"그대로 가슴 중앙, 흉선으로 내려옵니다.", dir:"가슴 중앙 흉선", site:"흉선 톡톡", fig:null},
+      {t:71.6, cap:"흉선을 위아래로 가볍게 톡톡 두드려 줍니다.", dir:"흉선 위아래로"},
+      {t:78.2, cap:"이곳은 면역과 마음의 힘을 깨우는 중요한 자리입니다.", dir:"면역 · 마음의 힘"},
+      {t:84.4, cap:"수술 부위라면 손바닥으로 따뜻하게 덮어만 줍니다.", dir:"수술 부위는 덮기만"},
+      {t:97.4, cap:"이제 두 손을 아랫배 단전에 포개고, 코로 깊게 들이마시고 입으로 길게 내쉽니다.", dir:"아랫배 단전 · 긴 숨", site:"아랫배 단전"},
+      {t:113.9, cap:"따뜻한 온기가 온몸에 가득 찼습니다.", dir:"온기 가득"}
+    ],
+    "12": [
+      {t:0.0, cap:"오늘도 내 몸의 막혔던 물길이 맑게 열렸습니다.", dir:"오늘의 순환 완료", site:"여덟 부위 완료"},
+      {t:4.5, cap:"고마운 내 몸을 가만히 토닥이며, 이제 고요히 채우는 시간으로.", dir:"내 몸 토닥이기"},
+      {t:12.3, cap:"낮에는 활기차게, 밤에는 포근한 쉼으로 이어갑니다.", dir:"낮의 활기 · 밤의 쉼"},
+      {t:18.2, cap:"수고하셨습니다.", dir:"오늘의 순환을 마쳤습니다"}
+    ]
+  };
+
   const AUDIO_V = "20261213a";
   const VOICE_BASE = "audio/";
   let voiceEl = null;        /* 탭 한 번으로 열어 둔 공용 재생기 */
@@ -2491,7 +2659,7 @@
     mode:"", kick:"", min:0, areaIndex:0, startedAt:0, beatIdx:0, voiceEnd:null
   };
 
-  function stepOf(o){ return Object.assign({dur:30, kicker:"", site:"", count:0, caption:"", speech:[], group:"", restAt:null, endOnSpeech:false, holdFirst:false, aud:[]}, o); }
+  function stepOf(o){ return Object.assign({dur:30, kicker:"", site:"", dir:"", cues:[], count:0, caption:"", speech:[], group:"", restAt:null, endOnSpeech:false, holdFirst:false, aud:[]}, o); }
 
   /* Roughly how long a line takes at the chosen pace: Korean speech runs about
      five characters a second at rate 1 and each sentence waits a breath for the
@@ -2534,12 +2702,13 @@
      co: {rest, strokes, fillers, restLines} — the easy fifteen-minute course
      rests longer, drops one gentle line into the quiet of a two-handed site,
      and gives every site one of three closing lines in rotation. */
-  function pushSentences(sp, text, at, G, pace){
+  function pushSentences(sp, text, at, G, pace, meta){
     const parts = splitSentences(text || "");
     let t = at;
     parts.forEach((p, i)=>{
       if(i) t += G;
-      sp.push({at:Math.round(t * 10) / 10, text:p});
+      /* meta 는 그 줄이 화면에 남기는 방향·부위 (없으면 그대로) */
+      sp.push(Object.assign({at:Math.round(t * 10) / 10, text:p}, (i === 0 && meta) ? meta : null));
       t += estSpeech(p, pace);
     });
     return t;
@@ -2565,7 +2734,7 @@
     const leadDur = estSpeech(lead, pace);
     const aText = a.text + (a.meal ? " " + a.meal : "");
 
-    const sp = [{at:0, text:lead}];
+    const sp = [{at:0, text:lead, dir:a.dir}];
     let cursor = pushSentences(sp, aText, leadDur + G, G, pace);
 
     /* the second side is announced at the middle of the working time, never so
@@ -2574,7 +2743,7 @@
       const bDur = estSpeech(a.text2, pace);
       const latest = plannedRest - G - bDur;
       const bAt = Math.min(Math.max(cursor + G, plannedRest * 0.5), Math.max(cursor + G, latest));
-      cursor = pushSentences(sp, a.text2, bAt, G, pace);
+      cursor = pushSentences(sp, a.text2, bAt, G, pace, {dir:c.sideOther});
     }else{
       cursor += G;
     }
@@ -2782,6 +2951,14 @@
   /* 그 트랙의 목소리가 끝나고 0.4초 뒤 — 부위가 바뀌는 자리에 전환음이 한 번 울립니다 */
   function chimeAfter(id){ return Math.round((VOICE_TRACK[id] + 0.4) * 10) / 10; }
 
+  /* 그 트랙의 첫 구절로 단계의 첫 화면(부위 이름 · 방향 · 그림)을 맞춥니다.
+     단계가 시작되는 순간의 화면이 첫 구절과 어긋나지 않게 하는 자리입니다. */
+  function v5CueBase(id){
+    const list = V5_CUES[id] || [];
+    const f = list[0] || null;
+    return {cues:list, cap:(f && f.cap) || "", dir:(f && f.dir) || "", site:(f && f.site) || "", fig:(f ? f.fig : undefined)};
+  }
+
   /* 1부 — v5 대본 01~12 */
   function buildFifteenVoice(){
     const c = C();
@@ -2790,35 +2967,44 @@
     const caps = c.v5AreaCaps || [];
 
     /* ① 시작 · 자세 & 손 열기 (01) — 말이 끝난 뒤 숨 한 번의 여유 */
-    steps.push(stepOf({dur:v5Dur("01", V5.prepTail), kicker:c.kGather, site:c.gatherSite,
-      count:0, caption:c.v5Cap1 || c.gatherCap, speech:[], group:"gather",
+    const q1 = v5CueBase("01");
+    steps.push(stepOf({dur:v5Dur("01", V5.prepTail), kicker:c.kGather, site:q1.site || c.gatherSite,
+      dir:q1.dir, cues:q1.cues,
+      count:0, caption:q1.cap || c.v5Cap1 || c.gatherCap, speech:[], group:"gather",
       aud:[{t:0, id:"01"}], chimeAt:chimeAfter("01")}));
 
     /* ② 여덟 부위 (02~09) — ⑧ 오금은 누워서 한 발씩 들기 · 발목 펌프 10초 */
     c.areas.forEach((a, i)=>{
       const id = String(i + 2).padStart(2, "0");       /* 02 … 09 */
       const tail = (i === 7) ? V5.kneeTail : V5_REST;
+      const q = v5CueBase(id);
       steps.push(stepOf({dur:v5Dur(id, tail), kicker:(i + 1) + " / " + NL,
-        site:(i + 1) + ". " + a.title, count:0,
-        caption:caps[i] || (a.pos + " · " + a.dir),
+        site:q.site || ((i + 1) + ". " + a.title), dir:q.dir, cues:q.cues, count:0,
+        caption:q.cap || caps[i] || (a.pos + " · " + a.dir),
         restAt:Math.round(VOICE_TRACK[id] * 10) / 10, chimeAt:chimeAfter(id),
         speech:[], group:"area" + i, area:i, aud:[{t:0, id:id}]}));
     });
 
     /* ③ 여덟 부위 전신 쓰다듬기 (10) */
-    steps.push(stepOf({dur:v5Dur("10", V5.sweepTail), kicker:c.kSweep, site:c.sweepSite,
-      count:0, caption:c.v5Cap10 || c.sweepCap, speech:[], group:"sweep",
+    const q10 = v5CueBase("10");
+    steps.push(stepOf({dur:v5Dur("10", V5.sweepTail), kicker:c.kSweep, site:q10.site || c.sweepSite,
+      dir:q10.dir, cues:q10.cues,
+      count:0, caption:q10.cap || c.v5Cap10 || c.sweepCap, speech:[], group:"sweep",
       aud:[{t:0, id:"10"}], chimeAt:chimeAfter("10")}));
 
-    /* ④ 얼굴 톡톡 · 흉선 · 단전 (11) */
-    steps.push(stepOf({dur:v5Dur("11", V5.faceTail), kicker:c.kFill, site:c.fillSite,
-      count:0, caption:c.fillFace, speech:[], group:"fill", aud:[{t:0, id:"11"}],
+    /* ④ 얼굴 톡톡 · 흉선 · 단전 (11) — 얼굴 그림은 얼굴 구간에서만, 흉선으로 내려가면 거둡니다 */
+    const q11 = v5CueBase("11");
+    steps.push(stepOf({dur:v5Dur("11", V5.faceTail), kicker:c.kFill, site:q11.site || c.fillSite,
+      dir:q11.dir, cues:q11.cues,
+      count:0, caption:q11.cap || c.fillFace, speech:[], group:"fill", aud:[{t:0, id:"11"}],
       chimeAt:chimeAfter("11"),
       fig:9, figAlt:"이마·눈가·눈아래·인중·입가·턱선을 톡톡 두드리는 지점"}));
 
     /* ⑤ 비우기 마무리 훅 (12) — 말이 끝나면 잔잔한 음악이 흐르며 천천히 잦아듭니다 */
-    steps.push(stepOf({dur:v5Dur("12", V5.closeTail), kicker:c.closeSite, site:c.closeAll,
-      count:0, caption:c.lymphClose, speech:[], group:"close", aud:[{t:0, id:"12"}],
+    const q12 = v5CueBase("12");
+    steps.push(stepOf({dur:v5Dur("12", V5.closeTail), kicker:c.closeSite, site:q12.site || c.closeAll,
+      dir:q12.dir, cues:q12.cues,
+      count:0, caption:q12.cap || c.lymphClose, speech:[], group:"close", aud:[{t:0, id:"12"}],
       bellEnd:Math.round((VOICE_TRACK["12"] + 0.6) * 10) / 10, bellDeep:true}));
 
     return steps;
@@ -3124,23 +3310,55 @@
     return text;
   }
 
+  /* 지금 이 순간의 자막·방향·부위 이름·그림.
+     v5.2 녹음 코스는 그 트랙 안 구절의 시작 시각(cues)을, 기기 목소리 코스는
+     지금 말하는 줄(speech)을 따라갑니다. 둘 다 화면이 목소리를 앞서 가지 않습니다. */
+  function cueNow(s, e){
+    if(s.cues && s.cues.length){
+      /* 부위 이름과 그림은 그 구절이 새로 정할 때만 바뀌고, 정하지 않은 구절은
+         앞 구절의 것을 그대로 이어받습니다 (왼쪽 → 아래 → 오른쪽이 한 흐름으로) */
+      let c = s.cues[0], site = s.site, fig;
+      for(let i = 0; i < s.cues.length; i++){
+        if(s.cues[i].t > e + 0.02) break;
+        c = s.cues[i];
+        if(c.site) site = c.site;
+        if(c.fig !== undefined) fig = c.fig;
+      }
+      return {cap:c.cap || "", dir:c.dir || "", site:site, fig:fig};
+    }
+    let line = null;
+    s.speech.forEach(sp=>{ if(sp.at <= e + 0.05) line = sp; });
+    return {cap:(line && line.text) || "", dir:(line && line.dir) || s.dir || "",
+            site:(line && line.site) || s.site, fig:undefined};
+  }
+
   function renderPractice(){
     const s = session.steps[session.idx];
     if(!s) return;
     const e = stepElapsed();
     const left = Math.max(0, Math.ceil(s.dur - e));
     const resting = s.restAt != null && e >= s.restAt;
+    const q = cueNow(s, e);
 
     $("p-kick").textContent = session.paused ? C().paused : (resting ? C().restKind : s.kicker);
-    $("p-site").textContent = s.site;
+    $("p-site").textContent = q.site || s.site;
+    /* 방향·부위 한 줄 — 목소리가 왼쪽을 말하는지 오른쪽을 말하는지 눈으로도 따라갑니다 */
+    const dirEl = $("p-dir");
+    if(dirEl){
+      const dirNow = resting ? "" : (q.dir || "");
+      if(dirEl.textContent !== dirNow) dirEl.textContent = dirNow;
+      dirEl.classList.toggle("on", !!dirNow);
+    }
 
     const FIG_V = "20261210a";
   /* 타이머 원 안 그림 — 여덟 부위는 그 부위 확대 그림(fig/1~8),
-       얼굴 톡톡 단계는 지점 도해(fig/9)를 단계가 직접 지정합니다 */
+       얼굴 톡톡 단계는 지점 도해(fig/9)를 단계가 직접 지정합니다.
+       구절이 흉선·아랫배로 넘어가면 그림도 그 자리에서 거둡니다(cues 의 fig:null) */
     const ringEl = $("ring");
     if(ringEl){
-      const figNo = (s.fig !== undefined && s.fig !== null) ? s.fig
-                  : ((s.area !== undefined && s.area !== null && s.area >= 0) ? s.area + 1 : null);
+      const figNo = (q.fig !== undefined) ? q.fig
+                  : ((s.fig !== undefined && s.fig !== null) ? s.fig
+                  : ((s.area !== undefined && s.area !== null && s.area >= 0) ? s.area + 1 : null));
       ringEl.classList.toggle("has-fig", figNo !== null);
       if(figNo !== null){
         const img = $("p-fig-img");
@@ -3154,7 +3372,7 @@
     }
     if(resting){
       $("p-count").textContent = "\u00a0";
-      $("p-caption").textContent = captionAt(s, e) || C().restCap;
+      $("p-caption").textContent = C().restCap;
     }else{
       if(s.count){
         const n = Math.min(s.count, 1 + Math.floor((e / countSpan(s)) * s.count));
@@ -3162,7 +3380,7 @@
       }else{
         $("p-count").textContent = "\u00a0";
       }
-      $("p-caption").textContent = captionAt(s, e) || s.caption;
+      $("p-caption").textContent = q.cap || s.caption;
     }
     $("p-time").textContent = fmt(left);
     const totalElapsed = session.elapsedBefore + e;

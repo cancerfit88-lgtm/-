@@ -105,7 +105,17 @@
   function lang() {
     return (i18n && document.documentElement.lang === 'en') ? 'en' : 'ko';
   }
+  /* 페이지마다 문구를 바꿀 수 있습니다 — 스크립트 태그에
+     data-t-card-title-ko="…" 처럼 그 문구의 이름 앞에 t를 붙여 씁니다.
+     (림프 앱은 「매일 실천하고 나누기」로 카드 문구를 바꿔 씁니다) */
+  function override(key) {
+    var l = lang();
+    var name = 't' + key.charAt(0).toUpperCase() + key.slice(1) + (l === 'en' ? 'En' : 'Ko');
+    return (cfg[name] != null) ? cfg[name] : null;
+  }
   function t(key) {
+    var o = override(key);
+    if (o != null) return o;
     var l = lang();
     var v = (T[l] && T[l][key] != null) ? T[l][key] : T.ko[key];
     return v == null ? '' : v;
