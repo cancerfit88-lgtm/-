@@ -429,8 +429,46 @@
   /* ---------- v3: 부위 그림 · 1분 호흡 · 접힌 홈 블록 ---------- */
   .ring{width:316px;height:316px}
   .ring-inner{inset:30px}
-  .ring-fig{display:none;cursor:pointer;width:126px;height:126px;border-radius:50%;overflow:hidden;margin:5px auto 0;background:#FFFFFF;border:3px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(120,150,130,.5),0 6px 16px rgba(60,87,68,.16)}
+  .ring-fig{display:none;position:relative;cursor:pointer;width:126px;height:126px;border-radius:50%;overflow:hidden;margin:5px auto 0;background:#FFFFFF;border:3px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(120,150,130,.5),0 6px 16px rgba(60,87,68,.16)}
   .ring-fig img{display:block;width:100%;height:100%;object-fit:cover}
+  /* 부위 그림 위에 얹는 방향 화살표 — 흰 테두리를 두른 굵은 청록이라
+     작은 원 안에서도 배경·피부와 확실히 갈라집니다 */
+  .fig-ov{display:block;width:100%;height:100%}
+  .fig-ov .fa-l{fill:none;stroke:#0B6E63;stroke-width:15;stroke-linecap:round;stroke-linejoin:round}
+  .fig-ov .fa-c{fill:none;stroke:#FFFFFF;stroke-width:25;stroke-linecap:round;stroke-linejoin:round;opacity:.94}
+  .fig-ov .fa-h{fill:#0B6E63}
+  .fig-ov .fa-hc{fill:#FFFFFF;stroke:#FFFFFF;stroke-width:9;stroke-linejoin:round}
+  .fig-ov .fa-soft .fa-l{stroke-width:11;opacity:.9}
+  .fig-ov .fa-soft .fa-c{stroke-width:19;opacity:.55}
+  .fig-ov .fa-soft .fa-h{opacity:.9}
+  .fig-ov .fa-soft .fa-hc{opacity:.55;stroke-width:6}
+  .fig-ov[data-side="l"] .fa[data-side="r"],
+  .fig-ov[data-side="r"] .fa[data-side="l"]{opacity:.14}
+  /* 지금 하지 않는 쪽은 획만 흐리게 — 흰 테두리까지 남기면 회색 덩어리로 보입니다 */
+  .fig-ov[data-side="l"] .fa[data-side="r"] .fa-c,
+  .fig-ov[data-side="r"] .fa[data-side="l"] .fa-c{opacity:0}
+  .fig-ov .ring-d{fill:none;stroke:#0B6E63;stroke-width:3.4;stroke-dasharray:10 9;opacity:.8}
+  .fig-ov .ln{fill:#F7C9B7;stroke:#FFFFFF;stroke-width:2.4;opacity:.95}
+  .fig-ov .thy{fill:#F7C9B7;opacity:.55}
+  .fig-ov .thy-r{fill:none;stroke:#FFFFFF;stroke-width:7;stroke-dasharray:11 10;opacity:.8}
+  .fig-ov .thy-rl{fill:none;stroke:#0B6E63;stroke-width:3.4;stroke-dasharray:11 10;opacity:.75}
+  /* 1024px대 그림은 획을 두 배로 */
+  .fig-ov.f2 .fa-l{stroke-width:30}
+  .fig-ov.f2 .fa-c{stroke-width:50}
+  .fig-ov.f2 .fa-hc{stroke-width:18}
+  .fig-ov.f2 .ln{stroke-width:4.8}
+  .fig-ov.f2 .no-x{stroke-width:26}
+  .fig-ov.f2 .no-x-c{stroke-width:50}
+  .fig-ov .no-x{fill:none;stroke:#B4462F;stroke-width:13;stroke-linecap:round}
+  .fig-ov .no-x-c{fill:none;stroke:#FFFFFF;stroke-width:25;stroke-linecap:round;opacity:.94}
+  .fig-ov .lb{font-family:'Noto Sans KR','Noto Sans',sans-serif;font-weight:800;font-size:34px;fill:#0B6E63;stroke:#FFFFFF;stroke-width:9;paint-order:stroke;stroke-linejoin:round}
+  .map-ov{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+  .map-ov .fa-l{fill:none;stroke:#0B6E63;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}
+  .map-ov .fa-c{fill:none;stroke:#FFFFFF;stroke-width:27;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+  .map-ov .fa-h{fill:#0B6E63}
+  .map-ov .fa-hc{fill:#FFFFFF;stroke:#FFFFFF;stroke-width:9;stroke-linejoin:round}
+  .map-ov > g.fa{opacity:0;transition:opacity .35s}
+  .map-ov > g.fa.on{opacity:1}
   .ring.has-fig .ring-fig{display:block}
   .ring.has-fig .ring-site{font-size:15.5px;line-height:1.3;margin-top:3px}
   .ring.has-fig .ring-time{font-size:27px;margin-top:5px;line-height:1.05}
@@ -638,6 +676,7 @@
       <div class="mapbox">
         <div class="mapwrap">
           <img class="mapimg" id="map-img" alt="림프절 부위 지도" src="lymph-map-v2.webp" decoding="async" />
+            <svg class="map-ov" id="map-ov" viewBox="0 0 640 1284" aria-hidden="true"></svg>
             <span class="mmk" style="--x:41.41%;--y:21.18%;--d:0.45s">1</span>
             <span class="mmk" style="--x:44.22%;--y:12.46%;--d:0.90s">2</span>
             <span class="mmk" style="--x:46.41%;--y:16.59%;--d:1.35s">3</span>
@@ -768,7 +807,7 @@
         <span class="pr-kind" id="t-figkind">FACE POINTS</span>
         <button class="pr-close" onclick="closeFigModal()" aria-label="close">✕</button>
       </div>
-      <img id="fig-modal-img" alt="얼굴 깨우기 지점 — 이마·눈가·눈아래·인중·입가·턱선과 흉선" style="display:block;width:100%;border-radius:16px;border:1px solid var(--sand)" />
+      <svg id="fig-modal-svg" class="fig-ov" viewBox="0 0 512 512" preserveAspectRatio="xMidYMid meet" role="img" aria-label="림프절 위치와 방향" style="display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--sand);background:#FBF7EF"></svg>
       <div class="sec-note" style="margin:10px 2px 0;text-align:center" id="t-fignote">이마 → 눈가 → 눈아래 → 인중 → 입가 → 턱선 순서로 톡톡, 흉선은 위아래로 가볍게 쓸어 줍니다.</div>
     </div>
   </div>
@@ -791,7 +830,7 @@
       <div class="ring-inner">
         <div class="ring-kind" id="p-kick">LYMPH</div>
         <div class="ring-site" id="p-site">1. 쇄골 림프절 순환</div>
-        <div class="ring-fig" id="p-fig" onclick="openFigModal()" title="눌러서 크게 보기"><img id="p-fig-img" alt="" /></div>
+        <div class="ring-fig" id="p-fig" onclick="openFigModal()" title="눌러서 크게 보기"><svg id="p-fig-svg" class="fig-ov" viewBox="0 0 512 512" preserveAspectRatio="xMidYMid slice" role="img" aria-label=""></svg></div>
         <div class="ring-time" id="p-time">1:05</div>
         <div class="ring-count" id="p-count">1 / 20회</div>
         <div class="ring-sub" id="p-sub"></div>
@@ -1499,27 +1538,21 @@
     document.body.classList.remove("modal-open");
   }
   function openFigModal(){
-    const img = $("p-fig-img");
-    const big = $("fig-modal-img");
+    const ringSvg = $("p-fig-svg");
+    const big = $("fig-modal-svg");
     const m = $("fig-modal");
-    if(!img || !big || !m) return;
-    const src = (img.dataset && img.dataset.large) ? img.dataset.large : img.getAttribute("src");
-    if(!src) return;
-    big.src = src;
-    /* 지금 단계의 그림에 맞는 이름과 한 줄 설명 — 부위 그림이면 그 부위의 방향을,
-       얼굴 그림이면 얼굴 순서를 적습니다(전에는 어느 그림이든 FACE POINTS 로 나왔습니다) */
+    if(!ringSvg || !big || !m) return;
+    const no = parseInt(ringSvg.dataset.fig || "", 10);
+    if(!no) return;
+    /* 같은 그림을 크게 — 원 안과 똑같은 화살표가 함께 커집니다 */
+    renderFigIn(big, no, ringSvg.dataset.side || "");
+    big.style.transform = ringSvg.style.transform || "";
     const ko = state.lang === "ko";
-    const cur = (session.active && session.steps[session.idx]) ? session.steps[session.idx] : null;
-    const large = (img.dataset && img.dataset.large) || "";
-    const isFace = /face-map/.test(large) || (cur && cur.fig === 9);
     const kindEl = $("t-figkind"), noteEl = $("t-fignote");
-    if(kindEl) kindEl.textContent = isFace ? "FACE POINTS"
-      : (ko ? "림프절 위치와 방향" : "LYMPH NODE · POSITION AND DIRECTION");
-    if(noteEl) noteEl.textContent = isFace
-      ? (ko ? "이마 → 눈가 → 눈아래 → 인중 → 입가 → 턱선 순서로 톡톡, 흉선은 위아래로 가볍게 쓸어 줍니다."
-            : "Forehead → around the eyes → under the eyes → philtrum → mouth → jawline, tapping in that order; stroke the thymus lightly up and down.")
-      : ((cur && cueNow(cur, stepElapsed()).cap) || (cur && cur.caption) || (cur && cur.site) || "");
-    big.alt = (cur && cur.figAlt) || (cur && cur.site) || "림프절 그림";
+    const kind = no === 9 ? "FACE POINTS" : (no === 10 ? (ko ? "흉선 · THYMUS" : "THYMUS") : (ko ? "림프절 위치와 방향" : "LYMPH NODE · POSITION AND DIRECTION"));
+    if(kindEl) kindEl.textContent = kind;
+    const note = FIG_NOTE[no];
+    if(noteEl) noteEl.textContent = (note && (note[state.lang] || note.ko)) || "";
     m.classList.remove("hidden");
     document.body.classList.add("modal-open");
   }
@@ -1555,6 +1588,7 @@
     const step = ()=>{
       ms.forEach(m => m.classList.remove("on"));
       if(ms[markI]) ms[markI].classList.add("on");
+      markArrow(markI + 1);
       markI = (markI + 1) % ms.length;
     };
     step();
@@ -1563,6 +1597,27 @@
   function stopMarkTour(){
     if(markTimer){ clearInterval(markTimer); markTimer = null; }
     markEls().forEach(m => m.classList.remove("on"));
+    markArrow(0);
+  }
+  /* 지도 위에 지금 비추는 부위의 방향 화살표 하나만 — 8개를 한번에 얹으면
+     작은 전신도 위에서 서로 엉킵니다 */
+  function markArrow(n){
+    const box = $("map-ov");
+    if(!box) return;
+    if(!box.dataset.built){ box.innerHTML = mapArt(); box.dataset.built = "1"; }
+    box.querySelectorAll(".fa").forEach(g=> g.classList.toggle("on", g.dataset.mk === String(n)));
+  }
+  function mapArt(){
+    const g = (mk, s)=> '<g class="fa" data-mk="' + mk + '">' + s + '</g>';
+    return g(1, faOne("M186 296 Q214 300 238 298", "b", 238, 298, .98, .1, 26) + faOne("M414 296 Q386 300 362 298", "b", 362, 298, -.98, .1, 26))
+      + g(2, faOne("M248 150 Q254 176 256 200", "b", 256, 200, .1, .99, 24))
+      + g(3, faOne("M318 178 Q312 202 310 224", "b", 310, 224, -.12, .99, 24))
+      + g(4, faOne("M180 398 Q210 404 236 400", "b", 236, 400, .98, .12, 24))
+      + g(5, faOne("M146 530 Q152 502 160 482", "b", 160, 482, .3, -.95, 24))
+      + g(6, '<path class="fa-c" d="M310 486 A60 60 0 1 1 282 480"/><path class="fa-l" d="M310 486 A60 60 0 1 1 282 480"/>'
+            + '<polygon class="fa-hc" points="278,458 278,484 302,471"/><polygon class="fa-h" points="278,458 278,484 302,471"/>')
+      + g(7, faOne("M212 704 Q228 694 244 686", "b", 244, 686, .9, -.4, 24) + faOne("M392 704 Q376 694 360 686", "b", 360, 686, -.9, -.4, 24))
+      + g(8, faOne("M252 1022 Q248 1000 250 984", "b", 250, 984, 0, -1, 22) + faOne("M386 1022 Q390 1000 388 984", "b", 388, 984, 0, -1, 22));
   }
 
   /* =========================================================
@@ -2446,11 +2501,11 @@
       {t:38.9, cap:"이제 이마와 눈 주변을 톡톡 가볍게 두드려 줍니다.", dir:"이마 · 눈 주변", site:"얼굴 톡톡"},
       {t:51.9, cap:"입 주변과 턱선도 톡톡 기분 좋게 두드립니다.", dir:"입 주변 · 턱선"},
       {t:60.6, cap:"입꼬리를 활짝 올려 미소 지어 봅니다.", dir:"미소 짓기"},
-      {t:66.6, cap:"그대로 가슴 중앙, 흉선으로 내려옵니다.", dir:"가슴 중앙 흉선", site:"흉선 톡톡", fig:null},
+      {t:66.6, cap:"그대로 가슴 중앙, 흉선으로 내려옵니다.", dir:"가슴 중앙 흉선", site:"흉선 톡톡", fig:10},
       {t:71.6, cap:"흉선을 위아래로 가볍게 톡톡 두드려 줍니다.", dir:"흉선 위아래로"},
       {t:78.2, cap:"이곳은 면역과 마음의 힘을 깨우는 중요한 자리입니다.", dir:"면역 · 마음의 힘"},
       {t:84.4, cap:"수술 부위라면 손바닥으로 따뜻하게 덮어만 줍니다.", dir:"수술 부위는 덮기만"},
-      {t:97.4, cap:"이제 두 손을 아랫배 단전에 포개고, 코로 깊게 들이마시고 입으로 길게 내쉽니다.", dir:"아랫배 단전 · 긴 숨", site:"아랫배 단전"},
+      {t:97.4, cap:"이제 두 손을 아랫배 단전에 포개고, 코로 깊게 들이마시고 입으로 길게 내쉽니다.", dir:"아랫배 단전 · 긴 숨", site:"아랫배 단전", fig:null},
       {t:113.9, cap:"따뜻한 온기가 온몸에 가득 찼습니다.", dir:"온기 가득"}
     ],
     "12": [
@@ -3519,6 +3574,150 @@
             site:(line && line.site) || s.site, fig:undefined};
   }
 
+  /* =========================================================
+     부위 그림 위의 방향 표시 (v5.3 · 2026-12-13)
+     ---------------------------------------------------------
+     그림 위에 방향 화살표를 SVG로 얹습니다. 굵은 청록 획에 흰 테두리를
+     둘러, 126px짜리 원 안에서도 어느 쪽으로 쓸고 모으는지 한눈에 보입니다.
+     좌/우 단계(site 에 ‘왼쪽·오른쪽’)에서는 그쪽 화살표만 진하게 남고,
+     한쪽만 보이는 그림(4 겨드랑이·5 팔꿈치)은 그림째 좌우를 뒤집어
+     지금 하는 쪽이 화면에 오도록 합니다.
+     ========================================================= */
+  const FIG_V = "20261213b";
+  const FIG_META = {
+    1:{w:512,h:512},
+    2:{w:512,h:512},
+    3:{w:512,h:512},
+    4:{w:512,h:512, flip:"l"},   /* 그림은 오른팔을 올린 모습 — 왼팔 단계에서 뒤집습니다 */
+    5:{w:512,h:512, flip:"r"},   /* 그림은 왼팔 — 오른팔 단계에서 뒤집습니다 */
+    6:{w:512,h:512},
+    7:{w:512,h:512},
+    8:{w:512,h:512},
+    9:{w:1024,h:1024},
+    10:{w:512,h:512}
+  };
+  const FIG_ALT = {
+    1:{ko:"쇄골 림프절 — 양쪽 쇄골 위·아래에서 목 중앙 오목한 곳으로 모읍니다", en:"Clavicle nodes — sweep above and below both collarbones to the hollow of the neck"},
+    2:{ko:"귀밑 림프절 — 양쪽 귀밑에서 쇄골 쪽으로 내려보냅니다", en:"Behind-the-ear nodes — flow down from below each ear toward the collarbone"},
+    3:{ko:"목 림프절 — 목 앞은 피하고(✕) 목 옆선·뒷목에서 쇄골로 내립니다", en:"Neck nodes — avoid the front of the neck (✕) and sweep the sides and nape down to the collarbone"},
+    4:{ko:"겨드랑이 림프절 — 한 팔을 머리 위로 올려 겨드랑이 바깥에서 가슴·쇄골 쪽으로 모읍니다", en:"Armpit nodes — one arm overhead, sweep from the armpit toward the chest and collarbone"},
+    5:{ko:"팔꿈치 림프절 — 손등·손목에서 팔꿈치 안쪽, 겨드랑이·쇄골까지 올려 쓸어 줍니다", en:"Elbow nodes — sweep from the back of the hand and wrist up the inner elbow to the armpit and collarbone"},
+    6:{ko:"복부 림프절 — 배꼽 둘레를 시계 방향으로 둥글게 쓸어 줍니다", en:"Abdominal nodes — circle clockwise around the navel"},
+    7:{ko:"서혜부 림프절 — 사타구니 바깥에서 안쪽으로, 엉덩이·허리도 함께 풉니다", en:"Groin nodes — sweep from the outer groin inward, easing the buttocks and lower back"},
+    8:{ko:"오금 림프절 — 오금에서 허벅지 뒤로 올리고, 발목 펌프로 종아리에서 짜올립니다", en:"Behind-the-knee nodes — up from the knee to the back of the thigh, then ankle pumps up the calf"},
+    9:{ko:"얼굴 — 이마·볼에서 귀밑을 거쳐 쇄골로 내려 톡톡", en:"Face — from forehead and cheeks past below the ear down to the collarbone"},
+    10:{ko:"흉선 — 가슴 중앙 복장뼈 위를 위아래로 톡톡, 쇄골 쪽으로 가볍게", en:"Thymus — tap up and down over the breastbone at the centre of the chest, lightly toward the collarbone"}
+  };
+  const FIG_NOTE = {
+    1:{ko:"양쪽 쇄골 위·아래에서 목 중앙 오목한 곳으로 모읍니다. 왼쪽부터 엽니다.", en:"Above and below each collarbone, gather toward the hollow at the centre of the neck — left side first."},
+    2:{ko:"귀 바로 아래에서 쇄골 쪽으로 힘 빼고 천천히 흘려보냅니다.", en:"From just under each ear, flow slowly down toward the collarbone without pressing."},
+    3:{ko:"목 앞(✕)은 피하고, 목 옆선과 뒷목에서 쇄골까지 둥글게 쓸어내립니다.", en:"Avoid the front of the neck (✕); sweep the sides and the nape round to the collarbone."},
+    4:{ko:"한 팔을 머리 위로 올려 겨드랑이를 연 뒤, 바깥에서 가슴·쇄골 쪽으로 모으고 가볍게 톡톡.", en:"Raise one arm overhead to open the armpit, sweep outward-in toward the chest and collarbone, then tap lightly."},
+    5:{ko:"손등·손목에서 팔꿈치 안쪽을 지나 겨드랑이·쇄골까지 길게 올려 쓸어 줍니다.", en:"From the back of the hand and wrist, past the inner elbow, all the way up to the armpit and collarbone."},
+    6:{ko:"배꼽을 중심으로 시계 방향으로 둥글게 쓰다듬고, 아랫배에 손을 얹고 좌우로 살랑 흔들어 줍니다.", en:"Circle clockwise around the navel, then rest the hands low and sway gently side to side."},
+    7:{ko:"양쪽 사타구니 접히는 선을 바깥에서 안쪽으로, 엉덩이와 허리도 가볍게 풀어 줍니다.", en:"Sweep each groin crease from outside inward, easing the buttocks and lower back too."},
+    8:{ko:"오금에서 허벅지 뒤를 따라 엉덩이·사타구니로 모으고, 발목 펌프로 종아리에서 위로 짜올립니다.", en:"From behind the knee up the back of the thigh toward the buttock and groin, then ankle pumps to push up the calf."},
+    9:{ko:"이마 → 눈가 → 눈아래 → 인중 → 입가 → 턱선 순서로 톡톡, 그다음 흉선으로 내려갑니다.", en:"Forehead → around the eyes → under the eyes → philtrum → mouth → jawline, then down to the thymus."},
+    10:{ko:"가슴 중앙 복장뼈 위(흉선)를 위아래로 가볍게 톡톡, 쇄골 쪽으로도 살짝 흘려 줍니다. 수술 부위면 덮어만 주세요.", en:"Tap lightly up and down over the breastbone at the centre of the chest, then drift a little toward the collarbone. If it is a surgery site, just cover it with the palm."}
+  };
+  /* 화살표 한 개 — d 는 화살촉 밑동(bx,by)에서 끝나는 선, 끝은 (ux,uy) 방향 */
+  function faOne(d, side, bx, by, ux, uy, hl, cls){
+    const L = Math.hypot(ux, uy) || 1; ux /= L; uy /= L;
+    hl = hl || 28; const hw = hl * 0.62;
+    const px = -uy, py = ux;
+    const p1 = (bx + px * hw).toFixed(1) + "," + (by + py * hw).toFixed(1);
+    const p2 = (bx - px * hw).toFixed(1) + "," + (by - py * hw).toFixed(1);
+    const tip = (bx + ux * hl).toFixed(1) + "," + (by + uy * hl).toFixed(1);
+    return '<g class="fa' + (cls ? " " + cls : "") + '" data-side="' + (side || "b") + '">'
+      + '<path class="fa-c" d="' + d + '"/><path class="fa-l" d="' + d + '"/>'
+      + '<polygon class="fa-hc" points="' + p1 + " " + p2 + " " + tip + '"/>'
+      + '<polygon class="fa-h" points="' + p1 + " " + p2 + " " + tip + '"/></g>';
+  }
+  /* 양쪽 화살촉(위아래 톡톡 같은 왕복) */
+  function faTwo(x1, y1, x2, y2, side, hl){
+    hl = hl || 26; const hw = hl * 0.62;
+    const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
+    const ux = dx / L, uy = dy / L, px = -uy, py = ux;
+    const tri = (bx, by, sx, sy)=>{
+      return (bx + px * hw).toFixed(1) + "," + (by + py * hw).toFixed(1) + " "
+        + (bx - px * hw).toFixed(1) + "," + (by - py * hw).toFixed(1) + " "
+        + (bx + sx * hl).toFixed(1) + "," + (by + sy * hl).toFixed(1);
+    };
+    const d = "M" + (x1 + ux * hl * 0.5).toFixed(1) + " " + (y1 + uy * hl * 0.5).toFixed(1)
+            + " L" + (x2 - ux * hl * 0.5).toFixed(1) + " " + (y2 - uy * hl * 0.5).toFixed(1);
+    const t1 = tri(x1, y1, -ux, -uy), t2 = tri(x2, y2, ux, uy);
+    return '<g class="fa" data-side="' + (side || "b") + '">'
+      + '<path class="fa-c" d="' + d + '"/><path class="fa-l" d="' + d + '"/>'
+      + '<polygon class="fa-hc" points="' + t1 + '"/><polygon class="fa-hc" points="' + t2 + '"/>'
+      + '<polygon class="fa-h" points="' + t1 + '"/><polygon class="fa-h" points="' + t2 + '"/></g>';
+  }
+  /* 림프절 알갱이 — 새로 그린 그림(4·5·10)에만 찍습니다 */
+  function lnNodes(list){
+    return list.map(p=> '<ellipse class="ln" cx="' + p[0] + '" cy="' + p[1] + '" rx="' + (p[2] || 9) + '" ry="' + (p[3] || 11) + '"'
+      + (p[4] ? ' transform="rotate(' + p[4] + ' ' + p[0] + ' ' + p[1] + ')"' : '') + '/>').join("");
+  }
+  function figArt(no){
+    if(no === 1) return faOne("M84 196 Q160 184 232 226", "l", 232, 226, .94, .34, 22)
+      + faOne("M96 302 Q172 294 234 268", "l", 234, 268, .94, -.3, 22)
+      + faOne("M428 196 Q352 184 284 226", "r", 284, 226, -.94, .34, 22)
+      + faOne("M416 302 Q340 294 282 268", "r", 282, 268, -.94, -.3, 22);
+    if(no === 2) return faOne("M165 248 Q188 345 205 424", "l", 205, 424, .35, .94)
+      + faOne("M356 248 Q332 345 314 424", "r", 314, 424, -.35, .94);
+    if(no === 3) return faOne("M194 108 Q188 180 199 226", "l", 199, 226, .2, .98)
+      + faOne("M328 108 Q334 180 322 226", "r", 322, 226, -.2, .98)
+      + '<g><path class="no-x-c" d="M236 150 L280 194"/><path class="no-x-c" d="M280 150 L236 194"/>'
+      + '<path class="no-x" d="M236 150 L280 194"/><path class="no-x" d="M280 150 L236 194"/></g>';
+    if(no === 4) return lnNodes([[158,236,9,11,-20],[168,250,9,11,10],[157,264,8.5,10.5,-8],[172,234,8,10,25],[163,220,7.5,9.5,-15],[177,266,8,10,18]])
+      + '<ellipse class="ring-d" cx="166" cy="244" rx="30" ry="38" transform="rotate(-12 166 244)"/>'
+      + faOne("M200 282 Q250 318 288 316", "b", 288, 316, .95, .3)
+      + faOne("M172 212 Q215 178 258 168", "b", 258, 168, .9, -.4);
+    if(no === 5) return lnNodes([[150,212,8,10,-30],[163,226,8,10,-30],[340,360,9,11,20],[353,369,9,11,20],[348,379,8,10,0]])
+      + '<ellipse class="ring-d" cx="346" cy="368" rx="27" ry="23" transform="rotate(28 346 368)"/>'
+      + faOne("M112 172 Q230 275 330 356", "b", 330, 356, .85, .5)
+      + faOne("M372 372 Q430 372 452 344", "b", 452, 344, .75, -.65);
+    if(no === 6) return '<g class="fa" data-side="b"><path class="fa-c" d="M320 195 A96 96 0 1 1 270 172"/><path class="fa-l" d="M320 195 A96 96 0 1 1 270 172"/>'
+      + '<polygon class="fa-hc" points="264,155 264,189 298,172"/><polygon class="fa-h" points="264,155 264,189 298,172"/></g>'
+      + faTwo(190, 424, 326, 424, "b", 20);
+    if(no === 7) return faOne("M80 306 Q130 298 168 272", "l", 168, 272, .9, -.25)
+      + faOne("M92 168 Q108 212 132 236", "l", 132, 236, .5, .85)
+      + faOne("M434 306 Q384 298 346 272", "r", 346, 272, -.9, -.25)
+      + faOne("M422 168 Q406 212 382 236", "r", 382, 236, -.5, .85);
+    if(no === 8) return faOne("M133 312 Q110 235 118 176", "l", 118, 176, -.15, -.98)
+      + faOne("M112 474 Q104 425 106 398", "l", 106, 398, 0, -1, 24, "fa-soft")
+      + faOne("M372 312 Q398 235 388 176", "r", 388, 176, .15, -.98)
+      + faOne("M404 474 Q412 425 410 398", "r", 410, 398, 0, -1, 24, "fa-soft");
+    if(no === 9) return faOne("M372 320 Q316 420 322 540 Q330 700 396 866", "l", 396, 866, .28, .96, 60)
+      + faOne("M652 320 Q708 420 702 540 Q694 700 628 866", "r", 628, 866, -.28, .96, 60);
+    if(no === 10) return '<ellipse class="thy" cx="290" cy="250" rx="36" ry="40"/>'
+      + '<circle class="thy-r" cx="290" cy="250" r="46"/><circle class="thy-rl" cx="290" cy="250" r="46"/>'
+      + faTwo(290, 202, 290, 296, "b", 24)
+      + faOne("M266 226 Q232 186 208 162", "b", 208, 162, -.72, -.7, 26)
+      + '<text class="lb" x="352" y="262">흉선</text>';
+    return "";
+  }
+  function figSide(site){
+    if(/왼쪽/.test(site || "")) return "l";
+    if(/오른쪽/.test(site || "")) return "r";
+    return "";
+  }
+  function renderFigIn(el, no, side){
+    if(!el) return;
+    const meta = FIG_META[no];
+    if(!meta) return;
+    const key = no + "|" + (side || "");
+    if(el.dataset.key !== key){
+      el.setAttribute("viewBox", "0 0 " + meta.w + " " + meta.h);
+      el.classList.toggle("f2", meta.w > 600);
+      el.innerHTML = '<image href="fig/' + no + '.webp?v=' + FIG_V + '" x="0" y="0" width="' + meta.w + '" height="' + meta.h + '" preserveAspectRatio="xMidYMid slice"></image>' + figArt(no);
+      el.dataset.key = key;
+    }
+    el.dataset.fig = no;
+    el.dataset.side = side || "";
+    el.style.transform = (meta.flip && meta.flip === side) ? "scaleX(-1)" : "";
+    const alt = (FIG_ALT[no] || {})[state.lang] || (FIG_ALT[no] || {}).ko || "";
+    if(alt) el.setAttribute("aria-label", alt);
+  }
+
   function renderPractice(){
     const s = session.steps[session.idx];
     if(!s) return;
@@ -3537,10 +3736,9 @@
       dirEl.classList.toggle("on", !!dirNow);
     }
 
-    const FIG_V = "20261210a";
   /* 타이머 원 안 그림 — 여덟 부위는 그 부위 확대 그림(fig/1~8),
-       얼굴 톡톡 단계는 지점 도해(fig/9)를 단계가 직접 지정합니다.
-       구절이 흉선·아랫배로 넘어가면 그림도 그 자리에서 거둡니다(cues 의 fig:null) */
+       얼굴 톡톡 단계는 지점 도해(fig/9), 흉선은 fig/10 를 단계가 직접 지정합니다.
+       구절이 아랫배로 넘어가면 그림도 그 자리에서 거둡니다(cues 의 fig:null) */
     const ringEl = $("ring");
     if(ringEl){
       const figNo = (q.fig !== undefined) ? q.fig
@@ -3548,13 +3746,7 @@
                   : ((s.area !== undefined && s.area !== null && s.area >= 0) ? s.area + 1 : null));
       ringEl.classList.toggle("has-fig", figNo !== null);
       if(figNo !== null){
-        const img = $("p-fig-img");
-        const want = "fig/" + figNo + ".webp?v=" + FIG_V;
-        if(img && img.getAttribute("src") !== want){
-          img.setAttribute("src", want);
-          img.dataset.large = (figNo === 9) ? ("fig/face-map.webp?v=" + FIG_V) : want;
-          img.alt = s.figAlt || s.site;
-        }
+        renderFigIn($("p-fig-svg"), figNo, figSide(q.site));
       }
     }
     if(resting){
