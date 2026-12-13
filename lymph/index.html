@@ -462,6 +462,11 @@
   .fig-ov .no-x{fill:none;stroke:#B4462F;stroke-width:13;stroke-linecap:round}
   .fig-ov .no-x-c{fill:none;stroke:#FFFFFF;stroke-width:25;stroke-linecap:round;opacity:.94}
   .fig-ov .lb{font-family:'Noto Sans KR','Noto Sans',sans-serif;font-weight:800;font-size:34px;fill:#0B6E63;stroke:#FFFFFF;stroke-width:9;paint-order:stroke;stroke-linejoin:round}
+  /* 전신 쓸기 도해 — 사진 없이 그린 전신 */
+  .fig-ov .bod ellipse,.fig-ov .bod rect,.fig-ov .bod path.trunk{fill:#EAD6B6}
+  .fig-ov .bod path{fill:none;stroke:#EAD6B6;stroke-linecap:round;stroke-width:26}
+  .fig-ov .bod path.trunk{stroke:none}
+  .fig-ov .bod path.leg{stroke-width:30}
   .map-ov{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
   .map-ov .fa-l{fill:none;stroke:#0B6E63;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}
   .map-ov .fa-c{fill:none;stroke:#FFFFFF;stroke-width:27;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
@@ -1549,7 +1554,7 @@
     big.style.transform = ringSvg.style.transform || "";
     const ko = state.lang === "ko";
     const kindEl = $("t-figkind"), noteEl = $("t-fignote");
-    const kind = no === 9 ? "FACE POINTS" : (no === 10 ? (ko ? "흉선 · THYMUS" : "THYMUS") : (ko ? "림프절 위치와 방향" : "LYMPH NODE · POSITION AND DIRECTION"));
+    const kind = no === 9 ? "FACE POINTS" : (no === 10 ? (ko ? "흉선 · THYMUS" : "THYMUS") : (no === 11 ? (ko ? "전신 쓸기 · FULL SWEEP" : "FULL SWEEP") : (ko ? "림프절 위치와 방향" : "LYMPH NODE · POSITION AND DIRECTION")));
     if(kindEl) kindEl.textContent = kind;
     const note = FIG_NOTE[no];
     if(noteEl) noteEl.textContent = (note && (note[state.lang] || note.ko)) || "";
@@ -2478,7 +2483,7 @@
       {t:149.3, cap:"이제 발목을 안팎으로 둥글게 돌려 줍니다.", dir:"발목 돌리기"}
     ],
     "10": [
-      {t:0.0, cap:"여덟 곳의 림프를 모두 시원하게 흘렸습니다.", dir:"여덟 곳 완료", site:"여덟 부위 전신 쓸기"},
+      {t:0.0, cap:"여덟 곳의 림프를 모두 시원하게 흘렸습니다.", dir:"여덟 곳 완료", site:"여덟 부위 전신 쓸기", fig:11},
       {t:4.9, cap:"이제 가슴 앞에 두 손을 포갑니다.", dir:"두 손 가슴 앞에"},
       {t:10.3, cap:"마음을 담아 사랑을 건네며 천천히 내 몸을 어루만져 줍니다.", dir:"내 몸을 사랑으로"},
       {t:18.3, cap:"먼저 가슴에서 시작해서,", dir:"가슴에서 시작"},
@@ -3594,7 +3599,8 @@
     7:{w:512,h:512},
     8:{w:512,h:512},
     9:{w:1024,h:1024},
-    10:{w:512,h:512}
+    10:{w:512,h:512},
+    11:{w:512,h:512, vector:true}   /* 전신 쓸기 — 사진 없이 그린 전신 도해 */
   };
   const FIG_ALT = {
     1:{ko:"쇄골 림프절 — 양쪽 쇄골 위·아래에서 목 중앙 오목한 곳으로 모읍니다", en:"Clavicle nodes — sweep above and below both collarbones to the hollow of the neck"},
@@ -3606,7 +3612,8 @@
     7:{ko:"서혜부 림프절 — 사타구니 바깥에서 안쪽으로, 엉덩이·허리도 함께 풉니다", en:"Groin nodes — sweep from the outer groin inward, easing the buttocks and lower back"},
     8:{ko:"오금 림프절 — 오금에서 허벅지 뒤로 올리고, 발목 펌프로 종아리에서 짜올립니다", en:"Behind-the-knee nodes — up from the knee to the back of the thigh, then ankle pumps up the calf"},
     9:{ko:"얼굴 — 이마·볼에서 귀밑을 거쳐 쇄골로 내려 톡톡", en:"Face — from forehead and cheeks past below the ear down to the collarbone"},
-    10:{ko:"흉선 — 가슴 중앙 복장뼈 위를 위아래로 톡톡, 쇄골 쪽으로 가볍게", en:"Thymus — tap up and down over the breastbone at the centre of the chest, lightly toward the collarbone"}
+    10:{ko:"흉선 — 가슴 중앙 복장뼈 위를 위아래로 톡톡, 쇄골 쪽으로 가볍게", en:"Thymus — tap up and down over the breastbone at the centre of the chest, lightly toward the collarbone"},
+    11:{ko:"전신 쓸기 — 가슴에서 시작해 다리 바깥으로 내려가고, 다리 안쪽에서 다시 배·가슴으로 돌아옵니다", en:"Full sweep — down the outer body from the chest, then back up the inner legs to the belly and chest"}
   };
   const FIG_NOTE = {
     1:{ko:"양쪽 쇄골 위·아래에서 목 중앙 오목한 곳으로 모읍니다. 왼쪽부터 엽니다.", en:"Above and below each collarbone, gather toward the hollow at the centre of the neck — left side first."},
@@ -3618,7 +3625,8 @@
     7:{ko:"양쪽 사타구니 접히는 선을 바깥에서 안쪽으로, 엉덩이와 허리도 가볍게 풀어 줍니다.", en:"Sweep each groin crease from outside inward, easing the buttocks and lower back too."},
     8:{ko:"오금에서 허벅지 뒤를 따라 엉덩이·사타구니로 모으고, 발목 펌프로 종아리에서 위로 짜올립니다.", en:"From behind the knee up the back of the thigh toward the buttock and groin, then ankle pumps to push up the calf."},
     9:{ko:"이마 → 눈가 → 눈아래 → 인중 → 입가 → 턱선 순서로 톡톡, 그다음 흉선으로 내려갑니다.", en:"Forehead → around the eyes → under the eyes → philtrum → mouth → jawline, then down to the thymus."},
-    10:{ko:"가슴 중앙 복장뼈 위(흉선)를 위아래로 가볍게 톡톡, 쇄골 쪽으로도 살짝 흘려 줍니다. 수술 부위면 덮어만 주세요.", en:"Tap lightly up and down over the breastbone at the centre of the chest, then drift a little toward the collarbone. If it is a surgery site, just cover it with the palm."}
+    10:{ko:"가슴 중앙 복장뼈 위(흉선)를 위아래로 가볍게 톡톡, 쇄골 쪽으로도 살짝 흘려 줍니다. 수술 부위면 덮어만 주세요.", en:"Tap lightly up and down over the breastbone at the centre of the chest, then drift a little toward the collarbone. If it is a surgery site, just cover it with the palm."},
+    11:{ko:"가슴 → 배 → 허리 → 엉덩이 → 다리 바깥 → 종아리 → 발목으로 내려가고, 다리 안쪽에서 안쪽 허벅지를 따라 배·가슴으로 돌아옵니다. 마지막은 어깨 → 팔꿈치 → 손끝.", en:"Chest → belly → lower back → buttocks → outer leg → calf → ankle, then back up the inner leg and thigh to the belly and chest. Last, shoulder → elbow → fingertips."}
   };
   /* 화살표 한 개 — d 는 화살촉 밑동(bx,by)에서 끝나는 선, 끝은 (ux,uy) 방향 */
   function faOne(d, side, bx, by, ux, uy, hl, cls){
@@ -3688,11 +3696,21 @@
       + faOne("M404 474 Q412 425 410 398", "r", 410, 398, 0, -1, 24, "fa-soft");
     if(no === 9) return faOne("M372 320 Q316 420 322 540 Q330 700 396 866", "l", 396, 866, .28, .96, 60)
       + faOne("M652 320 Q708 420 702 540 Q694 700 628 866", "r", 628, 866, -.28, .96, 60);
-    if(no === 10) return '<ellipse class="thy" cx="290" cy="250" rx="36" ry="40"/>'
-      + '<circle class="thy-r" cx="290" cy="250" r="46"/><circle class="thy-rl" cx="290" cy="250" r="46"/>'
+    if(no === 10) return '<ellipse class="thy" cx="290" cy="250" rx="36" ry="40"/>'      + '<circle class="thy-r" cx="290" cy="250" r="46"/><circle class="thy-rl" cx="290" cy="250" r="46"/>'
       + faTwo(290, 202, 290, 296, "b", 24)
       + faOne("M266 226 Q232 186 208 162", "b", 208, 162, -.72, -.7, 26)
       + '<text class="lb" x="352" y="262">흉선</text>';
+    if(no === 11) return '<g class="bod">'
+      + '<ellipse cx="256" cy="58" rx="30" ry="36"/>'
+      + '<rect x="243" y="86" width="26" height="34" rx="12"/>'
+      + '<path class="trunk" d="M216 126 Q256 112 296 126 Q308 170 302 222 Q298 262 292 298 L220 298 Q214 262 210 222 Q204 170 216 126 Z"/>'
+      + '<path d="M214 136 Q188 212 184 296"/>'
+      + '<path d="M298 136 Q324 212 328 296"/>'
+      + '<path class="leg" d="M234 294 Q228 382 224 464"/>'
+      + '<path class="leg" d="M278 294 Q284 382 288 464"/></g>'
+      + faOne("M302 158 Q320 220 324 288", "b", 324, 288, .15, 1, 24)
+      + faOne("M298 308 Q300 380 294 450", "b", 294, 450, -.1, 1, 24)
+      + faOne("M238 452 Q240 380 250 320", "b", 250, 320, .4, -.9, 24);
     return "";
   }
   function figSide(site){
@@ -3708,7 +3726,8 @@
     if(el.dataset.key !== key){
       el.setAttribute("viewBox", "0 0 " + meta.w + " " + meta.h);
       el.classList.toggle("f2", meta.w > 600);
-      el.innerHTML = '<image href="fig/' + no + '.webp?v=' + FIG_V + '" x="0" y="0" width="' + meta.w + '" height="' + meta.h + '" preserveAspectRatio="xMidYMid slice"></image>' + figArt(no);
+      el.innerHTML = (meta.vector ? '<rect x="0" y="0" width="' + meta.w + '" height="' + meta.h + '" fill="#FFFFFF"/>'
+        : '<image href="fig/' + no + '.webp?v=' + FIG_V + '" x="0" y="0" width="' + meta.w + '" height="' + meta.h + '" preserveAspectRatio="xMidYMid slice"></image>') + figArt(no);
       el.dataset.key = key;
     }
     el.dataset.fig = no;
