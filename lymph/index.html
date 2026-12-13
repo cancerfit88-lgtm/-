@@ -2023,12 +2023,135 @@
   function ensureAudio(){
     try{
       if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if(audioCtx.state === "suspended") audioCtx.resume();
+      if(audioCtx.state === "suspended" && document.visibilityState !== "hidden") audioCtx.resume();
     }catch(e){}
+  }
+  /* 소리를 낼 수 있는 순간에만 악보를 씁니다 — 잠든 오디오에 미리 예약해 두면
+     되살아나는 순간 그 예약이 한꺼번에 터져 파열음이 됩니다 */
+  function audioNow(){
+    if(!audioCtx) return null;
+    if(audioCtx.state !== "running"){
+      try{ if(document.visibilityState !== "hidden") audioCtx.resume(); }catch(e){}
+      return null;
+    }
+    return audioCtx.currentTime;
+  }
+  /* 모든 합성음이 지나는 마지막 문 — 여러 소리가 우연히 겹쳐도 1.0을 넘지 않게
+     눌러 주는 안전장치입니다. 한 타의 소리는 그대로 두고, 넘칠 때만 살짝 눌러 줍니다. */
+  let masterBus = null;
+  function busIn(){
+    if(!audioCtx) return null;
+    try{
+      if(masterBus) return masterBus;
+      const comp = audioCtx.createDynamicsCompressor();
+      comp.threshold.value = -3.5;
+      comp.knee.value = 3;
+      comp.ratio.value = 20;
+      comp.attack.value = 0.003;
+      comp.release.value = 0.25;
+      const ceil = audioCtx.createGain();
+      ceil.gain.value = 0.9;
+      comp.connect(ceil); ceil.connect(audioCtx.destination);
+      masterBus = {comp: comp, ceil: ceil};
+      return masterBus;
+    }catch(e){ return null; }
+  }
+  function busTarget(){
+    const b = busIn();
+    return b ? b.comp : null;
+  }
+  /* 재생기(HTMLAudioElement)의 음량을 부드럽게 올리고 내립니다 —
+     시작의 툭 하는 소리와 멈출 때의 딱 소리를 없앱니다 */
+  const _fades = new WeakMap();
+  function fadeEl(el, to, ms, then){
+    if(!el) return;
+    try{ const old = _fades.get(el); if(old){ clearTimeout(old); _fades.delete(el); } }catch(e){}
+    let v0 = 0;
+    try{ v0 = el.volume; }catch(e){}
+    const dur = Math.max(16, ms || 28), t0 = performance.now();
+    const step = ()=>{
+      const k = Math.min(1, (performance.now() - t0) / dur);
+      try{ el.volume = Math.max(0, Math.min(1, v0 + (to - v0) * k)); }catch(e){}
+      if(k < 1){ _fades.set(el, setTimeout(step, 16)); }
+      else { _fades.delete(el); if(then){ try{ then(); }catch(e){} } }
+    };
+    step();
+  }
+  /* 타종은 한 번에 하나만 — 앞소리는 부드럽게 거두고 새 소리만 남깁니다 */
+  let activeBowlEl = null, lastBellAt = 0, quietUntil = 0, pageHiddenAt = 0;
+  const bellTimers = [];
+  const bellOuts = new Set();
+  function clearBellTimers(){
+    while(bellTimers.length){ try{ clearTimeout(bellTimers.pop()); }catch(e){} }
+  }
+  function laterBell(fn, ms){
+    const id = setTimeout(()=>{
+      const i = bellTimers.indexOf(id); if(i >= 0) bellTimers.splice(i, 1);
+      fn();
+    }, ms);
+    bellTimers.push(id);
+  }
+  /* 지금 울리는 타종만 소리를 거둡니다 — 배경음과 목소리는 그대로 둡니다 */
+  function hushBellOuts(ms){
+    if(!audioCtx) return;
+    const t = audioCtx.currentTime, tau = Math.max(0.02, (ms || 120) / 300);
+    bellOuts.forEach(g=>{ try{ g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, tau); }catch(e){} });
+  }
+  function trackBellOut(g){
+    if(!g) return g;
+    bellOuts.add(g);
+    setTimeout(()=>{ bellOuts.delete(g); }, 15000);
+    return g;
+  }
+  function bowlFadeOut(el, ms){
+    if(!el) return;
+    fadeEl(el, 0, ms || 200, ()=>{ try{ el.pause(); el.currentTime = 0; }catch(e){} });
+  }
+  function stopAllBowls(ms){
+    ["deep", "light"].forEach((k)=>{
+      ((BOWL[k] && BOWL[k].pool) || []).forEach((el)=>{
+        try{
+          if(!el.paused) bowlFadeOut(el, ms || 140);
+          else { el.volume = 0; }
+        }catch(e){}
+      });
+    });
+    activeBowlEl = null;
+  }
+  function canRing(){
+    if(!state.bell) return false;
+    if(document.visibilityState === "hidden") return false;
+    const now = performance.now();
+    if(now < quietUntil) return false;      /* 화면으로 막 돌아온 직후에는 울리지 않습니다 */
+    if(now - lastBellAt < 650) return false; /* 연달아 겹치지 않게 */
+    lastBellAt = now;
+    return true;
+  }
+  /* 화면을 떠나는 순간 — 밀린 타종 예약과 울리는 소리를 그 자리에서 거둡니다 */
+  function onPageHidden(){
+    pageHiddenAt = performance.now();
+    clearBellTimers();
+    stopAllBowls(140);
+    hushBellOuts(140);
+  }
+  /* 다시 돌아온 순간 — 아무 소리도 새로 울리지 않는 조용한 상태로 맞춥니다 */
+  function onPageShown(){
+    if(pageHiddenAt) quietUntil = performance.now() + 900;
+    pageHiddenAt = 0;
+    clearBellTimers();
+    ["deep", "light"].forEach((k)=>{
+      ((BOWL[k] && BOWL[k].pool) || []).forEach((el)=>{
+        try{ el.pause(); el.currentTime = 0; el.volume = 0; }catch(e){}
+      });
+    });
+    activeBowlEl = null;
+    try{ if(audioCtx && audioCtx.state === "suspended") audioCtx.resume(); }catch(e){}
+    if(session.active) renderPractice();
   }
   /* the tone steps back while the voice speaks, so the two never sit on top of each other */
   function duckBGM(on){
     if(!bgmNodes || !audioCtx || !bgmNodes.master) return;
+    if(audioCtx.state !== "running") return;
     try{
       const g = bgmNodes.master.gain;
       const t = audioCtx.currentTime;
@@ -2073,18 +2196,36 @@
     b.i = (b.i + 1) % b.pool.length;
     return el;
   }
-  function bowlPlay(key, vol){
-    if(!state.bell) return false;
+  /* 한 타를 실제로 울립니다 — 0에서 28ms에 걸쳐 올라가 시작의 파열음이 없습니다 */
+  function bellStart(el, key, vol){
     const b = BOWL[key];
-    const el = bowlEl(key);
-    if(!el) return false;
+    if(!b) return false;
     try{
-      el.volume = Math.max(0, Math.min(1, (vol || 1) * b.gain));
-      el.currentTime = 0;
+      const target = Math.max(0, Math.min(1, (vol || 1) * b.gain));
+      el.muted = false;
+      el.volume = 0;
+      try{ if(el.currentTime > 0.02) el.currentTime = 0; }catch(e){}
       const pr = el.play();
       if(pr && pr.catch) pr.catch(()=>{});
+      fadeEl(el, target, 28);
       return true;
     }catch(e){ return false; }
+  }
+  function bowlPlay(key, vol){
+    if(!state.bell) return false;
+    if(document.visibilityState === "hidden") return true;
+    const el = bowlEl(key);
+    if(!el) return false;
+    const prev = activeBowlEl;
+    activeBowlEl = el;
+    if(prev && prev !== el && !prev.paused){
+      /* 앞소리를 60ms에 걸쳐 거두고, 그 자리가 빈 뒤에 새 소리를 올립니다 —
+         두 소리가 겹쳐 1.0을 넘는 일이 없습니다 */
+      bowlFadeOut(prev, 60);
+      laterBell(()=>{ bellStart(el, key, vol); }, 75);
+      return true;
+    }
+    return bellStart(el, key, vol);
   }
   /* 림프 코스의 시작과 마무리 — 종소리 대신 맑은 음악. 말소리 아래에서는 낮게 깔립니다 */
   const MUSIC = {
@@ -2137,15 +2278,19 @@
   }
   /* 손가락이 닿는 그 순간 미리 열어 둡니다 — 이래야 20분 뒤의 중간 종도 저절로 울립니다 */
   function unlockBowl(){
+    if(document.visibilityState === "hidden") return;
     ["deep", "light"].forEach((key)=>{
       const b = BOWL[key];
       bowlEl(key);                      /* 풀을 만들어 두고 */
       (b.pool || []).forEach((el)=>{     /* 모든 재생기를 한 번씩 열어 둡니다 */
         try{
           el.muted = true;
+          el.volume = 0;
           const pr = el.play();
-          const shut = ()=>{ try{ el.pause(); el.currentTime = 0; el.muted = false; }catch(e){} };
-          if(pr && pr.then) pr.then(shut, ()=>{ el.muted = false; });
+          /* 열어 두기만 하고 바로 닫습니다 — 소리를 되살리는 것은 실제 타종 때뿐입니다.
+             (열어 둔 김에 음을 풀면, 멈추는 순간의 한 조각이 튀어 나올 수 있습니다) */
+          const shut = ()=>{ try{ el.pause(); el.currentTime = 0; el.volume = 0; }catch(e){} };
+          if(pr && pr.then) pr.then(shut, ()=>{});
           else shut();
         }catch(e){}
       });
@@ -2414,22 +2559,26 @@
 
   function playBell(times, kind){
     if(!state.bell) return;
+    if(!canRing()) return;
     ensureAudio();
     const key = (kind === "light") ? "light" : "deep";
     const count = times || 1;
-    for(let c = 0; c < count; c++){
-      if(c === 0){ if(!bowlPlay(key, 1)) playBellSynth(1); }
-      else setTimeout(()=>{ if(!bowlPlay(key, 1)) playBellSynth(1); }, c * 3200);
+    if(!bowlPlay(key, 1)) playBellSynth(1);
+    /* 두 타 이상은 앞소리가 잦아든 자리에서, 화면이 보일 때만 */
+    for(let c = 1; c < count; c++){
+      laterBell(()=>{ if(canRing() && !bowlPlay(key, 1)) playBellSynth(1); }, c * 3200);
     }
   }
   function playDeepBowl(){
     if(!state.bell) return;
+    if(!canRing()) return;
     ensureAudio();
     if(!bowlPlay("deep", 1.06)) playDeepBowlSynth();
   }
   /* 20분 단전주선의 가운데 — 한 톤, 맑고 여리게 딱 한 번 */
   function playMidBowl(){
     if(!state.bell) return;
+    if(!canRing()) return;
     ensureAudio();
     if(!bowlPlay("light", 0.72)) playBellSynth(1);
   }
@@ -2455,24 +2604,30 @@
     }catch(e){ return null; }
   }
   function bowlBus(level, wet){
+    const dst = busTarget();
+    if(!dst) return null;
     const out = audioCtx.createGain();
     out.gain.value = level;
-    out.connect(audioCtx.destination);
+    out.connect(dst);
     const conv = bowlRoom(4.5);
     if(conv){
       const w = audioCtx.createGain();
       w.gain.value = wet;
-      out.connect(conv); conv.connect(w); w.connect(audioCtx.destination);
+      out.connect(conv); conv.connect(w); w.connect(dst);
     }
-    return out;
+    return trackBellOut(out);
   }
   function playBellSynth(times){
     if(!state.bell) return;
     ensureAudio();
     if(!audioCtx) return;
     try{
+      const now = audioNow();
+      if(now == null) return;
+      hushBellOuts(200);                   /* 앞 타종은 부드럽게 거둡니다 */
       const count = times || 1;
       const out = bowlBus(0.7, 0.3);
+      if(!out) return;
       /* [frequency, level, attack, decay] — 위로 갈수록 짧게, 맑은 유리처럼 */
       const partials = [
         [523.25, 0.100, 0.010, 4.0],
@@ -2484,7 +2639,7 @@
         [3135.96,0.006, 0.004, 1.2]
       ];
       for(let c = 0; c < count; c++){
-        const startAt = audioCtx.currentTime + 0.02 + c * 3.2;
+        const startAt = now + 0.02 + c * 3.2;
         partials.forEach((p)=>{
           [0, 1.1, 2.3].forEach((det, k)=>{
             const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
@@ -2505,10 +2660,16 @@
   /* 부위에서 부위로 넘어가는 자리의 물방울 — 맑고 짧아, 단전주선의 싱잉볼과 귀로 바로 구분됩니다 */
   function playDrop(){
     if(!state.bell) return;
+    if(document.visibilityState === "hidden") return;
+    if(performance.now() < quietUntil) return;
     ensureAudio();
     if(!audioCtx) return;
     try{
-      const t = audioCtx.currentTime + 0.02;
+      const now = audioNow();
+      if(now == null) return;
+      const dst = busTarget();
+      if(!dst) return;
+      const t = now + 0.02;
       const o = audioCtx.createOscillator(), g = audioCtx.createGain();
       o.type = "sine";
       o.frequency.setValueAtTime(1560, t);
@@ -2516,7 +2677,7 @@
       g.gain.setValueAtTime(0.0001, t);
       g.gain.exponentialRampToValueAtTime(0.15, t + 0.006);
       g.gain.exponentialRampToValueAtTime(0.0001, t + 0.26);
-      o.connect(g); g.connect(audioCtx.destination);
+      o.connect(g); g.connect(dst);
       o.start(t); o.stop(t + 0.3);
       /* a small ring a little above it, so it falls like water rather than a beep */
       const o2 = audioCtx.createOscillator(), g2 = audioCtx.createGain();
@@ -2526,7 +2687,7 @@
       g2.gain.setValueAtTime(0.0001, t);
       g2.gain.exponentialRampToValueAtTime(0.045, t + 0.008);
       g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
-      o2.connect(g2); g2.connect(audioCtx.destination);
+      o2.connect(g2); g2.connect(dst);
       o2.start(t); o2.stop(t + 0.2);
     }catch(e){}
   }
@@ -2534,11 +2695,16 @@
      다음 멘트를 가리지 않으면서, 조용한 사이를 산뜻하게 잇습니다. */
   function playChime(){
     if(!state.bell) return;
+    if(document.visibilityState === "hidden") return;
+    if(performance.now() < quietUntil) return;
     ensureAudio();
     if(!audioCtx) return;
     try{
+      const now = audioNow();
+      if(now == null) return;
       const out = bowlBus(0.55, 0.25);
-      const t = audioCtx.currentTime + 0.02;
+      if(!out) return;
+      const t = now + 0.02;
       [[783.99, 0.105, 1.35], [1174.66, 0.052, 1.05], [1567.98, 0.026, 0.80]].forEach((p)=>{
         const o = audioCtx.createOscillator(), g = audioCtx.createGain();
         o.type = "sine";
@@ -2557,8 +2723,12 @@
     ensureAudio();
     if(!audioCtx) return;
     try{
-      const t0 = audioCtx.currentTime + 0.06;
+      const now = audioNow();
+      if(now == null) return;
+      hushBellOuts(240);                   /* 앞 타종은 부드럽게 거둡니다 */
+      const t0 = now + 0.06;
       const out = bowlBus(0.62, 0.55);
+      if(!out) return;
       /* [frequency, level, attack, decay] — 바탕은 깊게, 배음은 맑게 */
       const partials = [
         [261.63, 0.20, 0.10, 12.0],
@@ -2590,8 +2760,14 @@
      eyes closed. It steps aside while the voice speaks and stays quiet in the rest. */
   function playBeat(n){
     if(!audioCtx) return;
+    if(document.visibilityState === "hidden") return;
+    if(performance.now() < quietUntil) return;
     try{
-      const t = audioCtx.currentTime + 0.02;
+      const now = audioNow();
+      if(now == null) return;
+      const dst = busTarget();
+      if(!dst) return;
+      const t = now + 0.02;
       const accent = (n % 5 === 0);
       const osc = audioCtx.createOscillator();
       const g = audioCtx.createGain();
@@ -2601,7 +2777,7 @@
       g.gain.setValueAtTime(0.0001, t);
       g.gain.linearRampToValueAtTime(accent ? 0.055 : 0.034, t + 0.012);
       g.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
-      osc.connect(g); g.connect(audioCtx.destination);
+      osc.connect(g); g.connect(dst);
       osc.start(t); osc.stop(t + 0.38);
     }catch(e){}
   }
@@ -2609,9 +2785,12 @@
     if(!state.bgm || bgmNodes) return;
     ensureAudio();
     if(!audioCtx) return;
+    const dst = busTarget();
+    if(!dst) return;
     const master = audioCtx.createGain();
-    master.gain.value = 0.02;
-    master.connect(audioCtx.destination);
+    master.gain.value = 0;                       /* 0에서 천천히 올려 시작의 툭 소리를 막습니다 */
+    master.connect(dst);
+    try{ master.gain.setTargetAtTime(0.02, audioCtx.currentTime, 0.35); }catch(e){ master.gain.value = 0.02; }
 
     /* a low, still pad: no LFO, no modulation, nothing to pulse against the voice */
     const o1 = audioCtx.createOscillator(); o1.type = "sine"; o1.frequency.value = 110;
@@ -3505,6 +3684,8 @@
     stopMusic("start", 1.2);
     stopMusic("end", 6.0);
     stopBGM();
+    clearBellTimers();
+    stopAllBowls(180);
     releaseWakeLock();
 
     const s = session.steps[session.idx];
@@ -3660,8 +3841,13 @@
     });
 
     document.addEventListener("visibilitychange", ()=>{
-      if(document.visibilityState === "visible" && session.active && !wakeLock) requestWakeLock();
+      if(document.visibilityState === "hidden"){ onPageHidden(); return; }
+      onPageShown();
+      if(session.active && !wakeLock) requestWakeLock();
     });
+    /* 뒤로 가기로 돌아오거나(bFCache 복원) 앞으로 오는 순간에도 같은 자리에서 맞이합니다 */
+    window.addEventListener("pagehide", onPageHidden);
+    window.addEventListener("pageshow", function(e){ if(e.persisted) onPageShown(); });
 
     showTab("home");
   }
