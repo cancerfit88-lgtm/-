@@ -1557,7 +1557,7 @@
     big.style.transform = ringSvg.style.transform || "";
     const ko = state.lang === "ko";
     const kindEl = $("t-figkind"), noteEl = $("t-fignote");
-    const kind = no === 9 ? "FACE POINTS" : (no === 10 ? (ko ? "흉선 · THYMUS" : "THYMUS") : (no === 11 ? (ko ? "전신 쓸기 · FULL SWEEP" : "FULL SWEEP") : (ko ? "림프절 위치와 방향" : "LYMPH NODE · POSITION AND DIRECTION")));
+    const kind = no === 9 ? "FACE POINTS" : (no === 10 ? (ko ? "흉선 · THYMUS" : "THYMUS") : (no === 11 ? (ko ? "전신 쓸기 · FULL SWEEP" : "FULL SWEEP") : (no === 14 ? (ko ? "단전 자세 · POSTURE" : "DANTIAN POSTURE") : (ko ? "림프절 위치와 방향" : "LYMPH NODE · POSITION AND DIRECTION"))));
     if(kindEl) kindEl.textContent = kind;
     const note = FIG_NOTE[no];
     if(noteEl) noteEl.textContent = (note && (note[state.lang] || note.ko)) || "";
@@ -2216,7 +2216,11 @@
     });
     activeBowlEl = null;
     try{ if(audioCtx && audioCtx.state === "suspended") audioCtx.resume(); }catch(e){}
-    if(session.active) renderPractice();
+    if(session.active){
+      renderPractice();
+      /* 화면을 떠난 사이 멈춘 목소리는 돌아온 자리에서 이어 갑니다 */
+      setTimeout(()=>{ if(session.active && !session.paused) watchVoice(); }, 500);
+    }
   }
   /* the tone steps back while the voice speaks, so the two never sit on top of each other */
   function duckBGM(on){
@@ -2535,32 +2539,58 @@
 
   const AUDIO_V = "20261213a";
   const VOICE_BASE = "audio/";
-  let voiceEl = null;        /* 탭 한 번으로 열어 둔 공용 재생기 */
+  /* 2026-12-14 — 전신 쓸기(10번) 구간에서 시간만 흐르고 목소리가 끊기던 문제를 고친 자리입니다.
+     트랙을 바꿀 때마다 같은 재생기에 src 를 새로 끼우고 load() 한 뒤 곧바로 play() 하던 방식은,
+     안드로이드 크롬에서 새 소리가 준비되기 전에 재생을 요청해 조용히 실패하거나
+     (알림·통화로 오디오 초점을 빼앗기면) 멈춘 채로 되살아나지 않는 일이 있었습니다.
+     이제 재생기를 두 개 두고 다음 트랙을 미리 받아 두었다가 그대로 튼 뒤, 매 0.25초마다
+     "지금 소리가 나야 하는데 멈춰 있는지"를 지켜보고 그 자리에서 다시 틉니다. */
+  let voiceEl = null;        /* 지금 울리는 재생기 (A) */
+  let voiceElB = null;       /* 다음 트랙을 미리 받아 두는 재생기 (B) */
   let voiceId = "";          /* 지금 재생 중인 트랙 번호 */
-  const voiceWarm = {};      /* 미리 받아 둔 트랙 */
+  const voiceWarm = {};      /* 이미 받아 둔 트랙 */
   let previewTimer = null;
+  let voiceTries = 0;        /* 같은 트랙을 다시 틀어 본 횟수 */
+  let voiceStall = 0;        /* currentTime 이 흐르지 않은 채 지나간 감시 횟수 */
+  let voiceLastPos = -1;     /* 직전 감시 때의 재생 위치 */
+  let voiceTtsDone = false;  /* 이 트랙은 기기 음성으로 대신 읽었는지 */
+  let voiceTtsSpeaking = false; /* 지금 그 대체 음성이 울리는 중인지 */
 
   function voiceSrc(id){ return VOICE_BASE + id + ".mp3?v=" + AUDIO_V; }
   function voiceDur(id){ return VOICE_TRACK[id] || 0; }
 
+  function newVoiceEl(){
+    const el = new Audio();
+    el.preload = "auto";
+    el.setAttribute("playsinline", "");
+    el.setAttribute("webkit-playsinline", "");
+    el.addEventListener("ended", ()=>{ voiceUntil = 0; duckBGM(false); });
+    /* 실제 파일 길이가 표보다 길면 그 길이를 따르고, 지금 단계가 짧으면 늘립니다 */
+    el.addEventListener("loadedmetadata", ()=>{
+      const m = /audio\/(\d+)\.mp3/.exec(el.getAttribute("src") || "");
+      const d = el.duration;
+      if(m && isFinite(d) && d > 1){
+        VOICE_TRACK[m[1]] = Math.round(d * 100) / 100;
+        if(m[1] === voiceId) keepStepLongEnough(m[1], d);
+      }
+    });
+    return el;
+  }
   function ensureVoice(){
     if(voiceEl) return voiceEl;
     try{
-      voiceEl = new Audio();
-      voiceEl.preload = "auto";
-      voiceEl.setAttribute("playsinline", "");
-      voiceEl.setAttribute("webkit-playsinline", "");
-      voiceEl.addEventListener("ended", ()=>{ voiceUntil = 0; duckBGM(false); });
-      /* 실제 파일 길이가 표보다 길면 그 길이를 따르고, 지금 단계가 짧으면 늘립니다 */
-      voiceEl.addEventListener("loadedmetadata", ()=>{
-        const d = voiceEl && voiceEl.duration;
-        if(isFinite(d) && d > 1 && voiceId){
-          VOICE_TRACK[voiceId] = Math.round(d * 100) / 100;
-          keepStepLongEnough(voiceId, d);
-        }
-      });
-    }catch(e){ voiceEl = null; }
+      voiceEl = newVoiceEl();
+      voiceElB = newVoiceEl();
+    }catch(e){ voiceEl = null; voiceElB = null; }
     return voiceEl;
+  }
+  /* 지금 트랙을 담고 있는 재생기 */
+  function activeVoiceEl(){
+    if(!voiceId) return null;
+    const t = voiceSrc(voiceId);
+    if(voiceEl && voiceEl.getAttribute("src") === t) return voiceEl;
+    if(voiceElB && voiceElB.getAttribute("src") === t) return voiceElB;
+    return null;
   }
 
   function keepStepLongEnough(id, d){
@@ -2576,63 +2606,146 @@
     }
   }
 
-  /* 다음에 울릴 트랙을 미리 받아 두어, 부위가 바뀌는 자리에서 끊기지 않게 */
-  function warmVoice(ids){
-    (ids || []).forEach(id=>{
-      if(!id || voiceWarm[id]) return;
+  /* 다음에 울릴 트랙을, 지금 울리지 않는 쪽 재생기에 미리 받아 둡니다.
+     부위가 바뀌는 그 순간에 파일을 새로 받기 시작하지 않으므로 끊김이 없습니다. */
+  function preloadVoice(id){
+    if(!id || !voiceEl || !voiceElB) return;
+    if(id === voiceId) return;                    /* 지금 트랙은 건드리지 않습니다 */
+    const target = voiceSrc(id);
+    if(voiceEl.getAttribute("src") === target || voiceElB.getAttribute("src") === target) return;
+    /* 지금 트랙을 담고 있는 재생기는 절대 덮어쓰지 않습니다 — 재생이 실패해 멈춰 있어도
+       그 재생기로 다시 틀어야 하므로 그대로 둡니다 */
+    const holdsActive = (el)=> el && voiceId && el.getAttribute("src") === voiceSrc(voiceId);
+    const idle = (!holdsActive(voiceEl) && voiceEl.paused) ? voiceEl
+               : ((!holdsActive(voiceElB) && voiceElB.paused) ? voiceElB : null);
+    if(!idle) return;
+    try{
       voiceWarm[id] = true;
-      try{ const a = new Audio(); a.preload = "auto"; a.src = voiceSrc(id); a.load(); }catch(e){}
-    });
+      idle.pause();
+      idle.setAttribute("src", target);
+      idle.load();
+    }catch(e){}
   }
+  function warmVoice(ids){ (ids || []).forEach(preloadVoice); }
 
   function voiceSounding(){
-    return !!(voiceEl && voiceId && !voiceEl.paused && !voiceEl.ended);
+    const el = activeVoiceEl();
+    return !!(el && !el.paused && !el.ended);
+  }
+
+  /* 한 재생기를 실제로 틉니다 — 실패하면 잠시 뒤 한 번 더 */
+  function startVoiceEl(el){
+    try{
+      el.volume = 1;
+      el.muted = false;
+      const pr = el.play();
+      if(pr && pr.catch) pr.catch(()=>{ voiceTries = Math.max(voiceTries, 1); });
+      duckBGM(true);
+      voiceUntil = performance.now() + voiceDur(voiceId) * 1000;
+      return true;
+    }catch(e){ return false; }
   }
 
   function playVoice(id){
     if(!state.voice) return false;
     if(!voiceDur(id)) return false;
-    const el = ensureVoice();
-    if(!el) return false;
-    try{
-      el.pause();
-      if(el.getAttribute("src") !== voiceSrc(id)){
-        el.setAttribute("src", voiceSrc(id));
-        el.load();
-      }else{
-        try{ el.currentTime = 0; }catch(e){}
-      }
-      el.volume = 1;
-      voiceId = id;
-      const pr = el.play();
-      if(pr && pr.catch) pr.catch(()=>{});
-      duckBGM(true);
-      voiceUntil = performance.now() + voiceDur(id) * 1000;
-      return true;
-    }catch(e){ return false; }
+    if(!ensureVoice()) return false;
+    const target = voiceSrc(id);
+    let el = null;
+    if(voiceEl && voiceEl.getAttribute("src") === target) el = voiceEl;
+    else if(voiceElB && voiceElB.getAttribute("src") === target) el = voiceElB;
+    if(!el){
+      /* 아직 받아 두지 않은 트랙 — 지금 울리지 않는 쪽에 끼웁니다 */
+      el = (voiceEl && !voiceEl.paused) ? voiceElB : voiceEl;
+      if(!el) el = voiceEl;
+      try{ el.pause(); }catch(e){}
+      try{ el.setAttribute("src", target); el.load(); }catch(e){}
+    }
+    const other = (el === voiceEl) ? voiceElB : voiceEl;
+    if(other){ try{ other.pause(); other.currentTime = 0; }catch(e){} }
+    try{ if(el.currentTime > 0.05) el.currentTime = 0; }catch(e){}
+    voiceId = id;
+    voiceTries = 0; voiceStall = 0; voiceLastPos = -1; voiceTtsDone = false; voiceTtsSpeaking = false;
+    /* 다음 트랙을 곧바로 미리 받아 둡니다 */
+    return startVoiceEl(el);
   }
+
+  /* 소리가 나야 하는데 멈춰 있는지 — 매 tick 에서 지켜봅니다 */
+  function watchVoice(){
+    if(!session || !session.active || session.paused) return;
+    if(!state.voice || !voiceId) return;
+    const s = session.steps[session.idx];
+    if(!s || !s.aud || !s.aud.length) return;
+    const el = activeVoiceEl();
+    if(!el || el.ended) return;
+    if(!el.paused){
+      const pos = el.currentTime || 0;
+      if(pos > voiceLastPos + 0.05){
+        voiceLastPos = pos; voiceStall = 0;
+        /* 기기 음성으로 대신 읽는 중이었다면, 목소리가 돌아온 지금 거둡니다 */
+        if(voiceTtsSpeaking){ voiceTtsSpeaking = false; try{ stopSpeaking(); }catch(e){} }
+        return;
+      }
+      /* 재생 표시는 켜져 있는데 시간이 흐르지 않는다 — 반 초쯤 지켜봅니다 */
+      voiceStall++;
+      if(voiceStall < 2) return;
+      voiceStall = 0;
+    }
+    /* 아직 받는 중이면(readyState 가 낮으면) 조금 더 기다립니다 — 느린 회선에서
+       기기 음성이 먼저 끼어들면 두 소리가 겹치기 때문입니다 */
+    const bufWait = (typeof el.readyState === "number" && el.readyState < 3);
+    const limit = bufWait ? 12 : 3;
+    /* 멈췄거나 흐르지 않는다 — 그 자리에서 다시 튼다 */
+    if(voiceTries < limit){
+      voiceTries++;
+      try{
+        const pr = el.play();
+        if(pr && pr.catch) pr.catch(()=>{});
+      }catch(e){}
+      return;
+    }
+    voiceTts();
+  }
+
+  /* 세 번 다시 틀어도 소리가 없으면, 그 구간의 자막을 기기 음성으로 읽어
+     침묵만 남는 일은 없게 합니다 (한 트랙에 한 번). */
+  function voiceTts(){
+    if(voiceTtsDone || !state.voice) return;
+    voiceTtsDone = true;
+    const s = session.steps[session.idx];
+    if(!s) return;
+    const q = cueNow(s, stepElapsed());
+    const txt = (q && q.cap) || "";
+    if(!txt) return;
+    voiceTtsSpeaking = true;
+    speak(txt, {force:true});
+  }
+
   function pauseVoice(){
-    if(voiceEl && !voiceEl.paused){ try{ voiceEl.pause(); }catch(e){} }
+    const el = activeVoiceEl();
+    if(el && !el.paused){ try{ el.pause(); }catch(e){} }
     voiceUntil = 0;
     duckBGM(false);
   }
   function resumeVoice(){
-    if(!voiceEl || !voiceId) return;
+    const el = activeVoiceEl();
+    if(!el || !voiceId) return;
     try{
-      const left = Math.max(0, voiceDur(voiceId) - (voiceEl.currentTime || 0));
-      const pr = voiceEl.play();
+      const left = Math.max(0, voiceDur(voiceId) - (el.currentTime || 0));
+      const pr = el.play();
       if(pr && pr.catch) pr.catch(()=>{});
       duckBGM(true);
       voiceUntil = performance.now() + left * 1000;
+      voiceTries = 0; voiceStall = 0; voiceLastPos = -1;
     }catch(e){}
   }
   function stopVoice(){
     voiceId = "";
     voiceUntil = 0;
     clearTimeout(previewTimer); previewTimer = null;
-    if(voiceEl){
-      try{ voiceEl.pause(); voiceEl.currentTime = 0; }catch(e){}
-    }
+    [voiceEl, voiceElB].forEach((el)=>{
+      if(el){ try{ el.pause(); el.currentTime = 0; }catch(e){} }
+    });
     duckBGM(false);
   }
 
@@ -3422,7 +3535,7 @@
         });
       }
       const nextS = session.steps[session.idx + 1];
-      warmVoice((s.aud || []).concat(nextS && nextS.aud || []).map(a=> a.id));
+      warmVoice(((nextS && nextS.aud) || []).map(a=> a.id));
     }
     session.timer = setInterval(tick, 250);
   }
@@ -3489,6 +3602,8 @@
         if(session.audDone.has(i)) return;
         if(e >= a.t){ session.audDone.add(i); playVoice(a.id); }
       });
+      /* 소리가 나야 하는데 멈춰 있으면 그 자리에서 되살립니다 */
+      watchVoice();
     }
     /* 부위가 바뀌는 자리의 맑은 물방울 — 호흡 멘트가 끝나면 그 자리에서 */
     if(s.dropAt != null && !session.drop1){
@@ -3600,21 +3715,27 @@
      한쪽만 보이는 그림(4 겨드랑이·5 팔꿈치)은 그림째 좌우를 뒤집어
      지금 하는 쪽이 화면에 오도록 합니다.
      ========================================================= */
-  const FIG_V = "20261213c";
+  /* 2026-12-14 — 1부 1~13번과 2부 단전주(14번)를 한 화풍으로 새로 그렸습니다.
+     같은 인물(단정한 60대 한국 여성, 미색 요가복)·같은 한지 배경·같은 붓결이고,
+     림프절 알갱이·흐름 화살표·목 앞 ✕ 는 그림 위에 같은 붓색으로 함께 그려 넣어
+     화살표가 그림과 따로 떠 보이지 않습니다. 모두 512×512 한 장이므로 원 안에서
+     잘리는 자리와 확대 화면의 비율이 같습니다. */
+  const FIG_V = "20261214a";
   const FIG_META = {
     1:{w:512,h:512},
     2:{w:512,h:512},
-    3:{w:512,h:512},              /* 앞목 정면 */
+    3:{w:512,h:512},              /* 앞목 정면 — ✕ 는 그림 안에 함께 그렸습니다 */
     4:{w:512,h:512, flip:"l"},   /* 그림은 오른팔을 올린 모습 — 왼팔 단계에서 뒤집습니다 */
     5:{w:512,h:512, flip:"l"},   /* 팔 앞면 — 그림은 오른팔, 왼팔 단계에서 뒤집습니다 */
     6:{w:512,h:512},
     7:{w:512,h:512},
     8:{w:512,h:512},
-    9:{w:1024,h:1024},
+    9:{w:512,h:512},
     10:{w:512,h:512},
-    11:{w:512,h:512, vector:true},  /* 전신 쓸기 — 사진 없이 그린 전신 도해 */
+    11:{w:512,h:512},             /* 전신 쓸기 */
     12:{w:512,h:512},             /* 뒤꿈치 들고 내리기 — 발목 펌프 */
-    13:{w:512,h:512}              /* 뒷목 — 뒷목에서 목 옆선·어깨로 */
+    13:{w:512,h:512},             /* 뒷목 — 뒷목에서 목 옆선·어깨로 */
+    14:{w:512,h:512}              /* 2부 단전주 — 아랫배 단전에 마음을 두고 앉은 자세 */
   };
   const FIG_ALT = {
     1:{ko:"쇄골 림프절 — 양쪽 쇄골 위·아래에서 목 중앙 오목한 곳으로 모읍니다", en:"Clavicle nodes — sweep above and below both collarbones to the hollow of the neck"},
@@ -3622,14 +3743,15 @@
     3:{ko:"목 림프절 — 목 앞 한가운데(✕)는 피하고, 목 옆선에서 쇄골로 내립니다", en:"Neck nodes — avoid the middle of the front of the neck (✕) and sweep down each side to the collarbone"},
     4:{ko:"겨드랑이 림프절 — 한 팔을 머리 위로 올려 겨드랑이 바깥에서 가슴·쇄골 쪽으로 모읍니다", en:"Armpit nodes — one arm overhead, sweep from the armpit toward the chest and collarbone"},
     5:{ko:"팔꿈치 림프절 — 팔 앞면, 손바닥·손목 안쪽에서 팔꿈치 안쪽을 지나 위팔 안쪽·겨드랑이로 올려 쓸어 줍니다", en:"Elbow nodes — the front of the arm: from the palm and inner wrist past the inner elbow up the inner upper arm to the armpit"},
-    6:{ko:"복부 림프절 — 배꼽 둘레를 시계 방향으로 둥글게 쓸어 줍니다", en:"Abdominal nodes — circle clockwise around the navel"},
+    6:{ko:"복부 림프절 — 배꼽 둘레를 시계 방향으로 둥글게 쓴 뒤, 배꼽 아래에서 양쪽 사타구니로 쓸어 내립니다", en:"Abdominal nodes — circle clockwise around the navel, then sweep down from below the navel toward both groins"},
     7:{ko:"서혜부 림프절 — 골반과 허벅지가 만나는 사타구니 V라인, 바깥·엉덩이 쪽에서 안쪽으로 모읍니다", en:"Groin nodes — the V-shaped crease where each thigh meets the pelvis, sweeping from the outside and hip toward the middle"},
     8:{ko:"오금 림프절 — 다리 뒷면, 무릎 뒤 오금 주름에서 허벅지 뒤로 올려 엉덩이·사타구니로 모읍니다", en:"Behind-the-knee nodes — the back of the legs: from the crease behind the knee up the back of the thigh toward the buttock and groin"},
     9:{ko:"얼굴 — 이마·볼에서 귀밑을 거쳐 쇄골로 내려 톡톡", en:"Face — from forehead and cheeks past below the ear down to the collarbone"},
     10:{ko:"흉선 — 가슴 중앙 복장뼈 위를 위아래로 톡톡, 쇄골 쪽으로 가볍게", en:"Thymus — tap up and down over the breastbone at the centre of the chest, lightly toward the collarbone"},
     11:{ko:"전신 쓸기 — 가슴에서 시작해 다리 바깥으로 내려가고, 다리 안쪽에서 다시 배·가슴으로 돌아옵니다", en:"Full sweep — down the outer body from the chest, then back up the inner legs to the belly and chest"},
     12:{ko:"뒤꿈치 들고 내리기 — 뒤꿈치를 들면 종아리가 수축해 림프를 위로 짜올립니다", en:"Heel raise — lifting the heels contracts the calf and pumps lymph upward"},
-    13:{ko:"뒷목 림프절 — 뒤통수 아래 뒷목에서 목 옆선을 지나 어깨·쇄골로 내립니다", en:"Nape nodes — from below the back of the head, down the nape past the side of the neck to the shoulders and collarbone"}
+    13:{ko:"뒷목 림프절 — 뒤통수 아래 뒷목에서 목 옆선을 지나 어깨·쇄골로 내립니다", en:"Nape nodes — from below the back of the head, down the nape past the side of the neck to the shoulders and collarbone"},
+    14:{ko:"단전주 — 평좌로 앉아 허리를 세우고, 아랫배 단전에 마음을 둡니다", en:"Danjeonju — seated cross-legged, waist tall, the mind resting in the lower belly"}
   };
   const FIG_NOTE = {
     1:{ko:"양쪽 쇄골 위·아래에서 목 중앙 오목한 곳으로 모읍니다. 왼쪽부터 엽니다.", en:"Above and below each collarbone, gather toward the hollow at the centre of the neck — left side first."},
@@ -3637,14 +3759,15 @@
     3:{ko:"목 앞 한가운데 — 목젓·기도·갑상선이 있는 자리(✕)는 누르지 않습니다. 목 옆선(귀 아래에서 쇄골로 내려오는 선)을 따라 쇄골까지 쓸어내립니다.", en:"Never press the middle of the front of the neck (✕) — the windpipe and thyroid sit there. Sweep down each side of the neck, from below the ear to the collarbone."},
     4:{ko:"한 팔을 머리 위로 올려 겨드랑이를 연 뒤, 바깥에서 가슴·쇄골 쪽으로 모으고 가볍게 톡톡.", en:"Raise one arm overhead to open the armpit, sweep outward-in toward the chest and collarbone, then tap lightly."},
     5:{ko:"팔 앞면 — 손바닥과 손목 안쪽에서 팔꿈치 안쪽(주와)을 지나 위팔 안쪽·겨드랑이·쇄골까지 길게 올려 쓸어 줍니다.", en:"The front of the arm — from the palm and inner wrist, over the inner elbow, all the way up the inner upper arm to the armpit and collarbone."},
-    6:{ko:"배꼽을 중심으로 시계 방향으로 둥글게 쓰다듬고, 아랫배에 손을 얹고 좌우로 살랑 흔들어 줍니다.", en:"Circle clockwise around the navel, then rest the hands low and sway gently side to side."},
+    6:{ko:"배꼽을 중심으로 시계 방향(오른쪽 아래 → 위 → 왼쪽 아래)으로 둥글게 쓰다듬고, 이어 배꼽 아래에서 양쪽 사타구니 쪽으로 쓸어 내립니다. 마지막에 아랫배에 손을 얹고 좌우로 살랑 흔들어 줍니다.", en:"Circle clockwise around the navel (lower right → up → lower left), then sweep down from below the navel toward both groins, and finish with the hands resting low, swaying gently."},
     7:{ko:"골반과 허벅지가 만나는 V라인 — 양쪽 사타구니 접히는 선을 바깥·엉덩이 쪽에서 안쪽으로 모으고, 엉덩이와 허리도 가볍게 풀어 줍니다.", en:"The V crease where the pelvis meets each thigh — sweep from the outside and the hip toward the middle, easing the buttocks and lower back too."},
     8:{ko:"다리 뒷면 — 무릎 뒤 오금 주름에서 허벅지 뒤를 따라 엉덩이·사타구니로 모으고, 발목 펌프로 종아리에서 위로 짜올립니다.", en:"The back of the legs — from the crease behind the knee up the back of the thigh toward the buttock and groin, then ankle pumps to push up the calf."},
     9:{ko:"이마 → 눈가 → 눈아래 → 인중 → 입가 → 턱선 순서로 톡톡, 그다음 흉선으로 내려갑니다.", en:"Forehead → around the eyes → under the eyes → philtrum → mouth → jawline, then down to the thymus."},
     10:{ko:"가슴 중앙 복장뼈 위(흉선)를 위아래로 가볍게 톡톡, 쇄골 쪽으로도 살짝 흘려 줍니다. 수술 부위면 덮어만 주세요.", en:"Tap lightly up and down over the breastbone at the centre of the chest, then drift a little toward the collarbone. If it is a surgery site, just cover it with the palm."},
     11:{ko:"가슴 → 배 → 허리 → 엉덩이 → 다리 바깥 → 종아리 → 발목으로 내려가고, 다리 안쪽에서 안쪽 허벅지를 따라 배·가슴으로 돌아옵니다. 마지막은 어깨 → 팔꿈치 → 손끝.", en:"Chest → belly → lower back → buttocks → outer leg → calf → ankle, then back up the inner leg and thigh to the belly and chest. Last, shoulder → elbow → fingertips."},
     12:{ko:"서서 의자나 벽을 잡고 뒤꿈치를 들었다 내립니다. 들 때 종아리가 수축해 림프가 위로 짜올려지고, 내릴 때 다시 채워집니다. 하나에서 여덟까지 천천히.", en:"Standing with a chair or wall for support, lift and lower the heels. Lifting contracts the calf and pumps lymph up; lowering lets it fill again. Count slowly from one to eight."},
-    13:{ko:"고개를 정면으로 두고 양손을 뒷목에 올려, 뒷목에서 목 옆선을 지나 쇄골까지 둥글게 감싸 쓸어내립니다.", en:"Head facing forward, rest both hands on the nape and sweep round from the nape past the sides of the neck to the collarbone."}
+    13:{ko:"고개를 정면으로 두고 양손을 뒷목에 올려, 뒷목에서 목 옆선을 지나 쇄골까지 둥글게 감싸 쓸어내립니다.", en:"Head facing forward, rest both hands on the nape and sweep round from the nape past the sides of the neck to the collarbone."},
+    14:{ko:"평좌로 앉아 허리를 세우고 두 손은 무릎 위에, 엄지와 검지 끝을 가볍게 맞댑니다. 아랫배 단전(배꼽 아래 은은한 빛 자리)에 마음을 두고 숨은 편하게 이어 갑니다.", en:"Sit cross-legged with the waist tall, hands on the knees with thumb and index tips lightly touching, and keep the mind in the lower belly (the soft glow below the navel), the breath easy."}
   };
   /* 화살표 한 개 — d 는 화살촉 밑동(bx,by)에서 끝나는 선, 끝은 (ux,uy) 방향 */
   function faOne(d, side, bx, by, ux, uy, hl, cls){
@@ -3682,75 +3805,6 @@
     return list.map(p=> '<ellipse class="ln" cx="' + p[0] + '" cy="' + p[1] + '" rx="' + (p[2] || 9) + '" ry="' + (p[3] || 11) + '"'
       + (p[4] ? ' transform="rotate(' + p[4] + ' ' + p[0] + ' ' + p[1] + ')"' : '') + '/>').join("");
   }
-  function figArt(no){
-    if(no === 1) return faOne("M84 196 Q160 184 232 226", "l", 232, 226, .94, .34, 22)
-      + faOne("M96 302 Q172 294 234 268", "l", 234, 268, .94, -.3, 22)
-      + faOne("M428 196 Q352 184 284 226", "r", 284, 226, -.94, .34, 22)
-      + faOne("M416 302 Q340 294 282 268", "r", 282, 268, -.94, -.3, 22);
-    if(no === 2) return faOne("M165 248 Q188 345 205 424", "l", 205, 424, .35, .94)
-      + faOne("M356 248 Q332 345 314 424", "r", 314, 424, -.35, .94);
-    /* 3 앞목 — 목젓·갑상선이 있는 한가운데에 ✕, 옆선(귀 아래 → 쇄골)을 따라 내리는 화살표 */
-    if(no === 3) return faOne("M146 122 Q130 230 120 322", "l", 120, 322, -.13, .99, 22)
-      + faOne("M318 122 Q335 230 344 322", "r", 344, 322, .13, .99, 22)
-      + '<g><path class="no-x-c" d="M188 166 L266 244"/><path class="no-x-c" d="M266 166 L188 244"/>'
-      + '<path class="no-x" d="M188 166 L266 244"/><path class="no-x" d="M266 166 L188 244"/></g>';
-    if(no === 4) return lnNodes([[158,236,9,11,-20],[168,250,9,11,10],[157,264,8.5,10.5,-8],[172,234,8,10,25],[163,220,7.5,9.5,-15],[177,266,8,10,18]])
-      + '<ellipse class="ring-d" cx="166" cy="244" rx="30" ry="38" transform="rotate(-12 166 244)"/>'
-      + faOne("M200 282 Q250 318 288 316", "b", 288, 316, .95, .3)
-      + faOne("M172 212 Q215 178 258 168", "b", 258, 168, .9, -.4);
-    /* 5 팔 앞면 — 손바닥·손목 안쪽 → 팔꿈치 안쪽(주와) → 위팔 안쪽으로 올라가는 화살표 */
-    if(no === 5) return lnNodes([[276,84,8,10,-8],[300,86,8,10,8],[288,72,7,9,0],[293,102,7,9,0]])
-      + '<ellipse class="ring-d" cx="290" cy="90" rx="44" ry="25" transform="rotate(-4 290 90)"/>'
-      + faOne("M268 440 Q276 300 278 152", "b", 278, 152, .04, -.99, 26)
-      + faOne("M300 66 Q303 46 306 28", "b", 306, 28, .12, -.99, 18);
-    if(no === 6) return '<g class="fa" data-side="b"><path class="fa-c" d="M320 195 A96 96 0 1 1 270 172"/><path class="fa-l" d="M320 195 A96 96 0 1 1 270 172"/>'
-      + '<polygon class="fa-hc" points="264,155 264,189 298,172"/><polygon class="fa-h" points="264,155 264,189 298,172"/></g>'
-      + faTwo(190, 424, 326, 424, "b", 20);
-    /* 7 서혜부 — 골반과 허벅지가 만나는 V라인에 림프절, 바깥·엉덩이 쪽에서 안쪽으로 모으는 화살표 */
-    if(no === 7) return lnNodes([[226,302,8,10,-30],[243,295,7,9,-25],[269,295,7,9,25],[286,302,8,10,30]])
-      + '<ellipse class="ring-d" cx="235" cy="299" rx="26" ry="16" transform="rotate(-18 235 299)"/>'
-      + '<ellipse class="ring-d" cx="277" cy="299" rx="26" ry="16" transform="rotate(18 277 299)"/>'
-      + faOne("M104 236 Q140 266 194 281", "l", 194, 281, .9, .28, 24)
-      + faOne("M158 190 Q176 240 196 268", "l", 196, 268, .55, .83, 22)
-      + faOne("M410 236 Q374 266 320 281", "r", 320, 281, -.9, .28, 24)
-      + faOne("M356 190 Q338 240 318 268", "r", 318, 268, -.55, .83, 22);
-    /* 8 오금 — 무릎 뒤 오금 주름에 림프절, 허벅지 뒤로 올리고 종아리에서 짜올리는 화살표 */
-    if(no === 8) return lnNodes([[162,298,8,10,0],[176,304,7,9,0],[352,304,8,10,0],[366,310,7,9,0]])
-      + '<ellipse class="ring-d" cx="169" cy="301" rx="26" ry="15"/>'
-      + '<ellipse class="ring-d" cx="359" cy="307" rx="26" ry="15"/>'
-      + faOne("M140 286 Q134 200 138 122", "l", 138, 122, .06, -.99, 24)
-      + faOne("M372 292 Q378 200 374 122", "r", 374, 122, -.06, -.99, 24)
-      + faOne("M140 468 Q144 400 146 340", "l", 146, 340, .06, -.99, 18, "fa-soft")
-      + faOne("M372 474 Q368 404 366 344", "r", 366, 344, -.06, -.99, 18, "fa-soft");
-    /* 12 뒤꿈치 들고 내리기 — 뒤꿈치 위아래 양방향 화살표 + 종아리에서 위로 올라가는 림프 화살표 */
-    if(no === 12) return faTwo(158, 402, 158, 452, "b", 18)
-      + faTwo(240, 390, 240, 442, "b", 18)
-      + faOne("M170 372 Q174 300 178 238", "l", 178, 238, .1, -.99, 20)
-      + faOne("M256 350 Q262 282 266 218", "r", 266, 218, .1, -.99, 20);
-    /* 13 뒷목 — 뒤통수 아래 뒷목에 림프절, 목 옆선을 지나 어깨·쇄골로 내리는 화살표 */
-    if(no === 13) return lnNodes([[169,118,8,10,0],[193,132,8,10,0],[181,160,7,9,0]])
-      + '<ellipse class="ring-d" cx="181" cy="130" rx="50" ry="38"/>'
-      + faOne("M127 63 Q105 181 54 292", "l", 54, 292, -.5, .87, 22)
-      + faOne("M235 63 Q256 181 307 292", "r", 307, 292, .5, .87, 22);
-    if(no === 9) return faOne("M372 320 Q316 420 322 540 Q330 700 396 866", "l", 396, 866, .28, .96, 60)
-      + faOne("M652 320 Q708 420 702 540 Q694 700 628 866", "r", 628, 866, -.28, .96, 60);
-    if(no === 10) return '<ellipse class="thy" cx="290" cy="250" rx="36" ry="40"/>'      + '<circle class="thy-r" cx="290" cy="250" r="46"/><circle class="thy-rl" cx="290" cy="250" r="46"/>'
-      + faTwo(290, 202, 290, 296, "b", 24)
-      + faOne("M266 226 Q232 186 208 162", "b", 208, 162, -.72, -.7, 26)
-      + '<text class="lb" x="352" y="262">흉선</text>';
-    if(no === 11) return '<g class="bod">'
-      + '<ellipse cx="256" cy="58" rx="30" ry="36"/>'
-      + '<rect x="243" y="86" width="26" height="34" rx="12"/>'
-      + '<path class="trunk" d="M216 126 Q256 112 296 126 Q308 170 302 222 Q298 262 292 298 L220 298 Q214 262 210 222 Q204 170 216 126 Z"/>'
-      + '<path d="M214 136 Q188 212 184 296"/>'
-      + '<path d="M298 136 Q324 212 328 296"/>'
-      + '<path class="leg" d="M234 294 Q228 382 224 464"/>'
-      + '<path class="leg" d="M278 294 Q284 382 288 464"/></g>'
-      + faOne("M302 158 Q320 220 324 288", "b", 324, 288, .15, 1, 24)
-      + faOne("M298 308 Q300 380 294 450", "b", 294, 450, -.1, 1, 24)
-      + faOne("M238 452 Q240 380 250 320", "b", 250, 320, .4, -.9, 24);
-    return "";
-  }
   function figSide(site){
     if(/왼쪽/.test(site || "")) return "l";
     if(/오른쪽/.test(site || "")) return "r";
@@ -3764,8 +3818,7 @@
     if(el.dataset.key !== key){
       el.setAttribute("viewBox", "0 0 " + meta.w + " " + meta.h);
       el.classList.toggle("f2", meta.w > 600);
-      el.innerHTML = (meta.vector ? '<rect x="0" y="0" width="' + meta.w + '" height="' + meta.h + '" fill="#FFFFFF"/>'
-        : '<image href="fig/' + no + '.webp?v=' + FIG_V + '" x="0" y="0" width="' + meta.w + '" height="' + meta.h + '" preserveAspectRatio="xMidYMid slice"></image>') + figArt(no);
+      el.innerHTML = '<image href="fig/' + no + '.webp?v=' + FIG_V + '" x="0" y="0" width="' + meta.w + '" height="' + meta.h + '" preserveAspectRatio="xMidYMid slice"></image>';
       el.dataset.key = key;
     }
     el.dataset.fig = no;
@@ -3798,9 +3851,11 @@
        구절이 아랫배로 넘어가면 그림도 그 자리에서 거둡니다(cues 의 fig:null) */
     const ringEl = $("ring");
     if(ringEl){
-      const figNo = (q.fig !== undefined) ? q.fig
+      let figNo = (q.fig !== undefined) ? q.fig
                   : ((s.fig !== undefined && s.fig !== null) ? s.fig
                   : ((s.area !== undefined && s.area !== null && s.area >= 0) ? s.area + 1 : null));
+      /* 2부 단전주선 — 부위 그림이 없는 단계에서는 단전 자세 그림(14)을 늘 원 안에 둡니다 */
+      if(figNo === null && session.mode === "dantian") figNo = 14;
       ringEl.classList.toggle("has-fig", figNo !== null);
       if(figNo !== null){
         renderFigIn($("p-fig-svg"), figNo, figSide(q.site));
