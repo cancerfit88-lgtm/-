@@ -195,6 +195,9 @@
   .pc-tx span{font-size:12.5px;font-weight:600;color:#6B6357;line-height:1.45;word-break:keep-all}
   .credit{margin:10px 4px 0;text-align:center;color:#8A8173;line-height:1.6}
   .credit .cr1{font-size:11px;font-weight:500;color:#8A8173;letter-spacing:0}
+  /* v6.0 — 버전과 저작권 출처. 크레딧 바로 아래, 눈에 거슬리지 않을 만큼만 */
+  .credit .cr2{font-size:10.5px;font-weight:700;color:#8A8173;letter-spacing:.10em;margin-top:2px}
+  .credit .cr3{font-size:10.5px;font-weight:500;color:#8A8173;line-height:1.5;margin-top:1px}
   .credit b{color:#5D564A;font-weight:700}
   .effectline{margin:2px 0 14px;padding:13px 16px;border-radius:15px;background:linear-gradient(180deg,#FFF9EC,#FCF2DC);border:1px solid var(--sand);color:var(--gold-d);font-size:15px;font-weight:800;line-height:1.65;text-align:center;word-break:keep-all;letter-spacing:-.01em}
   .afterbody{font-size:14.5px;color:var(--ink2);line-height:1.85;word-break:keep-all}
@@ -665,6 +668,8 @@
       </a>
       <div class="credit">
         <div class="cr1" id="t-credit">기획·제작 김진유 · AI 제작 지원 채근씨 (Pickle)</div>
+        <div class="cr2" id="t-ver">v6.0</div>
+        <div class="cr3" id="t-cc">싱잉볼 원음: דג בלי מלח (CC BY-SA 4.0)</div>
       </div>
       <div class="hint" style="text-align:center;margin:10px 4px 6px" id="t-foot">교육과 자기관리를 위한 안내이며, 진단과 치료를 대신하지 않습니다.</div>
   </section>
@@ -948,6 +953,8 @@
     "t-prof":     {ko:"김진유 박사 명함 · 소개 보기 ›", en:"Dr. Jinyou Kim · Profile & Card ›"},
     "t-profsub":  {ko:"이학박사 · 미국 RMCRI 암운동전문가", en:"Ph.D. · Cancer Exercise Specialist, RMCRI (USA)"},
     "t-credit":   {ko:"기획·제작 김진유 · AI 제작 지원 채근씨 (Pickle)", en:"Created by Dr. Jinyou Kim · AI support by Chaegeun-ssi (Pickle)"},
+    "t-ver":      {ko:"v6.0", en:"v6.0"},
+    "t-cc":       {ko:"싱잉볼 원음: דג בלי מלח (CC BY-SA 4.0)", en:"Singing bowl original: דג בלי מלח (CC BY-SA 4.0)"},
     "t-lymphkind":{ko:"LYMPHATIC CLEARING", en:"LYMPHATIC CLEARING"},
     "t-lymph":    {ko:"림프절 순환", en:"Lymphatic clearing"},
     "t-lymphnote":{ko:"1 쇄골에서 8 오금까지, 한 부위 스무 번 이상, 내 몸이 편안한 만큼. 말단에서 중심으로 가볍게 쓸어 비웁니다.", en:"From the collarbone to behind the knee — twenty strokes or more at each site, as many as feel comfortable, always from the edge toward the centre."},
@@ -1557,7 +1564,7 @@
     big.style.transform = ringSvg.style.transform || "";
     const ko = state.lang === "ko";
     const kindEl = $("t-figkind"), noteEl = $("t-fignote");
-    const kind = no === 9 ? "FACE POINTS" : (no === 10 ? (ko ? "흉선 · THYMUS" : "THYMUS") : (no === 11 ? (ko ? "전신 쓸기 · FULL SWEEP" : "FULL SWEEP") : (no === 14 ? (ko ? "단전 자세 · POSTURE" : "DANTIAN POSTURE") : (ko ? "림프절 위치와 방향" : "LYMPH NODE · POSITION AND DIRECTION"))));
+    const kind = no === 9 ? "FACE POINTS" : (no === 10 ? (ko ? "흉선 · THYMUS" : "THYMUS") : (no === 11 ? (ko ? "전신 쓸기 · FULL SWEEP" : "FULL SWEEP") : (no === 14 ? (ko ? "단전 자세 · POSTURE" : "DANTIAN POSTURE") : (no === 15 ? (ko ? "비우기 마무리 · CLOSING" : "CLOSING") : (ko ? "림프절 위치와 방향" : "LYMPH NODE · POSITION AND DIRECTION")))));
     if(kindEl) kindEl.textContent = kind;
     const note = FIG_NOTE[no];
     if(noteEl) noteEl.textContent = (note && (note[state.lang] || note.ko)) || "";
@@ -2749,6 +2756,72 @@
     duckBGM(false);
   }
 
+  /* =========================================================
+     잠금화면 · 알림창 재생 제어 (v6.0 · 2026-12-15)
+     ---------------------------------------------------------
+     15~20분을 듣는 동안 화면은 저절로 잠깁니다. 그때 잠금화면
+     카드에 지금 단계 이름과 ‘김진유 박사’가 뜨고, 카드의
+     재생 · 일시정지 · 정지 · 다음 · 이전이 이 앱의 것과 똑같이
+     움직이도록 MediaSession 을 붙입니다.
+     ========================================================= */
+  const MS_ART = [
+    {src:"/icon-192-lymph.png", sizes:"192x192", type:"image/png"},
+    {src:"/icon-512-lymph.png", sizes:"512x512", type:"image/png"}
+  ];
+  let msTitle = "";
+  function mediaOn(){ return typeof navigator !== "undefined" && !!navigator.mediaSession; }
+  function mediaPlayState(st){
+    if(!mediaOn()) return;
+    try{ navigator.mediaSession.playbackState = st; }catch(e){}
+  }
+  /* 잠금화면에 뜨는 제목 — 지금 어느 단계인지 한눈에 */
+  function mediaTitle(){
+    const c = C();
+    const s = session.steps[session.idx];
+    const base = (session.mode === "dantian")
+      ? ((c.dantianTitle || "단전주선") + (session.min ? " " + session.min + (state.lang === "ko" ? "분" : " min") : ""))
+      : (c.lymphTitle || "림프절 순환");
+    if(!s) return base;
+    const q = cueNow(s, stepElapsed());
+    const where = ((q && q.site) || s.site || "").trim();
+    return where ? (base + " · " + where) : base;
+  }
+  function mediaSay(title){
+    if(!mediaOn() || typeof MediaMetadata === "undefined") return;
+    try{
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: title || "림프 · 선(禪) 리셋",
+        artist: "김진유 박사",
+        album: "림프 · 선(禪) 리셋 · 하루 15분",
+        artwork: MS_ART
+      });
+    }catch(e){}
+  }
+  /* 단계가 바뀔 때만 제목을 새로 만듭니다 (0.25초마다 만들지 않게) */
+  function mediaSync(){
+    if(!mediaOn()) return;
+    if(!session.active){
+      if(msTitle){
+        msTitle = "";
+        try{ navigator.mediaSession.metadata = null; }catch(e){}
+        mediaPlayState("none");
+      }
+      return;
+    }
+    const t = mediaTitle();
+    if(t !== msTitle){ msTitle = t; mediaSay(t); }
+  }
+  function mediaHandlers(){
+    if(!mediaOn() || typeof navigator.mediaSession.setActionHandler !== "function") return;
+    const on = (a, f)=>{ try{ navigator.mediaSession.setActionHandler(a, f); }catch(e){} };
+    on("play", ()=>{ if(session.active && session.paused) togglePause(); });
+    on("pause", ()=>{ if(session.active && !session.paused) togglePause(); });
+    on("stop", ()=>{ if(session.active) stopSession(); else mediaPlayState("none"); });
+    on("nexttrack", ()=>{ if(session.active) nextSegment(); });
+    on("previoustrack", ()=>{ if(session.active) prevSegment(); });
+  }
+  mediaHandlers();
+
   function playBell(times, kind){
     if(!state.bell) return;
     if(!canRing()) return;
@@ -3372,11 +3445,13 @@
       chimeAt:chimeAfter("11"),
       fig:9, figAlt:"이마·눈가·눈아래·인중·입가·턱선을 톡톡 두드리는 지점"}));
 
-    /* ⑤ 비우기 마무리 훅 (12) — 말이 끝나면 잔잔한 음악이 흐르며 천천히 잦아듭니다 */
+    /* ⑤ 비우기 마무리 훅 (12) — 말이 끝나면 잔잔한 음악이 흐르며 천천히 잦아듭니다.
+       v6.0 — 이 단계 원 안에 ‘눈 감고 두 손 배꼽 아래’ 그림(15)을 둡니다. */
     const q12 = v5CueBase("12");
     steps.push(stepOf({dur:v5Dur("12", V5.closeTail), kicker:c.closeSite, site:q12.site || c.closeAll,
       dir:q12.dir, cues:q12.cues,
       count:0, caption:q12.cap || c.lymphClose, speech:[], group:"close", aud:[{t:0, id:"12"}],
+      fig:15, figAlt:"눈을 감고 두 손을 배꼽 아래 단전에 포개어 고요히 쉬는 모습",
       bellEnd:Math.round((VOICE_TRACK["12"] + 0.6) * 10) / 10, bellDeep:true}));
 
     return steps;
@@ -3493,6 +3568,10 @@
     $("p-kind").textContent = kick;
     showScreen("practice");
     requestWakeLock();
+    /* 잠금화면 카드 — 시작하자마자 지금 단계 이름을 올려 둡니다 */
+    msTitle = "";
+    mediaSync();
+    mediaPlayState("playing");
     /* 싱잉볼만 모드는 완전 무음을 지키기 위해 배경음도 올리지 않습니다 */
     if(!(mode === "dantian" && session.danMode === "bowl")) startBGM();
     startStep(true);
@@ -3647,6 +3726,7 @@
     });
     beatTick(s, e);
     renderPractice();
+    mediaSync();
   }
 
   function fmt(sec){
@@ -3719,9 +3799,16 @@
      순백 배경) 기준으로 다시 맞췄습니다. 2·3·4·5·7·8번은 그 사진을 그대로 쓰고
      (크기만 512×512로), 1·6·9·10·11·12·13번은 같은 인물·같은 옷·같은 배경·
      같은 청록 점선 원과 올리브빛 림프절·청록 그라데이션 화살표로 새로 그렸습니다.
-     2부 단전주(14번)는 그대로입니다. 모두 512×512 한 장이므로 원 안에서 잘리는
-     자리와 확대 화면의 비율이 같습니다. */
-  const FIG_V = "20261214g";
+     2부 단전주(14번)는 2026-12-15에 클로즈업으로 다시 그렸습니다(아래).
+     1~13번은 512×512 한 장이므로 원 안에서 잘리는 자리와 확대 화면의 비율이 같습니다. */
+  /* 2026-12-15 v6.0 — 두 장을 손봤습니다.
+     ① 1부 마무리(12번) 단계에 새 그림 15번 — 눈을 지그시 감고 두 손을 배꼽 아래
+        단전에 포개어 깊게 비우고 쉬는 모습(청록 요가복·순백 배경, 1번과 같은 인물).
+        뒤꿈치 들고 내리기 그림(12번)은 그대로 두고 새 번호로 넣었습니다.
+     ② 2부 단전주 14번 — 가부좌 전신에서 하단전 클로즈업으로. 얼굴·무릎은 잘라 내고
+        배꼽 아래 황금빛이 정사각형의 정중앙(50%, 50%)에 오도록 다시 그렸습니다.
+     둘 다 1024×1024 한 장입니다(나머지는 512×512). */
+  const FIG_V = "20261215a";
   const FIG_META = {
     1:{w:512,h:512},
     2:{w:512,h:512},
@@ -3736,7 +3823,8 @@
     11:{w:512,h:512},             /* 전신 쓸기 */
     12:{w:512,h:512},             /* 뒤꿈치 들고 내리기 — 발목 펌프 */
     13:{w:512,h:512},             /* 뒷목 — 뒷목에서 목 옆선·어깨로 */
-    14:{w:512,h:512}              /* 2부 단전주 — 아랫배 단전에 마음을 두고 앉은 자세 */
+    14:{w:1024,h:1024},           /* 2부 단전주 — 하단전 클로즈업, 황금빛이 정중앙 */
+    15:{w:1024,h:1024}            /* 1부 마무리 — 눈 감고 두 손 배꼽 아래 */
   };
   const FIG_ALT = {
     1:{ko:"쇄골 림프절 — 양쪽 쇄골 위·아래에서 목 중앙 오목한 곳으로 모읍니다", en:"Clavicle nodes — sweep above and below both collarbones to the hollow of the neck"},
@@ -3752,7 +3840,8 @@
     11:{ko:"전신 쓸기 — 가슴에서 시작해 다리 바깥으로 내려가고, 다리 안쪽에서 다시 배·가슴으로 돌아옵니다", en:"Full sweep — down the outer body from the chest, then back up the inner legs to the belly and chest"},
     12:{ko:"뒤꿈치 들고 내리기 — 뒤꿈치를 들면 종아리가 수축해 림프를 위로 짜올립니다", en:"Heel raise — lifting the heels contracts the calf and pumps lymph upward"},
     13:{ko:"뒷목 림프절 — 뒤통수 아래 뒷목에서 목 옆선을 지나 어깨·쇄골로 내립니다", en:"Nape nodes — from below the back of the head, down the nape past the side of the neck to the shoulders and collarbone"},
-    14:{ko:"단전주 — 평좌로 앉아 허리를 세우고, 아랫배 단전에 마음을 둡니다", en:"Danjeonju — seated cross-legged, waist tall, the mind resting in the lower belly"}
+    14:{ko:"단전주 — 평좌로 앉아 허리를 세우고, 아랫배 단전에 마음을 둡니다", en:"Danjeonju — seated cross-legged, waist tall, the mind resting in the lower belly"},
+    15:{ko:"비우기 마무리 — 눈을 감고 두 손을 배꼽 아래 단전에 포개어 고요히 쉽니다", en:"Closing — eyes closed, both hands folded over the lower belly below the navel, resting in quiet"}
   };
   const FIG_NOTE = {
     1:{ko:"양쪽 쇄골 위·아래에서 목 중앙 오목한 곳으로 모읍니다. 왼쪽부터 엽니다.", en:"Above and below each collarbone, gather toward the hollow at the centre of the neck — left side first."},
@@ -3768,7 +3857,8 @@
     11:{ko:"가슴 → 배 → 허리 → 엉덩이 → 다리 바깥 → 종아리 → 발목으로 내려가고, 다리 안쪽에서 안쪽 허벅지를 따라 배·가슴으로 돌아옵니다. 마지막은 어깨 → 팔꿈치 → 손끝.", en:"Chest → belly → lower back → buttocks → outer leg → calf → ankle, then back up the inner leg and thigh to the belly and chest. Last, shoulder → elbow → fingertips."},
     12:{ko:"서서 의자나 벽을 잡고 뒤꿈치를 들었다 내립니다. 들 때 종아리가 수축해 림프가 위로 짜올려지고, 내릴 때 다시 채워집니다. 하나에서 여덟까지 천천히.", en:"Standing with a chair or wall for support, lift and lower the heels. Lifting contracts the calf and pumps lymph up; lowering lets it fill again. Count slowly from one to eight."},
     13:{ko:"고개를 정면으로 두고 양손을 뒷목에 올려, 뒷목에서 목 옆선을 지나 쇄골까지 둥글게 감싸 쓸어내립니다.", en:"Head facing forward, rest both hands on the nape and sweep round from the nape past the sides of the neck to the collarbone."},
-    14:{ko:"평좌로 앉아 허리를 세우고 두 손은 무릎 위에, 엄지와 검지 끝을 가볍게 맞댑니다. 아랫배 단전(배꼽 아래 은은한 빛 자리)에 마음을 두고 숨은 편하게 이어 갑니다.", en:"Sit cross-legged with the waist tall, hands on the knees with thumb and index tips lightly touching, and keep the mind in the lower belly (the soft glow below the navel), the breath easy."}
+    14:{ko:"가부좌로 앉아 허리를 세우고, 두 손을 배꼽 아래 하단전에 가볍게 포갑니다. 화면 한가운데 황금빛이 배꼽 아래 하단전입니다 — 그 빛에 마음을 두고 숨은 편하게 이어 갑니다.", en:"Sit cross-legged with the waist tall and fold both hands lightly over the lower belly below the navel. The golden glow at the very centre of the picture is the lower dantian below the navel — rest your mind there and let the breath be easy."},
+    15:{ko:"여덟 부위를 다 비우고 난 자리입니다. 눈을 지그시 감고 두 손을 배꼽 아래 단전에 가만히 포개어, 오늘 고마운 내 몸을 잠시 안아 줍니다. 2부 단전주선도 이 자세에서 이어집니다.", en:"The eight sites are cleared. Eyes gently closed, both hands folded over the lower belly below the navel, holding your own body with thanks for a moment. Part two, Danjeonju, carries on from this same seat."}
   };
   /* 화살표 한 개 — d 는 화살촉 밑동(bx,by)에서 끝나는 선, 끝은 (ux,uy) 방향 */
   function faOne(d, side, bx, by, ux, uy, hl, cls){
@@ -3907,6 +3997,7 @@
       requestWakeLock();
       refreshPlayLabel();
       renderPractice();
+      mediaPlayState("playing");
       const s = session.steps[session.idx];
       if(s){
         /* 박사님 목소리는 멈춘 그 자리에서 이어집니다 */
@@ -3931,6 +4022,7 @@
       releaseWakeLock();
       refreshPlayLabel();
       renderPractice();
+      mediaPlayState("paused");
     }
   }
 
@@ -4031,6 +4123,8 @@
 
     showScreen("complete");
     renderCompleteSummary();
+    mediaSync();
+    mediaPlayState("none");
   }
 
   function sessionLabel(){
@@ -4195,7 +4289,8 @@
 })();
 </script>
 <script>
-/* 홈 화면에 추가(설치형 앱)용 서비스 워커 등록 — 캐시 없음 */
+/* 홈 화면에 추가(설치형 앱)용 서비스 워커 등록 — v6.0부터 그림·소리를 폰에 저장해
+   회선이 느리거나 끊겨도 열립니다 (캐시 전략은 /sw.js 안에) */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('/sw.js').catch(function () {});
