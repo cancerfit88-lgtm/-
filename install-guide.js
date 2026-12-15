@@ -15,6 +15,12 @@
      「📲 지금 바로 내 폰에 설치하기」 큰 버튼을 먼저 띄웁니다.
    · 카톡 안이면 「⋮ → 다른 브라우저로 열기」를 맨 위에 띄웁니다.
    · 선물하기 버튼은 링크를 복사해 두는 동시에 기기 공유 창도 엽니다.
+   v7(2026-12-16) — 시니어 현장에서 ‘다른 분께 주니 열기가 어렵다’는 말을 듣고
+   · 첫 줄을 바꿨습니다. “설치하지 않아도 지금 이 화면에서 바로 시작할 수 있어요”를
+     가장 앞에 두고, 설치는 ‘아이콘을 두고 싶을 때만’ 하는 일로 뒤로 보냈습니다.
+   · 카톡 안내도 “카톡에서는 안 돼요”가 아니라 “그대로 들으셔도 됩니다”로 시작합니다.
+   · 삼성 인터넷은 「현재 페이지 추가」가 회색으로 보이는 경우(이미 홈 화면에 있는 경우)를
+     바로 알 수 있게 설명하고, 주소창 ⬇ 아이콘·즐겨찾기도 함께 안내합니다.
    ============================================================ */
 (function () {
   'use strict';
@@ -61,9 +67,9 @@
 
   var T = {
     ko: {
-      kakaoTitle: cfg.kakaoTitleKo || '📱 카카오톡에서는 홈 화면 설치가 안 돼요',
-      otherTitle: '📱 앱 안의 브라우저에서는 홈 화면 설치가 안 돼요',
-      lead: '아래 순서대로 하면 폰 화면에 앱처럼 아이콘이 생겨요.',
+      kakaoTitle: cfg.kakaoTitleKo || '📱 카톡에서 여셨네요 — 그대로 들으셔도 됩니다',
+      otherTitle: '📱 앱 안 브라우저에서 여셨네요 — 그대로 들으셔도 됩니다',
+      lead: '아래에 큰 초록 버튼이 보이면 그대로 시작하시면 됩니다. 홈 화면에 아이콘을 두고 싶으실 때만 아래 순서를 해 보세요.',
       galaxy: '갤럭시',
       galaxyStep: '오른쪽 위 ' + DOTS + ' → <b>다른 브라우저로 열기</b> → <b>크롬</b> 또는 <b>삼성 인터넷</b>',
       iphone: '아이폰',
@@ -72,17 +78,17 @@
       btnInstall: '📲 지금 바로 내 폰에 설치하기',
       btnHelp: '📱 홈 화면에 두고 쓰는 방법',
       helpLink: '설치 방법 자세히 보기',
-      modalTitle: '📲 홈 화면에 앱처럼 설치하기',
-      modalLead: '한 번만 해 두면, 다음부터는 홈 화면 아이콘을 눌러 바로 열려요.',
+      modalTitle: '📲 홈 화면에 아이콘 두기 (안 하셔도 됩니다)',
+      modalLead: '설치하지 않아도 이 화면에서 그대로 쓰실 수 있어요. 내일도 아이콘 한 번으로 열고 싶으실 때만 해 두시면 됩니다.',
       ok: '알겠어요',
       nowLabel: '지금 쓰는 폰',
       goBtn: '📲 지금 바로 내 폰에 설치하기',
       goLead: '버튼을 누르고, 화면에 뜨는 <b>설치</b>를 한 번 더 눌러 주세요.',
       goDone: '설치를 마쳤어요. 이제 홈 화면 아이콘으로 열립니다.',
-      kakaoHead: '카톡에서 여셨다면, 먼저 이것부터',
-      kakaoSteps: '오른쪽 위 ' + DOTS + ' 를 누릅니다.',
-      kakaoSteps2: '<b>다른 브라우저로 열기</b>를 누르고 <b>크롬</b> 또는 <b>삼성 인터넷</b>을 고릅니다.',
-      kakaoNote: '카톡 안에서는 홈 화면 설치가 되지 않아요. 브라우저로 옮기신 뒤, 아래 순서대로 해 주세요.',
+      kakaoHead: '카톡에서 여셨다면 — 우선 그대로 들으셔도 됩니다',
+      kakaoSteps: '카톡 안에서 소리가 잘 나오면 그대로 쓰시면 됩니다 (화면의 초록 버튼).',
+      kakaoSteps2: '소리가 안 나오거나 아이콘을 두고 싶으면 오른쪽 위 ' + DOTS + ' → <b>다른 브라우저로 열기</b> → <b>삼성 인터넷</b> 또는 <b>크롬</b>.',
+      kakaoNote: '카톡 안에서는 홈 화면 아이콘을 만들 수 없어서, 아이콘을 원하실 때만 브라우저로 옮기시면 됩니다.',
       nmChrome: '갤럭시 · 크롬',
       nmSamsung: '갤럭시 · 삼성 인터넷',
       nmIOS: '아이폰 · Safari',
@@ -90,14 +96,16 @@
       stChrome1: '오른쪽 위 ' + DOTS + ' 를 누릅니다.',
       stChrome2: '<b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 누릅니다.',
       stChrome3: '<b>추가</b>를 누르면 끝 — 홈 화면에 아이콘이 생깁니다.',
-      stSamsung1: '오른쪽 아래 ' + DOTS + ' 를 누릅니다.',
+      stSamsung1: '오른쪽 아래 ' + DOTS + ' (또는 오른쪽 위 ' + DOTS + ') 를 누릅니다.',
       stSamsung2: '<b>현재 페이지 추가</b> → <b>홈 화면</b>을 누릅니다.',
-      stSamsung3: '<b>추가</b>를 누르면 끝 — 홈 화면에 아이콘이 생깁니다.',
+      stSamsung3: '<b>추가</b>를 누르면 끝 — 홈 화면에 「림프」 아이콘이 생깁니다.',
+      samsungNote: '<b>「현재 페이지 추가」가 회색으로 보이면</b> 이미 홈 화면에 들어 있다는 뜻이에요. 홈 화면으로 나가 「림프」 아이콘을 찾아 누르시면 됩니다. 주소창의 <b>⬇</b> 아이콘을 눌러도 홈 화면에 둘 수 있어요.',
       stIOS1: '아래 가운데 <b class="ig-kbd">□↑</b> 공유 버튼을 누릅니다.',
       stIOS2: '목록을 내려 <b>홈 화면에 추가</b>를 누릅니다.',
       stIOS3: '오른쪽 위 <b>추가</b>를 누르면 끝 — 홈 화면에 아이콘이 생깁니다.',
       iosNote: '아이폰은 <b>Safari</b> 브라우저에서만 설치할 수 있어요.',
       desktopNote: '이 순서는 휴대폰 화면 기준이에요. 폰에서 열어 주세요.',
+      fallbackNote: '설치가 잘 안 되면 그냥 이 링크를 즐겨찾기(☆)에 두고 여셔도 똑같이 쓰실 수 있어요.',
       moreLabel: '다른 기종 설명 보기',
       cancelled: '설치를 취소하셨어요. 다시 하시려면 버튼을 한 번 더 눌러 주세요.',
       installed: '홈 화면에 설치했어요. 이제 아이콘을 눌러 바로 열 수 있어요.',
@@ -111,9 +119,9 @@
       shareText: '붓기와 피로를 비우고 마음에 고요를 채우는 15분, 함께 해요.'
     },
     en: {
-      kakaoTitle: '📱 You can’t add this to the Home Screen inside KakaoTalk',
-      otherTitle: '📱 You can’t add this to the Home Screen inside an in-app browser',
-      lead: 'Follow the steps below and an icon will appear on your phone.',
+      kakaoTitle: '📱 Opened in KakaoTalk — you can listen right here',
+      otherTitle: '📱 Opened in an in-app browser — you can listen right here',
+      lead: 'If you can see the big green button below, just start there. The steps below are only for putting an icon on your Home Screen.',
       galaxy: 'Galaxy',
       galaxyStep: 'Top right ' + DOTS + ' → <b>Open in browser</b> → <b>Chrome</b> or <b>Samsung Internet</b>',
       iphone: 'iPhone',
@@ -122,17 +130,17 @@
       btnInstall: '📲 Install on my phone now',
       btnHelp: '📱 How to keep it on the Home Screen',
       helpLink: 'See the detailed steps',
-      modalTitle: '📲 Add this app to your Home Screen',
-      modalLead: 'Do it once and from then on just tap the icon to open it.',
+      modalTitle: '📲 Put an icon on your Home Screen (optional)',
+      modalLead: 'You can use this page just as it is — no installation needed. Do this only if you would like to open it from an icon tomorrow.',
       ok: 'Got it',
       nowLabel: 'This phone',
       goBtn: '📲 Install on my phone now',
       goLead: 'Tap the button, then tap <b>Install</b> on the screen that appears.',
       goDone: 'Installed. From now on open it from the Home Screen icon.',
-      kakaoHead: 'Opened in KakaoTalk? Start here',
-      kakaoSteps: 'Tap ' + DOTS + ' at the top right.',
-      kakaoSteps2: 'Tap <b>Open in browser</b>, then choose <b>Chrome</b> or <b>Samsung Internet</b>.',
-      kakaoNote: 'KakaoTalk cannot add pages to the Home Screen. Move to a browser first, then follow the steps below.',
+      kakaoHead: 'Opened in KakaoTalk? You can just listen here',
+      kakaoSteps: 'If the sound works inside KakaoTalk, use it as it is (the green button on screen).',
+      kakaoSteps2: 'If there is no sound, or you want an icon: tap ' + DOTS + ' at the top right → <b>Open in browser</b> → <b>Samsung Internet</b> or <b>Chrome</b>.',
+      kakaoNote: 'KakaoTalk cannot create a Home Screen icon — move to a browser only if you want the icon.',
       nmChrome: 'Galaxy · Chrome',
       nmSamsung: 'Galaxy · Samsung Internet',
       nmIOS: 'iPhone · Safari',
@@ -140,14 +148,16 @@
       stChrome1: 'Tap ' + DOTS + ' at the top right.',
       stChrome2: 'Tap <b>Add to Home screen</b> (or <b>Install app</b>).',
       stChrome3: 'Tap <b>Add</b> — the icon appears on your Home Screen.',
-      stSamsung1: 'Tap ' + DOTS + ' at the bottom right.',
+      stSamsung1: 'Tap ' + DOTS + ' at the bottom right (or top right).',
       stSamsung2: 'Tap <b>Add page</b> → <b>Home screen</b>.',
       stSamsung3: 'Tap <b>Add</b> — the icon appears on your Home Screen.',
+      samsungNote: 'If <b>Add page</b> is greyed out, the page is already on your Home Screen — go to the Home Screen and tap the icon. The <b>⬇</b> icon in the address bar also adds it.',
       stIOS1: 'Tap the <b class="ig-kbd">□↑</b> Share button at the bottom.',
       stIOS2: 'Scroll down and tap <b>Add to Home Screen</b>.',
       stIOS3: 'Tap <b>Add</b> at the top right — the icon appears on your Home Screen.',
       iosNote: 'On iPhone you can install only from <b>Safari</b>.',
       desktopNote: 'These steps are for a phone. Please open this page on your phone.',
+      fallbackNote: 'If installing does not work, just keep this link in your bookmarks (☆) — it works exactly the same.',
       moreLabel: 'Steps for other devices',
       cancelled: 'Installation was cancelled. Tap the button again whenever you like.',
       installed: 'Added to your Home Screen. Tap the icon to open it.',
@@ -322,6 +332,7 @@
       (isNow && os !== 'desktop' ? '<span class="ig-now">' + t('nowLabel') + '</span>' : '') + '</div>' +
       '<ol class="ig-plat-steps">' + steps + '</ol>';
     if (os === 'ios') out += '<p class="ig-note">' + t('iosNote') + '</p>';
+    if (os === 'samsung') out += '<p class="ig-note">' + t('samsungNote') + '</p>';
     if (os === 'desktop') out += '<p class="ig-note">' + t('desktopNote') + '</p>';
     return out + '</div>';
   }
@@ -355,6 +366,7 @@
       (inApp ? kakaoBox() : '') +
       platBlock(os, true) +
       moreBlock(os) +
+      '<p class="ig-note ig-note-soft">' + t('fallbackNote') + '</p>' +
       '<p class="ig-modal-msg" data-ig-modal-msg></p>' +
       '<button type="button" class="ig-ok" data-ig-close-modal>' + t('ok') + '</button>' +
     '</div>';

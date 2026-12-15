@@ -483,6 +483,13 @@ html.ig-inapp [data-ig-card] { display: none !important; }
   color: #7A4E00;
   word-break: keep-all;
 }
+/* v7 — 설치를 안 해도 된다는 한 줄 (창 맨 아래, 조용하지만 또렷하게) */
+.ig-note-soft{
+  margin-top: 14px;
+  background: #F1F5F1;
+  color: #2F4A37;
+  text-align: center;
+}
 
 /* 다른 기종 설명 — 작게 접어 둡니다 */
 .ig-more{

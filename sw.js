@@ -1,4 +1,4 @@
-/* drena.co.kr — 서비스 워커 (v6.1 · 2026-12-15)
+/* drena.co.kr — 서비스 워커 (v6.2 · 2026-12-16)
    ---------------------------------------------------------------
    목적 ① 거제훈련원처럼 40명이 한 회선에 몰려도 그림·소리를 다시
         받지 않게 하고 ② 지하·비행기처럼 회선이 끊겨도 앱이 열리게.
@@ -15,7 +15,7 @@
    · CACHE_NAME 에 버전을 넣어, 새 워커가 켜질 때 옛 캐시는 지웁니다.
    --------------------------------------------------------------- */
 
-const CACHE_NAME = "drena-v6.1";
+const CACHE_NAME = "drena-v6.2";
 const SHELL = [
   "/lymph/",
   "/lymph/manifest.webmanifest",
@@ -151,10 +151,18 @@ async function storeFullFile(cache, url, res) {
 
 async function audioHandler(req) {
   const cache = await caches.open(CACHE_NAME);
-  const hit = await cache.match(req.url);
-  if (hit) return req.headers.get("range") ? sliceFrom(hit, req.headers.get("range")) : hit;
+  let hit = null;
+  try{ hit = await cache.match(req.url); }catch(e){ hit = null; }
+  if (hit) {
+    try{
+      return req.headers.get("range") ? await sliceFrom(hit, req.headers.get("range")) : hit;
+    }catch(e){
+      /* 잘라 보내지 못하면 통째로 보냅니다 (소리가 끊기느니 통째로) */
+      return hit;
+    }
+  }
   const res = await fetch(req);
-  storeFullFile(cache, req.url, res.clone()).catch(function () {});
+  try{ storeFullFile(cache, req.url, res.clone()).catch(function () {}); }catch(e){}
   return res;
 }
 
