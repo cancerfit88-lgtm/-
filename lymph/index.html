@@ -3305,6 +3305,7 @@
     const closeDur = Math.max(10, Math.round(cEnd + 7));
     steps.push(stepOf({dur:closeDur, kicker:c.closeSite, site:c.closeAll, count:0,
       caption:c.fifteenClose, speech:csp, pace:pace, group:"close", endOnSpeech:true,
+      fig:15, figAlt:(FIG_ALT[15] && FIG_ALT[15][state.lang]) || "",
       bellEnd:Math.round(cEnd * 10) / 10, bellDeep:true}));
 
     return steps;
