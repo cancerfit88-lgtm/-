@@ -7,6 +7,14 @@
    data-i18n="1"     : html[lang] 이 en 이면 영어로 함께 바꿈(림프 앱)
    카드 표시:  <div class="ig-card" data-ig-card> … <button data-ig-install>
    테스트: 주소 뒤에 ?kakaotest=1 을 붙이면 카카오톡 안내 배너가 강제로 뜹니다.
+
+   v6(2026-12-15) — 75세 시니어 눈높이로 다시 씀
+   · 설치 창은「지금 이 폰」의 안내 딱 하나만 크게 보여 줍니다.
+     다른 기종은 「다른 기종 설명 보기」 접힘 안으로 숨겼습니다.
+   · 설치가 가능한 순간(beforeinstallprompt)에는 창 맨 위에
+     「📲 지금 바로 내 폰에 설치하기」 큰 버튼을 먼저 띄웁니다.
+   · 카톡 안이면 「⋮ → 다른 브라우저로 열기」를 맨 위에 띄웁니다.
+   · 선물하기 버튼은 링크를 복사해 두는 동시에 기기 공유 창도 엽니다.
    ============================================================ */
 (function () {
   'use strict';
@@ -20,6 +28,11 @@
   var isKakao = /KAKAOTALK/i.test(ua) || forced;
   var isOtherInApp = !isKakao && /(NAVER\(inapp|Instagram|FBAN|FBAV|LINE\/)/i.test(ua);
   var inApp = isKakao || isOtherInApp;
+  var isSamsung = /SamsungBrowser/i.test(ua);
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isMobile = isAndroid || isIOS;
 
   function isStandalone() {
     try {
@@ -33,72 +46,119 @@
   }
 
   var standalone = isStandalone();
-  var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  /* 지금 이 폰의 브라우저: chrome · samsung · ios · desktop */
+  function device() {
+    if (isIOS) return 'ios';
+    if (isAndroid) return isSamsung ? 'samsung' : 'chrome';
+    return 'desktop';
+  }
+  var DEV = device();
 
   /* ---------- 문구 ---------- */
+  var DOTS = '<b class="ig-kbd ig-dots" aria-label="점 세 개 메뉴">⋮</b>';
+  var HDOTS = '<b class="ig-kbd ig-dots-h" aria-label="점 세 개 메뉴">⋯</b>';
+
   var T = {
     ko: {
       kakaoTitle: cfg.kakaoTitleKo || '📱 카카오톡에서는 홈 화면 설치가 안 돼요',
       otherTitle: '📱 앱 안의 브라우저에서는 홈 화면 설치가 안 돼요',
       lead: '아래 순서대로 하면 폰 화면에 앱처럼 아이콘이 생겨요.',
       galaxy: '갤럭시',
-      galaxyStep: '오른쪽 아래 <b class="ig-kbd ig-dots" aria-label="세로 점 세 개">⋮</b> → <b>다른 브라우저로 열기</b> → <b>크롬</b> 또는 <b>삼성 인터넷</b>',
+      galaxyStep: '오른쪽 위 ' + DOTS + ' → <b>다른 브라우저로 열기</b> → <b>크롬</b> 또는 <b>삼성 인터넷</b>',
       iphone: '아이폰',
-      iphoneStep: '오른쪽 아래 <b class="ig-kbd ig-dots-h" aria-label="가로 점 세 개">⋯</b> 메뉴 → <b>Safari로 열기</b>',
+      iphoneStep: '오른쪽 아래 ' + HDOTS + ' 메뉴 → <b>Safari로 열기</b>',
       close: '안내 닫기',
-      btnInstall: '📲 내 폰 홈 화면에 앱처럼 설치하기',
-      btnHelp: '📲 홈 화면에 설치하는 방법',
+      btnInstall: '📲 지금 바로 내 폰에 설치하기',
+      btnHelp: '📱 홈 화면에 두고 쓰는 방법',
       helpLink: '설치 방법 자세히 보기',
       modalTitle: '📲 홈 화면에 앱처럼 설치하기',
-      modalLead: '한 번만 해 두면, 다음부터는 아이콘을 눌러 바로 열 수 있어요.',
-      galaxyName: '갤럭시 (안드로이드)',
-      chromeStep: '<b>크롬</b>이라면 — 오른쪽 위 <b class="ig-kbd ig-dots" aria-label="세로 점 세 개">⋮</b> → <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)',
-      samsungStep: '<b>삼성 인터넷</b>이라면 — 오른쪽 아래 <b class="ig-kbd ig-dots" aria-label="세로 점 세 개">⋮</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b> → <b>추가</b>',
-      iphoneName: '아이폰 (Safari)',
-      iosStep1: '아래 가운데 <b class="ig-kbd">□↑</b> 공유 버튼을 누릅니다.',
-      iosStep2: '목록을 내려 <b>홈 화면에 추가</b>를 누르고, 오른쪽 위 <b>추가</b>를 누릅니다.',
-      iosNote: '아이폰은 <b>Safari</b> 브라우저에서만 설치할 수 있어요.',
-      now: '지금 쓰는 폰',
+      modalLead: '한 번만 해 두면, 다음부터는 홈 화면 아이콘을 눌러 바로 열려요.',
       ok: '알겠어요',
+      nowLabel: '지금 쓰는 폰',
+      goBtn: '📲 지금 바로 내 폰에 설치하기',
+      goLead: '버튼을 누르고, 화면에 뜨는 <b>설치</b>를 한 번 더 눌러 주세요.',
+      goDone: '설치를 마쳤어요. 이제 홈 화면 아이콘으로 열립니다.',
+      kakaoHead: '카톡에서 여셨다면, 먼저 이것부터',
+      kakaoSteps: '오른쪽 위 ' + DOTS + ' 를 누릅니다.',
+      kakaoSteps2: '<b>다른 브라우저로 열기</b>를 누르고 <b>크롬</b> 또는 <b>삼성 인터넷</b>을 고릅니다.',
+      kakaoNote: '카톡 안에서는 홈 화면 설치가 되지 않아요. 브라우저로 옮기신 뒤, 아래 순서대로 해 주세요.',
+      nmChrome: '갤럭시 · 크롬',
+      nmSamsung: '갤럭시 · 삼성 인터넷',
+      nmIOS: '아이폰 · Safari',
+      nmDesktop: '컴퓨터',
+      stChrome1: '오른쪽 위 ' + DOTS + ' 를 누릅니다.',
+      stChrome2: '<b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 누릅니다.',
+      stChrome3: '<b>추가</b>를 누르면 끝 — 홈 화면에 아이콘이 생깁니다.',
+      stSamsung1: '오른쪽 아래 ' + DOTS + ' 를 누릅니다.',
+      stSamsung2: '<b>현재 페이지 추가</b> → <b>홈 화면</b>을 누릅니다.',
+      stSamsung3: '<b>추가</b>를 누르면 끝 — 홈 화면에 아이콘이 생깁니다.',
+      stIOS1: '아래 가운데 <b class="ig-kbd">□↑</b> 공유 버튼을 누릅니다.',
+      stIOS2: '목록을 내려 <b>홈 화면에 추가</b>를 누릅니다.',
+      stIOS3: '오른쪽 위 <b>추가</b>를 누르면 끝 — 홈 화면에 아이콘이 생깁니다.',
+      iosNote: '아이폰은 <b>Safari</b> 브라우저에서만 설치할 수 있어요.',
+      desktopNote: '이 순서는 휴대폰 화면 기준이에요. 폰에서 열어 주세요.',
+      moreLabel: '다른 기종 설명 보기',
       cancelled: '설치를 취소하셨어요. 다시 하시려면 버튼을 한 번 더 눌러 주세요.',
       installed: '홈 화면에 설치했어요. 이제 아이콘을 눌러 바로 열 수 있어요.',
       cardTitle: '📲 홈 화면에 두고 쓰세요',
       cardSub: '아이콘 한 번이면 바로 열려요. 한 번만 설치해 두세요.',
-      btnCopy: '🔗 링크 복사',
-      copyOk: '복사했어요. 카톡·문자에 붙여넣으면 바로 전달돼요.',
-      copyFail: '주소창의 주소를 길게 눌러 복사해 주세요.'
+      btnCopy: '💛 소중한 분께 선물하기 <span class="ig-nw">(공유 · 링크 복사)</span>',
+      copyOk: '링크를 복사했어요. 카톡에 붙여넣어 보내시면 됩니다.',
+      copyOkShare: '링크를 복사했어요. 공유 창에서 카톡을 고르시면 바로 보낼 수 있어요.',
+      copyFail: '주소창의 주소를 길게 눌러 복사한 뒤, 소중한 분께 보내 주세요.',
+      shareTitle: '림프 · 선(禪) 리셋 — 하루 15분',
+      shareText: '붓기와 피로를 비우고 마음에 고요를 채우는 15분, 함께 해요.'
     },
     en: {
       kakaoTitle: '📱 You can’t add this to the Home Screen inside KakaoTalk',
       otherTitle: '📱 You can’t add this to the Home Screen inside an in-app browser',
       lead: 'Follow the steps below and an icon will appear on your phone.',
       galaxy: 'Galaxy',
-      galaxyStep: 'Bottom right <b class="ig-kbd ig-dots" aria-label="three-dot menu">⋮</b> → <b>Open in browser</b> → <b>Chrome</b> or <b>Samsung Internet</b>',
+      galaxyStep: 'Top right ' + DOTS + ' → <b>Open in browser</b> → <b>Chrome</b> or <b>Samsung Internet</b>',
       iphone: 'iPhone',
-      iphoneStep: 'Bottom right <b class="ig-kbd ig-dots-h" aria-label="three-dot menu">⋯</b> menu → <b>Open in Safari</b>',
+      iphoneStep: 'Bottom right ' + HDOTS + ' menu → <b>Open in Safari</b>',
       close: 'Close',
-      btnInstall: '📲 Add this app to my Home Screen',
-      btnHelp: '📲 How to add to the Home Screen',
+      btnInstall: '📲 Install on my phone now',
+      btnHelp: '📱 How to keep it on the Home Screen',
       helpLink: 'See the detailed steps',
       modalTitle: '📲 Add this app to your Home Screen',
       modalLead: 'Do it once and from then on just tap the icon to open it.',
-      galaxyName: 'Galaxy (Android)',
-      chromeStep: '<b>Chrome</b> — top right <b class="ig-kbd ig-dots" aria-label="three-dot menu">⋮</b> → <b>Add to Home screen</b> (or <b>Install app</b>)',
-      samsungStep: '<b>Samsung Internet</b> — bottom right <b class="ig-kbd ig-dots" aria-label="three-dot menu">⋮</b> → <b>Add page</b> → <b>Home screen</b> → <b>Add</b>',
-      iphoneName: 'iPhone (Safari)',
-      iosStep1: 'Tap the <b class="ig-kbd">□↑</b> Share button at the bottom.',
-      iosStep2: 'Scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b> at the top right.',
-      iosNote: 'On iPhone you can install only from <b>Safari</b>.',
-      now: 'This phone',
       ok: 'Got it',
+      nowLabel: 'This phone',
+      goBtn: '📲 Install on my phone now',
+      goLead: 'Tap the button, then tap <b>Install</b> on the screen that appears.',
+      goDone: 'Installed. From now on open it from the Home Screen icon.',
+      kakaoHead: 'Opened in KakaoTalk? Start here',
+      kakaoSteps: 'Tap ' + DOTS + ' at the top right.',
+      kakaoSteps2: 'Tap <b>Open in browser</b>, then choose <b>Chrome</b> or <b>Samsung Internet</b>.',
+      kakaoNote: 'KakaoTalk cannot add pages to the Home Screen. Move to a browser first, then follow the steps below.',
+      nmChrome: 'Galaxy · Chrome',
+      nmSamsung: 'Galaxy · Samsung Internet',
+      nmIOS: 'iPhone · Safari',
+      nmDesktop: 'Computer',
+      stChrome1: 'Tap ' + DOTS + ' at the top right.',
+      stChrome2: 'Tap <b>Add to Home screen</b> (or <b>Install app</b>).',
+      stChrome3: 'Tap <b>Add</b> — the icon appears on your Home Screen.',
+      stSamsung1: 'Tap ' + DOTS + ' at the bottom right.',
+      stSamsung2: 'Tap <b>Add page</b> → <b>Home screen</b>.',
+      stSamsung3: 'Tap <b>Add</b> — the icon appears on your Home Screen.',
+      stIOS1: 'Tap the <b class="ig-kbd">□↑</b> Share button at the bottom.',
+      stIOS2: 'Scroll down and tap <b>Add to Home Screen</b>.',
+      stIOS3: 'Tap <b>Add</b> at the top right — the icon appears on your Home Screen.',
+      iosNote: 'On iPhone you can install only from <b>Safari</b>.',
+      desktopNote: 'These steps are for a phone. Please open this page on your phone.',
+      moreLabel: 'Steps for other devices',
       cancelled: 'Installation was cancelled. Tap the button again whenever you like.',
       installed: 'Added to your Home Screen. Tap the icon to open it.',
       cardTitle: '📲 Keep this on your Home Screen',
       cardSub: 'One tap on the icon opens it. Set it up just once.',
-      btnCopy: '🔗 Copy link',
-      copyOk: 'Copied. Paste it into KakaoTalk or a message to send it.',
-      copyFail: 'Press and hold the address bar to copy the link.'
+      btnCopy: '💛 Gift to a loved one <span class="ig-nw">(Share · Copy link)</span>',
+      copyOk: 'Link copied. Paste it into KakaoTalk to send it.',
+      copyOkShare: 'Link copied. Choose KakaoTalk in the share sheet to send it right away.',
+      copyFail: 'Press and hold the address bar to copy the link, then send it on.',
+      shareTitle: 'Lymph · Seon Reset — fifteen minutes a day',
+      shareText: 'Fifteen minutes to clear the swelling and fatigue and fill the mind with quiet.'
     }
   };
 
@@ -185,12 +245,17 @@
     cards().forEach(function (el) { el.style.display = 'none'; });
   }
   function showMsg(key) {
+    var text = t(key);
     cards().forEach(function (c) {
       var m = c.querySelector('[data-ig-msg]');
       if (!m) return;
-      m.textContent = t(key);
+      m.textContent = text;
       m.classList.add('on');
     });
+    if (modalEl && !modalEl.hidden) {
+      var mm = modalEl.querySelector('[data-ig-modal-msg]');
+      if (mm) { mm.textContent = text; mm.className = 'ig-modal-msg on'; }
+    }
   }
   function refreshButtons() {
     document.querySelectorAll('[data-ig-install]').forEach(function (b) {
@@ -202,6 +267,8 @@
     document.querySelectorAll('[data-ig-copy]').forEach(function (b) {
       b.innerHTML = t('btnCopy');
     });
+    /* 창이 열려 있는데 설치가 가능해지면 창도 큰 설치 버튼으로 다시 그립니다 */
+    if (modalEl && !modalEl.hidden) modalEl.innerHTML = modalHTML();
   }
 
   window.addEventListener('beforeinstallprompt', function (e) {
@@ -214,6 +281,7 @@
     deferred = null;
     hideCards();
     removeBanner();
+    closeModal();
   });
 
   function runPrompt() {
@@ -225,7 +293,7 @@
     refreshButtons();
     if (choice && typeof choice.then === 'function') {
       choice.then(function (res) {
-        if (res && res.outcome === 'accepted') { installed = true; hideCards(); }
+        if (res && res.outcome === 'accepted') { installed = true; hideCards(); showMsg('goDone'); closeModal(); }
         else showMsg('cancelled');
       }).catch(function () {});
     }
@@ -235,29 +303,59 @@
   var modalEl = null;
   var scrollLocked = null;
 
-  function platformHTML(os) {
-    if (os === 'galaxy') {
-      return '<div class="ig-plat" data-os="galaxy">' +
-        '<div class="ig-plat-head"><span class="ig-plat-name">' + t('galaxyName') + '</span>' +
-        (isIOS ? '' : '<span class="ig-now">' + t('now') + '</span>') + '</div>' +
-        '<ol><li>' + t('chromeStep') + '</li><li>' + t('samsungStep') + '</li></ol>' +
-      '</div>';
-    }
-    return '<div class="ig-plat" data-os="iphone">' +
-      '<div class="ig-plat-head"><span class="ig-plat-name">' + t('iphoneName') + '</span>' +
-      (isIOS ? '<span class="ig-now">' + t('now') + '</span>' : '') + '</div>' +
-      '<ol><li>' + t('iosStep1') + '</li><li>' + t('iosStep2') + '</li></ol>' +
-      '<p class="ig-note">' + t('iosNote') + '</p>' +
+  function platName(os) {
+    if (os === 'ios') return t('nmIOS');
+    if (os === 'samsung') return t('nmSamsung');
+    if (os === 'desktop') return t('nmDesktop');
+    return t('nmChrome');
+  }
+  function platSteps(os) {
+    if (os === 'ios') return [t('stIOS1'), t('stIOS2'), t('stIOS3')];
+    if (os === 'samsung') return [t('stSamsung1'), t('stSamsung2'), t('stSamsung3')];
+    return [t('stChrome1'), t('stChrome2'), t('stChrome3')];
+  }
+  /* 한 기종의 안내 — 큰 글씨, 한 줄에 한 동작 */
+  function platBlock(os, isNow) {
+    var steps = platSteps(os).map(function (s) { return '<li>' + s + '</li>'; }).join('');
+    var out = '<div class="ig-plat' + (isNow ? ' ig-plat-now' : '') + '" data-os="' + os + '">' +
+      '<div class="ig-plat-head"><span class="ig-plat-name">' + platName(os) + '</span>' +
+      (isNow && os !== 'desktop' ? '<span class="ig-now">' + t('nowLabel') + '</span>' : '') + '</div>' +
+      '<ol class="ig-plat-steps">' + steps + '</ol>';
+    if (os === 'ios') out += '<p class="ig-note">' + t('iosNote') + '</p>';
+    if (os === 'desktop') out += '<p class="ig-note">' + t('desktopNote') + '</p>';
+    return out + '</div>';
+  }
+  function moreBlock(os) {
+    var others = (os === 'ios') ? ['chrome', 'samsung'] : ['samsung', 'ios'];
+    if (os === 'desktop') others = ['chrome', 'samsung', 'ios'];
+    others = others.filter(function (o) { return o !== os; });
+    return '<details class="ig-more"><summary>' + t('moreLabel') + '</summary>' +
+      others.map(function (o) { return platBlock(o, false); }).join('') + '</details>';
+  }
+  function kakaoBox() {
+    return '<div class="ig-kakao">' +
+      '<div class="ig-kakao-head">' + t('kakaoHead') + '</div>' +
+      '<ol class="ig-kakao-steps"><li>' + t('kakaoSteps') + '</li><li>' + t('kakaoSteps2') + '</li></ol>' +
+      '<p class="ig-kakao-note">' + t('kakaoNote') + '</p>' +
     '</div>';
   }
 
   function modalHTML() {
-    var order = isIOS ? ['iphone', 'galaxy'] : ['galaxy', 'iphone'];
+    var os = DEV;
     return '<div class="ig-dialog" role="dialog" aria-modal="true" aria-labelledby="ig-mtitle">' +
       '<button type="button" class="ig-x" data-ig-close-modal aria-label="' + t('close') + '">✕</button>' +
       '<h2 id="ig-mtitle">' + t('modalTitle') + '</h2>' +
       '<p class="ig-lead">' + t('modalLead') + '</p>' +
-      platformHTML(order[0]) + platformHTML(order[1]) +
+      (deferred
+        ? '<div class="ig-go-wrap">' +
+            '<button type="button" class="ig-go" data-ig-run-prompt>' + t('goBtn') + '</button>' +
+            '<p class="ig-golead">' + t('goLead') + '</p>' +
+          '</div>'
+        : '') +
+      (inApp ? kakaoBox() : '') +
+      platBlock(os, true) +
+      moreBlock(os) +
+      '<p class="ig-modal-msg" data-ig-modal-msg></p>' +
       '<button type="button" class="ig-ok" data-ig-close-modal>' + t('ok') + '</button>' +
     '</div>';
   }
@@ -301,6 +399,10 @@
       removeBanner();
       return;
     }
+    if (target.closest('[data-ig-run-prompt]')) {
+      runPrompt();
+      return;
+    }
     if (target.closest('[data-ig-install]')) {
       if (installed) return;
       if (deferred) runPrompt(); else openModal();
@@ -311,29 +413,34 @@
       return;
     }
     if (target.closest('[data-ig-copy]')) {
-      copyLink(target.closest('[data-ig-card]'));
+      shareOrCopy(target.closest('[data-ig-card]'));
     }
   });
 
-  /* ---------- 링크 복사 ---------- */
-  function copyLink(card) {
-    var url = location.origin + location.pathname;
-    var done = function (ok) {
-      var m = card ? card.querySelector('[data-ig-msg]') : null;
-      if (m) {
-        m.textContent = t(ok ? 'copyOk' : 'copyFail');
-        m.classList.add('on');
-      }
-    };
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(function () { done(true); }, function () { legacyCopy(url, done); });
-        return;
-      }
-    } catch (e) {}
-    legacyCopy(url, done);
+  /* ---------- 선물하기 — 링크 복사 + 기기 공유 창 ---------- */
+  function message(ok, shared) {
+    var text = t(ok ? (shared ? 'copyOkShare' : 'copyOk') : 'copyFail');
+    cards().forEach(function (c) {
+      var m = c.querySelector('[data-ig-msg]');
+      if (!m) return;
+      m.textContent = text;
+      m.classList.add('on');
+    });
   }
-  function legacyCopy(url, done) {
+
+  function copyOnly(url) {
+    return new Promise(function (resolve) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () { resolve(true); },
+                                                  function () { resolve(legacyCopy(url)); });
+          return;
+        }
+      } catch (e) {}
+      resolve(legacyCopy(url));
+    });
+  }
+  function legacyCopy(url) {
     try {
       var ta = document.createElement('textarea');
       ta.value = url;
@@ -344,8 +451,35 @@
       ta.select();
       var ok = document.execCommand('copy');
       document.body.removeChild(ta);
-      done(ok);
-    } catch (e) { done(false); }
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function shareOrCopy() {
+    var url = location.origin + location.pathname;
+    /* 1) 먼저 복사해 둡니다 — 붙여넣어 보내는 방법도 그대로 살아 있습니다 */
+    var copied = copyOnly(url);
+    /* 2) 손가락으로 누른 그 순간에 기기 공유 창을 엽니다(휴대폰만) */
+    var canShare = isMobile && typeof navigator.share === 'function';
+    if (!canShare) {
+      copied.then(function (ok) { message(ok, false); });
+      return;
+    }
+    var payload = { title: t('shareTitle'), text: t('shareText'), url: url };
+    try {
+      navigator.share(payload).then(function () {
+        copied.then(function (ok) { if (ok) message(true, true); });
+      }).catch(function (err) {
+        var aborted = err && (err.name === 'AbortError' || err.name === 'NotAllowedError');
+        copied.then(function (ok) {
+          if (ok) message(true, false);
+          else message(false, false);
+          if (aborted) { /* 그냥 닫으신 경우 — 복사해 둔 안내만 남깁니다 */ }
+        });
+      });
+    } catch (e) {
+      copied.then(function (ok) { message(ok, false); });
+    }
   }
 
   /* ---------- 언어 전환(림프 앱) ---------- */
@@ -357,7 +491,6 @@
       });
       refreshButtons();
       if (bannerEl) bannerEl.innerHTML = bannerHTML();
-      if (modalEl && !modalEl.hidden) modalEl.innerHTML = modalHTML();
     };
     applyLang();
     if (window.MutationObserver) {
