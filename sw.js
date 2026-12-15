@@ -7,13 +7,13 @@
    · 그림·아이콘:  Cache-First — 한 번 받은 그림은 다시 받지 않습니다.
                   (주소에 붙는 ?v=FIG_V 는 그대로 살립니다. 그래야
                    그림을 새로 올렸을 때 새 그림이 뜹니다.)
-   · 소리(audio): Stale-While-Revalidate — 폰에 든 소리로 곧바로 틀고,
-                  뒤에서 조용히 새 파일을 받아 둡니다.
+   · 소리(audio): 처음 한 번은 회선에서 받아 폰에 저장하고, 그다음부터는
+                  폰에 있는 파일에서 요청한 구간만 잘라 보냅니다.
+                  안드로이드 크롬은 소리를 늘 `Range: bytes=0-` 로 요청하고
+                  서버는 206(부분 응답)으로 답하기 때문에, 0부터 끝까지
+                  온 응답만 온전한 파일로 다듬어 저장합니다.
    · CACHE_NAME 에 버전을 넣어, 새 워커가 켜질 때 옛 캐시는 지웁니다.
-   ---------------------------------------------------------------
-   ※ 소리 요청에 Range 헤더가 붙으면(안드로이드 크롬이 흔히 그럽니다)
-     캐시에 넣지 않고 그대로 회선으로 보냅니다. 잘린 조각을 캐시에
-     담으면 다음 재생이 그 조각에서 끊기기 때문입니다.               */
+   --------------------------------------------------------------- */
 
 const CACHE_NAME = "drena-v6.0";
 const SHELL = [
@@ -52,13 +52,17 @@ function sameOrigin(url) {
 /* 화면 열기 — 새 버전 먼저, 없으면 캐시 */
 async function networkFirst(req) {
   const cache = await caches.open(CACHE_NAME);
+  let key = req;
+  try {
+    const u = new URL(req.url);
+    key = u.origin + u.pathname;      /* ?v=·?cb= 꼬리표는 캐시 열쇠에서 뺍니다 */
+  } catch (e) {}
   try {
     const res = await fetch(req);
-    if (res && res.status === 200) cache.put(req, res.clone()).catch(function () {});
+    if (res && res.status === 200) cache.put(key, res.clone()).catch(function () {});
     return res;
   } catch (e) {
-    /* ?v= 같은 꼬리표가 달려도 같은 화면을 찾도록 ignoreSearch */
-    const hit = (await cache.match(req, { ignoreSearch: true })) ||
+    const hit = (await cache.match(key, { ignoreSearch: true })) ||
                 (await cache.match("/lymph/")) ||
                 (await cache.match("/lymph/index.html"));
     if (hit) return hit;
@@ -77,23 +81,81 @@ async function cacheFirst(req) {
   const cache = await caches.open(CACHE_NAME);
   const hit = await cache.match(req);
   if (hit) return hit;
-  const res = await fetch(req);
-  if (res && res.status === 200) cache.put(req, res.clone()).catch(function () {});
-  return res;
-}
-
-/* 소리 — 폰에 있으면 바로 틀고, 뒤에서 새 파일로 조용히 갈아 둡니다 */
-async function staleWhileRevalidate(req) {
-  const cache = await caches.open(CACHE_NAME);
-  const hit = await cache.match(req);
-  const network = fetch(req).then(function (res) {
+  try {
+    const res = await fetch(req);
     if (res && res.status === 200) cache.put(req, res.clone()).catch(function () {});
     return res;
-  }).catch(function () { return null; });
-  if (hit) return hit;
-  const res = await network;
-  if (res) return res;
-  return new Response("", { status: 504, statusText: "offline" });
+  } catch (e) {
+    return new Response("", { status: 504, statusText: "offline" });
+  }
+}
+
+/* 폰에 담긴 소리에서 요청한 구간만 잘라 206으로 답합니다 */
+async function sliceFrom(cached, rangeHeader) {
+  const buf = await cached.arrayBuffer();
+  const size = buf.byteLength;
+  const m = /bytes=(\d*)-(\d*)/.exec(rangeHeader || "");
+  let start = 0, end = size - 1;
+  if (m) {
+    if (m[1] === "" && m[2] !== "") {
+      start = Math.max(0, size - parseInt(m[2], 10));      /* bytes=-500 : 끝에서 500바이트 */
+    } else {
+      if (m[1] !== "") start = parseInt(m[1], 10);
+      if (m[2] !== "") end = Math.min(size - 1, parseInt(m[2], 10));
+    }
+  }
+  if (!isFinite(start) || start < 0) start = 0;
+  if (!isFinite(end) || end > size - 1) end = size - 1;
+  if (start > end) {
+    return new Response(null, { status: 416, headers: { "Content-Range": "bytes */" + size } });
+  }
+  const chunk = buf.slice(start, end + 1);
+  return new Response(chunk, {
+    status: 206,
+    statusText: "Partial Content",
+    headers: {
+      "Content-Type": cached.headers.get("Content-Type") || "audio/mpeg",
+      "Content-Range": "bytes " + start + "-" + end + "/" + size,
+      "Content-Length": String(chunk.byteLength),
+      "Accept-Ranges": "bytes"
+    }
+  });
+}
+
+/* 처음 받은 소리를 온전한 파일로 다듬어 저장 (0부터 끝까지 온 응답만) */
+async function storeFullFile(cache, url, res) {
+  if (!res) return;
+  if (res.status === 200) {
+    await cache.put(url, res);
+    return;
+  }
+  if (res.status !== 206) return;
+  const m = /bytes (\d+)-(\d+)\/(\d+|\*)/.exec(res.headers.get("content-range") || "");
+  if (!m) return;
+  const start = parseInt(m[1], 10);
+  const end = parseInt(m[2], 10);
+  const total = (m[3] === "*") ? 0 : parseInt(m[3], 10);
+  if (start !== 0 || !total || end + 1 !== total) return;   /* 일부만 온 응답은 담지 않습니다 */
+  const buf = await res.arrayBuffer();
+  if (buf.byteLength !== total) return;
+  await cache.put(url, new Response(buf, {
+    status: 200,
+    statusText: "OK",
+    headers: {
+      "Content-Type": res.headers.get("content-type") || "audio/mpeg",
+      "Content-Length": String(total),
+      "Accept-Ranges": "bytes"
+    }
+  }));
+}
+
+async function audioHandler(req) {
+  const cache = await caches.open(CACHE_NAME);
+  const hit = await cache.match(req.url);
+  if (hit) return req.headers.get("range") ? sliceFrom(hit, req.headers.get("range")) : hit;
+  const res = await fetch(req);
+  storeFullFile(cache, req.url, res.clone()).catch(function () {});
+  return res;
 }
 
 self.addEventListener("fetch", function (event) {
@@ -104,9 +166,6 @@ self.addEventListener("fetch", function (event) {
   try { url = new URL(req.url); } catch (e) { return; }
   if (!sameOrigin(url)) return;               /* 다른 서버 자원은 건드리지 않습니다 */
 
-  /* 잘린 조각(Range) 요청은 캐시에 담지 않고 회선으로 그대로 */
-  if (req.headers.get("range")) return;
-
   if (req.mode === "navigate" || req.destination === "document") {
     event.respondWith(networkFirst(req));
     return;
@@ -115,8 +174,8 @@ self.addEventListener("fetch", function (event) {
     event.respondWith(cacheFirst(req));
     return;
   }
-  if (req.destination === "audio" || req.destination === "video") {
-    event.respondWith(staleWhileRevalidate(req));
+  if (req.destination === "audio" || req.destination === "video" || /\.mp3$/i.test(url.pathname)) {
+    event.respondWith(audioHandler(req));
     return;
   }
   /* 그 밖의 같은 서버 자원(스타일·스크립트·폰트 등)은 회선 우선 */
