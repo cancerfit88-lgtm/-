@@ -656,7 +656,7 @@
       </a>
       <div class="credit">
         <div class="cr1" id="t-credit">기획·제작 김진유 · AI 제작 지원 채근씨 (Pickle)</div>
-        <div class="cr2" id="t-ver">v6.2c</div>
+        <div class="cr2" id="t-ver">v6.2d</div>
         <div class="cr3" id="t-cc">싱잉볼 원음: דג בלי מלח (CC BY-SA 4.0)</div>
       </div>
       <div class="hint" style="text-align:center;margin:10px 4px 6px" id="t-foot">교육과 자기관리를 위한 안내이며, 진단과 치료를 대신하지 않습니다.</div>
@@ -946,7 +946,7 @@
     "t-prof":     {ko:"김진유 박사 명함 · 소개 보기 ›", en:"Dr. Jinyou Kim · Profile & Card ›"},
     "t-profsub":  {ko:"이학박사 · 미국 RMCRI 암운동전문가", en:"Ph.D. · Cancer Exercise Specialist, RMCRI (USA)"},
     "t-credit":   {ko:"기획·제작 김진유 · AI 제작 지원 채근씨 (Pickle)", en:"Created by Dr. Jinyou Kim · AI support by Chaegeun-ssi (Pickle)"},
-    "t-ver":      {ko:"v6.2c", en:"v6.2c"},
+    "t-ver":      {ko:"v6.2d", en:"v6.2d"},
     "t-cc":       {ko:"싱잉볼 원음: דג בלי מלח (CC BY-SA 4.0)", en:"Singing bowl original: דג בלי מלח (CC BY-SA 4.0)"},
     "t-lymphkind":{ko:"LYMPHATIC CLEARING", en:"LYMPHATIC CLEARING"},
     "t-lymph":    {ko:"림프절 순환", en:"Lymphatic clearing"},
@@ -2341,30 +2341,147 @@
     }
     return bellStart(el, key, vol);
   }
-  /* 림프 코스의 시작과 마무리 — 종소리 대신 맑은 음악. 말소리 아래에서는 낮게 깔립니다 */
+  /* 림프 코스의 시작과 마무리 — 종소리 대신 맑은 음악.
+     · 시작 음악은 말소리 아래에 깔리는 소리라 낮게(15%) 두고, 8초 뒤 5%로 내립니다.
+     · 마무리 음악은 말이 끝난 뒤 홀로 흐르는 소리입니다. v6.2d 에서 15% → 45% 로 올리고,
+       폰 스피커가 내지 못하는 낮은 음(20~300Hz)을 보태려고 1.2kHz 위를 6dB 올렸습니다.
+       실측(ffmpeg ebur128·밴드별 실효음압) — 원음은 -11.4 LUFS 인데 그 에너지의 대부분이
+       300Hz 아래라, 0.15 는 폰 스피커에서 약 -39 dB(A) 로 육성(-34 dB(A))보다 5dB 낮았고
+       도입 3초는 -50dB 아래(사실상 무음)였습니다. 0.45 + 6dB 는 약 -28 dB(A) — 말이 끝난
+       자리에 또렷이 들리고, 이어폰으로 들어도 과하지 않은 크기입니다.
+     · v6.2d — 15분 뒤에 새로 만든 <audio> 는 그 순간 손가락이 닿지 않아 소리가 잠길 수
+       있습니다(삼성 인터넷·크롬의 자동재생 잠금). 그래서 ① 시작 버튼을 누르는 그 손가락
+       안에서 두 소리를 모두 열어 두고(prepareMusic) ② 실제 재생은 그때 열어 둔
+       AudioContext(Web Audio)로 합니다 — 이 문은 시간이 지나도 잠기지 않습니다.
+       Web Audio 를 쓸 수 없는 기기에서는 미리 열어 둔 재생기로 이어서 냅니다. */
   const MUSIC = {
-    start: {src:"audio/music-start.mp3?v=20261207a", el:null, vol:0.15},
-    end:   {src:"audio/music-end.mp3?v=20261207a",   el:null, vol:0.15}
+    start: {src:"audio/music-start.mp3?v=20261207a", el:null, buf:null, node:null,
+            vol:0.15, shelf:0, unlocked:false, decoded:false},
+    end:   {src:"audio/music-end.mp3?v=20261207a",   el:null, buf:null, node:null,
+            vol:0.45, shelf:6, unlocked:false, decoded:false}
   };
-  function playMusic(key, fadeSec){
-    const m = MUSIC[key]; if(!m) return;
+  function musicEl(key){
+    const m = MUSIC[key]; if(!m) return null;
+    if(!m.el){
+      try{
+        m.el = new Audio();
+        m.el.preload = "auto";
+        m.el.setAttribute("playsinline", "");
+        m.el.setAttribute("webkit-playsinline", "");
+        m.el.src = m.src;
+        m.el.load();
+      }catch(e){ m.el = null; }
+    }
+    return m.el;
+  }
+  /* 마무리 음악을 미리 받아 풀어 둡니다 — 재생할 그 순간에 받기 시작하면
+     회선이 느릴 때 첫 소절을 놓치고, 그 침묵이 곧 ‘소리가 없다’가 됩니다 */
+  function decodeMusic(key){
+    const m = MUSIC[key]; if(!m || m.buf || m.decoded || !audioCtx) return;
+    m.decoded = true;
+    const again = ()=>{ if(!m.buf) m.decoded = false; };   /* 받지 못했으면 다음 기회에 다시 */
     try{
-      if(!m.el){ m.el = new Audio(); m.el.preload = "auto"; m.el.src = m.src; }
-      m.el.pause(); m.el.currentTime = 0; m.el.volume = 0;
-      const pr = m.el.play(); if(pr && pr.catch) pr.catch(()=>{});
-      const target = m.vol, t0 = Date.now(), dur = Math.max(200, (fadeSec || 1.5) * 1000);
+      fetch(m.src, {credentials:"same-origin"})
+        .then((r)=> (r && r.ok) ? r.arrayBuffer() : null)
+        .then((ab)=>{
+          if(!ab || !audioCtx){ again(); return; }
+          const keep = (b)=>{ if(b && b.duration > 1) m.buf = b; else again(); };
+          try{
+            const pr = audioCtx.decodeAudioData(ab, keep, again);
+            if(pr && pr.then) pr.then(keep, again);
+          }catch(e){ again(); }
+        }).catch(again);
+    }catch(e){ again(); }
+  }
+  /* 시작 버튼의 손가락 안에서 — 두 소리를 모두 열어 둡니다 (종소리 unlockBowl 과 같은 방식) */
+  function prepareMusic(){
+    if(document.visibilityState === "hidden") return;
+    ["start","end"].forEach((key)=>{
+      const m = MUSIC[key]; if(!m) return;
+      const el = musicEl(key);
+      if(el && !m.unlocked){
+        m.unlocked = true;
+        try{
+          el.muted = true; el.volume = 0;
+          const pr = el.play();
+          /* 열어 두기만 하고 바로 닫습니다. 이 사이에 실제 재생이 시작됐다면
+             (시작 버튼을 누른 그 자리) 그 소리는 건드리지 않습니다 */
+          const shut = ()=>{ if(m.playing) return; try{ el.pause(); el.currentTime = 0; el.volume = 0; el.muted = false; }catch(e){} };
+          if(pr && pr.then) pr.then(shut, ()=>{ try{ el.muted = false; m.unlocked = false; }catch(e){} });
+          else shut();
+        }catch(e){ m.unlocked = false; }
+      }
+      decodeMusic(key);
+    });
+  }
+  function stopMusicNode(key, fadeSec){
+    const m = MUSIC[key]; if(!m || !m.node) return;
+    const n = m.node; m.node = null;
+    try{
+      const t = audioCtx.currentTime, d = Math.max(0.04, fadeSec || 0.12);
+      n.gain.gain.cancelScheduledValues(t);
+      n.gain.gain.setValueAtTime(n.gain.gain.value, t);
+      n.gain.gain.linearRampToValueAtTime(0, t + d);
+      n.src.stop(t + d + 0.03);
+    }catch(e){ try{ n.src.stop(); }catch(e2){} }
+  }
+  function playMusic(key, fadeSec, fromSec){
+    const m = MUSIC[key]; if(!m) return;
+    const dur = Math.max(0.3, fadeSec || 1.5);
+    const off = Math.max(0, fromSec || 0);
+    /* ① Web Audio — 시작 버튼에서 열어 둔 문. 15분 뒤에도 잠기지 않습니다 */
+    if(m.buf && audioNow() != null){
+      try{
+        stopMusicNode(key, 0.06);
+        const src = audioCtx.createBufferSource();
+        src.buffer = m.buf;
+        const g = audioCtx.createGain();
+        g.gain.value = 0;
+        let out = g;
+        if(m.shelf){
+          const sh = audioCtx.createBiquadFilter();
+          sh.type = "highshelf";
+          sh.frequency.value = 1200;
+          sh.gain.value = m.shelf;
+          g.connect(sh); out = sh;
+        }
+        src.connect(g);
+        out.connect(busTarget() || audioCtx.destination);
+        const t = audioCtx.currentTime;
+        const at = Math.min(off, Math.max(0, m.buf.duration - 1));
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(m.vol, t + dur);
+        src.start(t, at);
+        m.node = {src:src, gain:g};
+        src.onended = ()=>{ if(m.node && m.node.src === src) m.node = null; };
+        return;
+      }catch(e){ m.node = null; }
+    }
+    /* ② 재생기 — Web Audio 를 쓸 수 없을 때 (미리 열어 둔 재생기라 잠기지 않습니다) */
+    const el = musicEl(key); if(!el) return;
+    try{
+      el.pause();
+      el.muted = false;
+      el.currentTime = off;
+      el.volume = 0;
+      m.playing = true;
+      const pr = el.play(); if(pr && pr.catch) pr.catch(()=>{});
+      const target = m.vol, t0 = Date.now(), ms = Math.max(200, dur * 1000);
       const step = ()=>{
-        const k = Math.min(1, (Date.now() - t0) / dur);
-        try{ m.el.volume = target * k; }catch(e){}
+        const k = Math.min(1, (Date.now() - t0) / ms);
+        try{ el.volume = target * k; }catch(e){}
         if(k < 1) setTimeout(step, 60);
       };
       step();
     }catch(e){}
   }
   function stopMusic(key, fadeSec){
-    const m = MUSIC[key]; if(!m || !m.el) return;
+    const m = MUSIC[key]; if(!m) return;
+    if(m.node){ stopMusicNode(key, fadeSec || 2); return; }
+    m.playing = false;
+    const el = m.el; if(!el) return;
     try{
-      const el = m.el, v0 = el.volume, t0 = Date.now(), dur = Math.max(200, (fadeSec || 2) * 1000);
+      const v0 = el.volume, t0 = Date.now(), dur = Math.max(200, (fadeSec || 2) * 1000);
       const step = ()=>{
         const k = Math.min(1, (Date.now() - t0) / dur);
         try{ el.volume = Math.max(0, v0 * (1 - k)); }catch(e){}
@@ -2376,9 +2493,19 @@
   }
   /* 목소리가 시작되면 음악을 그 아래로 낮춥니다 */
   function duckMusic(key, to){
-    const m = MUSIC[key]; if(!m || !m.el) return;
+    const m = MUSIC[key]; if(!m) return;
+    if(m.node && audioCtx){
+      try{
+        const t = audioCtx.currentTime, g = m.node.gain.gain;
+        g.cancelScheduledValues(t);
+        g.setValueAtTime(g.value, t);
+        g.linearRampToValueAtTime(Math.max(0, to || 0), t + 1.4);
+        return;
+      }catch(e){}
+    }
+    const el = m.el; if(!el) return;
     try{
-      const el = m.el, v0 = el.volume, t0 = Date.now(), dur = 1400;
+      const v0 = el.volume, t0 = Date.now(), dur = 1400;
       const step = ()=>{
         const k = Math.min(1, (Date.now() - t0) / dur);
         try{ el.volume = Math.max(0, v0 + (to - v0) * k); }catch(e){}
@@ -2388,7 +2515,12 @@
     }catch(e){}
   }
   function stopAllMusic(){
-    ["start","end"].forEach((k)=>{ const m = MUSIC[k]; try{ if(m.el){ m.el.pause(); m.el.currentTime = 0; } }catch(e){} });
+    ["start","end"].forEach((k)=>{
+      const m = MUSIC[k];
+      stopMusicNode(k, 0.15);
+      m.playing = false;
+      try{ if(m.el){ m.el.pause(); m.el.currentTime = 0; } }catch(e){}
+    });
   }
   /* 손가락이 닿는 그 순간 미리 열어 둡니다 — 이래야 20분 뒤의 중간 종도 저절로 울립니다 */
   function unlockBowl(){
@@ -3555,6 +3687,9 @@
        v6.2 — 한국어는 기기 음성을 아예 쓰지 않으므로 영어 코스에서만 깨웁니다 */
     if(state.lang !== "ko" && !(mode === "dantian" && opt && opt.danMode === "bowl")) unlockTTS();
     ensureAudio(); unlockBowl();
+    /* v6.2d — 마무리 음악은 15분 뒤에 울립니다. 이 손가락 안에서 미리 열어 두지 않으면
+       그때는 손가락이 닿지 않아 폰이 소리를 잠급니다 */
+    prepareMusic();
     /* 한국어 안내는 박사님 녹음 음성으로 — 재생기를 이 탭 안에서 열어 둡니다 */
     if(state.lang === "ko") ensureVoice();
 
@@ -4322,6 +4457,7 @@
       if(state.lang !== "ko" && state.danMode !== "bowl") unlockTTS();
       ensureAudio();
       unlockBowl();
+      prepareMusic();       /* v6.2d — 첫 손가락에 두 음악도 열어 두고 미리 받아 둡니다 */
       document.removeEventListener("click", once);
     });
 
