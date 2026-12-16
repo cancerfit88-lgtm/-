@@ -932,7 +932,7 @@
     "t-sunfold":  {ko:"단전집중선 · 호흡", en:"Dantian focus & breathing"},
     "t-lymphfold":{ko:"림프절 순환", en:"Lymphatic clearing"},
     "t-sound":    {ko:"소리 설정", en:"Sound settings"},
-    "t-soundnote":{ko:"한국어 안내는 김진유 박사님이 직접 녹음한 목소리입니다. 아래 목록은 설명 듣기와 영어 안내에 쓰입니다.", en:"Choosing one of your device's own voices sounds the most natural."},
+    "t-soundnote":{ko:"한국어 안내는 김진유 박사님이 직접 녹음한 목소리입니다. 아래 목록은 영어 안내에 쓰입니다.", en:"Choosing one of your device's own voices sounds the most natural."},
     "t-voice":    {ko:"음성 안내", en:"Voice guidance"},
     "t-preview":  {ko:"▶ 박사님 목소리 미리 듣기", en:"▶ Preview this voice"},
     "t-rate":     {ko:"말하기 속도", en:"Speaking pace"},
@@ -1497,6 +1497,8 @@
     renderDanMode();
     renderRateChips();
     renderToneChips();
+    /* 한국어로 바꾸면 설명 듣기가 없어지므로, 울리던 소리도 함께 거둡니다 */
+    if(state.lang === "ko") stopNote();
     renderGuide();
     populateVoices();
     refreshPlayLabel();
@@ -1734,13 +1736,17 @@
     c.guide.forEach(it=>{
       html += '<div class="g-item"><div class="g-name">' + it.n + '</div><div class="g-how">' + guideParas(it.t) + '</div></div>';
     });
-    html += '<div class="g-item"><div class="g-name">' + c.listen + '</div>' +
-            '<div class="chips" style="margin-top:10px">' +
-            '<button class="chip" data-note="clear" aria-pressed="false" onclick="playNote(\'clear\')">' + noteLabel("clear", false) + '</button>' +
-            '<button class="chip" data-note="fill" aria-pressed="false" onclick="playNote(\'fill\')">' + noteLabel("fill", false) + '</button>' +
-            '<button class="chip" data-note="effect" aria-pressed="false" onclick="playNote(\'effect\')">' + noteLabel("effect", false) + '</button>' +
-            '<button class="chip" data-note="caution" aria-pressed="false" onclick="playNote(\'caution\')">' + noteLabel("caution", false) + '</button>' +
-            '</div></div>';
+    /* v6.2a — 한국어는 박사님 육성으로만 듣습니다. 안내문은 글자로 읽고,
+       설명 듣기 버튼은 영어 모드에만 둡니다. */
+    if(state.lang !== "ko"){
+      html += '<div class="g-item"><div class="g-name">' + c.listen + '</div>' +
+              '<div class="chips" style="margin-top:10px">' +
+              '<button class="chip" data-note="clear" aria-pressed="false" onclick="playNote(\'clear\')">' + noteLabel("clear", false) + '</button>' +
+              '<button class="chip" data-note="fill" aria-pressed="false" onclick="playNote(\'fill\')">' + noteLabel("fill", false) + '</button>' +
+              '<button class="chip" data-note="effect" aria-pressed="false" onclick="playNote(\'effect\')">' + noteLabel("effect", false) + '</button>' +
+              '<button class="chip" data-note="caution" aria-pressed="false" onclick="playNote(\'caution\')">' + noteLabel("caution", false) + '</button>' +
+              '</div></div>';
+    }
     /* v6.1 — 홈 하단을 단정하게 줄이려고, 과학적 근거 두 갈래를
        홈에서 걷어 이 안내 안으로 모셔 왔습니다. */
     const L = state.lang;
@@ -1766,6 +1772,8 @@
   }
 
   function playNote(key){
+    /* 한국어 모드에는 설명 듣기가 없습니다 (글자로만 읽기) */
+    if(state.lang === "ko") return;
     const script = C().scripts[key];
     if(!script) return;
     /* 같은 항목을 다시 누르면 끄기 */
