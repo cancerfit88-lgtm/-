@@ -2771,8 +2771,7 @@
   function stopVoice(){
     voiceId = "";
     voiceUntil = 0;
-    voiceTries = 0; voiceStall = 0; voiceLastPos = -1; voiceRetryAt = 0; voiceSilentSince = 0;
-    showAudioHint(false);
+    voiceTries = 0; voiceStall = 0; voiceLastPos = -1; voiceRetryAt = 0;
     clearTimeout(previewTimer); previewTimer = null;
     if(voiceEl){ try{ voiceEl.pause(); voiceEl.currentTime = 0; }catch(e){} }
     duckBGM(false);
@@ -3495,6 +3494,8 @@
 
   function startSession(steps, mode, kick, opt){
     if(!steps.length) return;
+    /* 새 연습 — 조용했던 기억과 안내를 지우고 깨끗한 상태로 시작합니다 */
+    voiceSilentSince = 0; showAudioHint(false);
     /* 운동을 시작하면 설명 듣기는 먼저 거둡니다 */
     stopNote();
     /* 싱잉볼만 모드는 말소리 0% — 음성 잠금 해제(무음 한 글자)도 부르지 않습니다.
@@ -4100,6 +4101,7 @@
     clearInterval(session.timer);
     stopSpeaking();
     stopVoice();
+    voiceSilentSince = 0; showAudioHint(false);
     stopMusic("start", 1.2);
     stopMusic("end", 6.0);
     stopBGM();
