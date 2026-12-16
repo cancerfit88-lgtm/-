@@ -656,7 +656,7 @@
       </a>
       <div class="credit">
         <div class="cr1" id="t-credit">기획·제작 김진유 · AI 제작 지원 채근씨 (Pickle)</div>
-        <div class="cr2" id="t-ver">v6.2</div>
+        <div class="cr2" id="t-ver">v6.2b</div>
         <div class="cr3" id="t-cc">싱잉볼 원음: דג בלי מלח (CC BY-SA 4.0)</div>
       </div>
       <div class="hint" style="text-align:center;margin:10px 4px 6px" id="t-foot">교육과 자기관리를 위한 안내이며, 진단과 치료를 대신하지 않습니다.</div>
@@ -946,7 +946,7 @@
     "t-prof":     {ko:"김진유 박사 명함 · 소개 보기 ›", en:"Dr. Jinyou Kim · Profile & Card ›"},
     "t-profsub":  {ko:"이학박사 · 미국 RMCRI 암운동전문가", en:"Ph.D. · Cancer Exercise Specialist, RMCRI (USA)"},
     "t-credit":   {ko:"기획·제작 김진유 · AI 제작 지원 채근씨 (Pickle)", en:"Created by Dr. Jinyou Kim · AI support by Chaegeun-ssi (Pickle)"},
-    "t-ver":      {ko:"v6.2", en:"v6.2"},
+    "t-ver":      {ko:"v6.2b", en:"v6.2b"},
     "t-cc":       {ko:"싱잉볼 원음: דג בלי מלח (CC BY-SA 4.0)", en:"Singing bowl original: דג בלי מלח (CC BY-SA 4.0)"},
     "t-lymphkind":{ko:"LYMPHATIC CLEARING", en:"LYMPHATIC CLEARING"},
     "t-lymph":    {ko:"림프절 순환", en:"Lymphatic clearing"},
@@ -2577,7 +2577,7 @@
     ]
   };
 
-  const AUDIO_V = "20261213a";
+  const AUDIO_V = "20261213a";   /* 소리 파일 자체는 그대로 — 재생기 판정만 고쳤습니다 */
   const VOICE_BASE = "audio/";
   /* v6.2 (2026-12-16) — 현장에서 ‘내 목소리와 성우 목소리가 섞여 나온다’는 말을 듣고
      목소리 재생 구조를 다시 세웠습니다.
@@ -2592,6 +2592,13 @@
      (그때는 재생기를 A·B 둘로 두었지만, 트랙을 바꾸는 순간 둘째 재생기가 막히고
       기기 성우 목소리가 끼어들어 두 목소리가 섞였습니다. v6.2에서 재생기를 하나로
       되돌리고 기기 목소리 대체를 없앴습니다 — 위 v6.2 설명 참고) */
+  /* v6.2b (2026-12-16) — 박사님이 “하루 15분 멘트가 첫째 림프절 시작 전에 나온다”고
+     짚어 주신 자리입니다. 1단계(01번)가 끝나고 손에 온기를 모으는 여유 4초 동안,
+     v6.2의 감시 장치가 ‘이미 끝난 트랙’을 소리가 죽은 것으로 보고 다시 틀었고,
+     브라우저는 그것을 0초로 되감아 “하루 15분 — 내 몸의 막힌…”을 또 읽었습니다.
+     (부위가 바뀌는 모든 자리에서 같은 일이 벌어졌고, 12번 마무리는 여유가 14초라
+      되감김이 겹치며 ‘소리 없음’ 안내까지 떴습니다.)
+     이제 끝난 트랙은 다시 틀지 않습니다 — 단계 끝의 침묵은 설계된 여유입니다. */
   let voiceEl = null;        /* 목소리 재생기 — 하나뿐입니다 (두 소리가 겹칠 수 없게) */
   let voiceId = "";          /* 지금 재생 중인 트랙 번호 */
   const voiceWarm = {};      /* 이미 받아 둔 트랙 */
@@ -2602,6 +2609,10 @@
   let voiceRetryAt = 0;      /* 마지막으로 다시 틀어 본 시각 */
   let voiceRetryShown = 0;   /* ‘다시 켜는 중’ 안내를 보여 준 마지막 시각 */
   let voiceSilentSince = 0;  /* 소리가 나야 하는데 조용해진 시각 (0이면 정상) */
+  /* v6.2b (2026-12-16) — 지금 트랙이 ‘끝까지 다 나왔는지’. 끝난 트랙을 다시 틀면
+     브라우저가 그 파일을 처음(0초)으로 되감아, 방금 끝난 멘트가 뒤에서 또 나옵니다.
+     (현장 증상: 부위가 바뀌기 직전 ‘하루 15분…’이 한 번 더 들림) */
+  let voiceDone = false;
 
   /* 소리가 10초 넘게 나오지 않으면 화면 안에 한 줄을 남깁니다 — 사라지는 토스트가 아니라
      손으로 풀 수 있는 안내라야, 시니어가 폰 소리를 켜거나 화면을 눌러 되살립니다 */
@@ -2624,7 +2635,7 @@
     el.preload = "auto";
     el.setAttribute("playsinline", "");
     el.setAttribute("webkit-playsinline", "");
-    el.addEventListener("ended", ()=>{ voiceUntil = 0; duckBGM(false); });
+    el.addEventListener("ended", ()=>{ voiceUntil = 0; voiceDone = true; duckBGM(false); });
     /* 실제 파일 길이가 표보다 길면 그 길이를 따르고, 지금 단계가 짧으면 늘립니다 */
     el.addEventListener("loadedmetadata", ()=>{
       const m = /audio\/(\d+)\.mp3/.exec(el.getAttribute("src") || "");
@@ -2711,6 +2722,7 @@
       try{ if(el.currentTime > 0.05) el.currentTime = 0; }catch(e){}
     }
     voiceId = id;
+    voiceDone = false;          /* 새 트랙 — 다시 지켜봅니다 */
     /* 조용했던 시각은 지우지 않습니다 — 트랙만 바뀌고 소리는 여전히 없으면
        안내가 깜박이지 않고 그대로 남아 있게 (소리가 나면 지워집니다) */
     voiceTries = 0; voiceStall = 0; voiceLastPos = null; voiceRetryAt = 0;
@@ -2729,6 +2741,12 @@
     if(!s || !s.aud || !s.aud.length) return;
     const el = activeVoiceEl();
     if(!el) return;
+    /* v6.2b — 이 단계의 목소리가 이미 끝까지 나왔으면 조용한 것이 정상입니다.
+       (부위가 끝난 뒤 손을 내려놓는 3초, 마무리 뒤의 여유는 설계된 침묵입니다)
+       여기서 다시 틀면 끝난 트랙이 0초로 되감겨 앞 멘트가 또 나므로 손대지 않습니다. */
+    if(voiceDone || el.ended) return;
+    const endAt = (isFinite(el.duration) && el.duration > 1) ? el.duration : voiceDur(voiceId);
+    if(endAt > 1 && (el.currentTime || 0) >= endAt - 0.25){ voiceDone = true; return; }
     if(!el.paused && !el.ended){
       const pos = el.currentTime || 0;
       /* 처음 본 위치는 ‘흐름’으로 치지 않습니다 (0에서 시작한 새 트랙이
@@ -2773,6 +2791,15 @@
   function resumeVoice(){
     const el = activeVoiceEl();
     if(!el || !voiceId) return;
+    /* v6.2b — 이미 끝난 트랙은 이어 틀 것이 없습니다. 그냥 틀면 0초로 되감겨
+       앞 멘트가 다시 나므로, 단계의 남은 여유 시간만 조용히 흘려보냅니다. */
+    const endAt = (isFinite(el.duration) && el.duration > 1) ? el.duration : voiceDur(voiceId);
+    if(voiceDone || el.ended || (endAt > 1 && (el.currentTime || 0) >= endAt - 0.25)){
+      voiceDone = true; voiceUntil = 0; duckBGM(false);
+      voiceTries = 0; voiceStall = 0; voiceLastPos = null; voiceRetryAt = 0; voiceSilentSince = 0;
+      showAudioHint(false);
+      return;
+    }
     try{
       const left = Math.max(0, voiceDur(voiceId) - (el.currentTime || 0));
       const pr = el.play();
@@ -2785,6 +2812,7 @@
   function stopVoice(){
     voiceId = "";
     voiceUntil = 0;
+    voiceDone = false;
     voiceTries = 0; voiceStall = 0; voiceLastPos = null; voiceRetryAt = 0;
     clearTimeout(previewTimer); previewTimer = null;
     if(voiceEl){ try{ voiceEl.pause(); voiceEl.currentTime = 0; }catch(e){} }

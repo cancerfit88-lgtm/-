@@ -1,4 +1,4 @@
-/* drena.co.kr — 서비스 워커 (v6.2a · 2026-12-16)
+/* drena.co.kr — 서비스 워커 (v6.2b · 2026-12-16)
    ---------------------------------------------------------------
    목적 ① 거제훈련원처럼 40명이 한 회선에 몰려도 그림·소리를 다시
         받지 않게 하고 ② 지하·비행기처럼 회선이 끊겨도 앱이 열리게.
@@ -15,7 +15,7 @@
    · CACHE_NAME 에 버전을 넣어, 새 워커가 켜질 때 옛 캐시는 지웁니다.
    --------------------------------------------------------------- */
 
-const CACHE_NAME = "drena-v6.2a";
+const CACHE_NAME = "drena-v6.2b";
 const SHELL = [
   "/lymph/",
   "/lymph/manifest.webmanifest",
@@ -38,7 +38,27 @@ self.addEventListener("install", function (event) {
 
 self.addEventListener("activate", function (event) {
   event.waitUntil((async function () {
+    const cache = await caches.open(CACHE_NAME);
     const keys = await caches.keys();
+    /* v6.2b — 판이 바뀌어도 소리 파일은 다시 받지 않습니다.
+       옛 캐시에 있던 audio/*.mp3 를 그대로 옮겨 와서, 새 판 첫 실행에
+       약 19MB를 다시 내려받는 일이 없게 합니다 (그림·화면·아이콘은 새로 받습니다).
+       소리 파일 이름에 붙는 ?v= 가 바뀌면 옛 소리는 쓰이지 않고 새로 받습니다. */
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      if (k === CACHE_NAME) continue;
+      try {
+        const old = await caches.open(k);
+        const reqs = await old.keys();
+        for (let j = 0; j < reqs.length; j++) {
+          const u = reqs[j].url;
+          if (!/\/audio\/[^/]+\.mp3(\?|$)/.test(u)) continue;
+          if (await cache.match(u)) continue;
+          const res = await old.match(reqs[j]);
+          if (res) await cache.put(u, res);
+        }
+      } catch (e) {}
+    }
     await Promise.all(keys.filter(function (k) { return k !== CACHE_NAME; })
                          .map(function (k) { return caches.delete(k); }));
     await self.clients.claim();
