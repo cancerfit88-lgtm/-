@@ -2356,9 +2356,9 @@
        Web Audio 를 쓸 수 없는 기기에서는 미리 열어 둔 재생기로 이어서 냅니다. */
   const MUSIC = {
     start: {src:"audio/music-start.mp3?v=20261207a", el:null, buf:null, node:null,
-            vol:0.15, shelf:0, unlocked:false, decoded:false},
+            vol:0.15, shelf:0, preload:false, unlocked:false, decoded:false},
     end:   {src:"audio/music-end.mp3?v=20261207a",   el:null, buf:null, node:null,
-            vol:0.45, shelf:6, unlocked:false, decoded:false}
+            vol:0.45, shelf:6, preload:true,  unlocked:false, decoded:false}
   };
   function musicEl(key){
     const m = MUSIC[key]; if(!m) return null;
@@ -2411,7 +2411,9 @@
           else shut();
         }catch(e){ m.unlocked = false; }
       }
-      decodeMusic(key);
+      /* 시작 음악은 손가락 안에서 바로 울리므로 미리 풀어 둘 필요가 없습니다.
+         마무리 음악만 미리 받아 풉니다 (폰 메모리도 그만큼만 씁니다) */
+      if(m.preload) decodeMusic(key);
     });
   }
   function stopMusicNode(key, fadeSec){
