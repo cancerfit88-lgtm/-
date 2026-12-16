@@ -67,9 +67,9 @@
 
   var T = {
     ko: {
-      kakaoTitle: cfg.kakaoTitleKo || '📱 카톡에서 여셨네요 — 그대로 들으셔도 됩니다',
-      otherTitle: '📱 앱 안 브라우저에서 여셨네요 — 그대로 들으셔도 됩니다',
-      lead: '아래에 큰 초록 버튼이 보이면 그대로 시작하시면 됩니다. 홈 화면에 아이콘을 두고 싶으실 때만 아래 순서를 해 보세요.',
+      kakaoTitle: cfg.kakaoTitleKo || '📱 카톡에서 여셨네요 — 그대로 보셔도 됩니다',
+      otherTitle: '📱 앱 안 브라우저에서 여셨네요 — 그대로 보셔도 됩니다',
+      lead: '지금 이 화면을 그대로 쓰셔도 됩니다. 홈 화면에 아이콘을 두고 싶으실 때만 아래 순서를 해 보세요.',
       galaxy: '갤럭시',
       galaxyStep: '오른쪽 위 ' + DOTS + ' → <b>다른 브라우저로 열기</b> → <b>크롬</b> 또는 <b>삼성 인터넷</b>',
       iphone: '아이폰',
@@ -119,9 +119,9 @@
       shareText: '붓기와 피로를 비우고 마음에 고요를 채우는 15분, 함께 해요.'
     },
     en: {
-      kakaoTitle: '📱 Opened in KakaoTalk — you can listen right here',
-      otherTitle: '📱 Opened in an in-app browser — you can listen right here',
-      lead: 'If you can see the big green button below, just start there. The steps below are only for putting an icon on your Home Screen.',
+      kakaoTitle: '📱 Opened in KakaoTalk — you can use it right here',
+      otherTitle: '📱 Opened in an in-app browser — you can use it right here',
+      lead: 'You can use this screen just as it is. The steps below are only for putting an icon on your Home Screen.',
       galaxy: 'Galaxy',
       galaxyStep: 'Top right ' + DOTS + ' → <b>Open in browser</b> → <b>Chrome</b> or <b>Samsung Internet</b>',
       iphone: 'iPhone',
