@@ -2588,7 +2588,7 @@
   let previewTimer = null;
   let voiceTries = 0;        /* 다시 틀어 본 횟수 (안내를 한 번만 띄우는 데 씁니다) */
   let voiceStall = 0;        /* currentTime 이 흐르지 않은 채 지나간 감시 횟수 */
-  let voiceLastPos = -1;     /* 직전 감시 때의 재생 위치 */
+  let voiceLastPos = null;   /* 직전 감시 때의 재생 위치 (null = 아직 모름) */
   let voiceRetryAt = 0;      /* 마지막으로 다시 틀어 본 시각 */
   let voiceRetryShown = 0;   /* ‘다시 켜는 중’ 안내를 보여 준 마지막 시각 */
   let voiceSilentSince = 0;  /* 소리가 나야 하는데 조용해진 시각 (0이면 정상) */
@@ -2703,7 +2703,7 @@
     voiceId = id;
     /* 조용했던 시각은 지우지 않습니다 — 트랙만 바뀌고 소리는 여전히 없으면
        안내가 깜박이지 않고 그대로 남아 있게 (소리가 나면 지워집니다) */
-    voiceTries = 0; voiceStall = 0; voiceLastPos = -1; voiceRetryAt = 0;
+    voiceTries = 0; voiceStall = 0; voiceLastPos = null; voiceRetryAt = 0;
     return startVoiceEl(el);
   }
 
@@ -2721,8 +2721,12 @@
     if(!el) return;
     if(!el.paused && !el.ended){
       const pos = el.currentTime || 0;
-      if(pos > voiceLastPos + 0.05){
-        voiceLastPos = pos; voiceStall = 0; voiceSilentSince = 0;
+      /* 처음 본 위치는 ‘흐름’으로 치지 않습니다 (0에서 시작한 새 트랙이
+         이미 흐르는 것처럼 보여 안내가 꺼지던 자리) */
+      const moved = (voiceLastPos !== null) && (pos > voiceLastPos + 0.05);
+      voiceLastPos = pos;
+      if(moved){
+        voiceStall = 0; voiceSilentSince = 0;
         showAudioHint(false);
         return;
       }
@@ -2765,13 +2769,13 @@
       if(pr && pr.catch) pr.catch(()=>{});
       duckBGM(true);
       voiceUntil = performance.now() + left * 1000;
-      voiceTries = 0; voiceStall = 0; voiceLastPos = -1; voiceRetryAt = 0; voiceSilentSince = 0;
+      voiceTries = 0; voiceStall = 0; voiceLastPos = null; voiceRetryAt = 0; voiceSilentSince = 0;
     }catch(e){}
   }
   function stopVoice(){
     voiceId = "";
     voiceUntil = 0;
-    voiceTries = 0; voiceStall = 0; voiceLastPos = -1; voiceRetryAt = 0;
+    voiceTries = 0; voiceStall = 0; voiceLastPos = null; voiceRetryAt = 0;
     clearTimeout(previewTimer); previewTimer = null;
     if(voiceEl){ try{ voiceEl.pause(); voiceEl.currentTime = 0; }catch(e){} }
     duckBGM(false);
