@@ -3513,7 +3513,9 @@
     const span = quietTo - head;
     const cues = [];
     if(m === 10) cues.push({at:300, id:"15"});                        /* 5분 무렵 */
-    if(m === 20) cues.push({at:480, id:"15"}, {at:840, id:"16"});     /* 8분 · 14분 무렵 */
+    /* v6.2c — 마무리 단계가 길어져 고요히 머물기 배분이 바뀌어도 종주(16)가 ‘14분 무렵’에
+       오도록 840 → 845 로 옮겼습니다 (실제 14분 6초 무렵). */
+    if(m === 20) cues.push({at:480, id:"15"}, {at:845, id:"16"});     /* 8분 · 14분 무렵 */
     const n = Math.max(1, Math.min(14, Math.round(span / 70)));
     const each = Math.floor(span / n);
     let left = span, acc = head;
