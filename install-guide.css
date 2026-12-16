@@ -6,56 +6,47 @@
    v6(2026-12-15) — 75세 시니어 눈높이
    · ⋮ 아이콘을 글자 흐름 안에 단단히 붙였습니다(줄바꿈으로 떨어지지 않게)
    · 설치 창의 글씨를 키우고, 지금 쓰는 폰 하나만 보여 줍니다
+   v8(2026-12-16) — 점 세 개·줄 세 개를 밝은 카드 안에 크게 그리고,
+   · 미니 폰 그림으로 화면 어느 자리인지 보여 줍니다
+   · 맨 아래 큰 금색 「알겠어요」를 조용한 「닫기」로 낮췄습니다(설치 버튼처럼 안 보이게)
    ============================================================ */
 
 /* 홈 화면 앱으로 이미 실행 중이거나, 카카오톡 등 앱 안 브라우저일 때 카드 숨김 */
 html.ig-standalone [data-ig-card],
 html.ig-inapp [data-ig-card] { display: none !important; }
 
-/* ---------- 0. ⋮ 같은 기호 버튼 — 글자 사이에 붙어 줄바꿈되지 않게 ---------- */
-.ig-kbd{
+/* ---------- 0. ⋮ · ≡ · □↑ 기호 버튼 — 밝은 카드 안에 크고 또렷하게 ---------- */
+/* 글꼴에 ⋮ · ≡ 이 없거나 작게 뭉쳐 보이던 문제 — 점과 줄을 직접 그립니다.
+   점 사이를 넓게 띄워 화면에서 세 개가 또렷이 떨어져 보이게 합니다. */
+.ig-key{
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 4px;
   box-sizing: border-box;
-  min-width: 1.45em;
-  height: 1.45em;
-  margin: 0 .16em;
-  padding: 0 .28em;
-  border-radius: .38em;
-  background: #3D2400;
-  color: #FFF3D6;
-  font-size: .92em;
-  font-weight: 800;
-  line-height: 1;
-  text-align: center;
+  width: 1.7em;
+  height: 1.7em;
+  margin: 0 .2em;
+  padding: 0;
+  border: 2px solid #C9AE74;
+  border-radius: .4em;
+  background: #FFFFFF;
   vertical-align: middle;
   white-space: nowrap;
 }
-/* ⋮ · ⋯ 은 기기 글꼴에 없을 때가 있어 직접 그립니다(글자는 화면에서만 감춥니다) */
-.ig-kbd.ig-dots,
-.ig-kbd.ig-dots-h{
-  width: 1.45em;
-  min-width: 1.45em;
-  padding: 0;
-  color: transparent;
-  font-size: .92em;
-  line-height: 0;
-  letter-spacing: 0;
-  background-repeat: no-repeat;
+.ig-key i{
+  display: block;
+  width: 5px;
+  height: 5px;
+  margin: 0;
+  border-radius: 50%;
+  background: #2A2114;
 }
-.ig-kbd.ig-dots{
-  background-image:
-    radial-gradient(circle at 50% 30%, #FFF3D6 2px, transparent 2.3px),
-    radial-gradient(circle at 50% 50%, #FFF3D6 2px, transparent 2.3px),
-    radial-gradient(circle at 50% 70%, #FFF3D6 2px, transparent 2.3px);
-}
-.ig-kbd.ig-dots-h{
-  background-image:
-    radial-gradient(circle at 30% 50%, #FFF3D6 2px, transparent 2.3px),
-    radial-gradient(circle at 50% 50%, #FFF3D6 2px, transparent 2.3px),
-    radial-gradient(circle at 70% 50%, #FFF3D6 2px, transparent 2.3px);
-}
+.ig-key.ig-h{ flex-direction: row; }
+.ig-key.ig-line{ gap: 3px; }
+.ig-key.ig-line i{ width: 13px; height: 2.5px; border-radius: 1px; }
+.ig-key.ig-share{ font-size: .78em; font-weight: 900; color: #2A2114; letter-spacing: -.02em; }
 /* ⋮ 앞뒤 말은 한 덩어리로 묶어 아이콘만 따로 떨어지지 않게 */
 .ig-nw{ white-space: nowrap; }
 
@@ -471,7 +462,88 @@ html.ig-inapp [data-ig-card] { display: none !important; }
   text-align: center;
 }
 .ig-plat b{ font-weight: 800; color: #2A2114; }
-.ig-plat .ig-kbd{ background-color: #3D2400; color: #FFF3D6; }
+.ig-plat .ig-key{ background: #FFFFFF; }
+
+/* 미니 폰 그림 — 그 버튼이 화면 어디에 있는지 먼저 눈으로 */
+.ig-where{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 7px 10px;
+  border: 1.5px dashed #D8C193;
+  border-radius: 13px;
+  background: #FFFBF0;
+}
+.ig-phone{
+  position: relative;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 38px;
+  height: 52px;
+  border: 2.5px solid #6B5A3C;
+  border-radius: 8px;
+  background: #FFFFFF;
+  box-shadow: inset 0 0 0 2.5px #F5EEDE;
+}
+/* 폰 위쪽 스피커 홈 */
+.ig-phone::before{
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 10px;
+  height: 2px;
+  margin-left: -5px;
+  border-radius: 1px;
+  background: #C9B48A;
+}
+/* 화면 안 글줄(폰처럼 보이게) */
+.ig-phone::after{
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 6px;
+  right: 6px;
+  height: 18px;
+  border-radius: 2px;
+  background:
+    linear-gradient(#ECE2CB, #ECE2CB) 0 0 / 100% 3px no-repeat,
+    linear-gradient(#ECE2CB, #ECE2CB) 0 7px / 100% 3px no-repeat,
+    linear-gradient(#ECE2CB, #ECE2CB) 0 14px / 62% 3px no-repeat;
+}
+/* «여기를 누르세요» — 누를 자리 표시 */
+.ig-phone-dot{
+  position: absolute;
+  z-index: 2;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #D2603A;
+  box-shadow: 0 0 0 2.5px #FFFFFF, 0 0 0 5px rgba(210, 96, 58, .22);
+}
+.ig-where[data-os="chrome"] .ig-phone-dot{ top: 8px; right: 5px; }
+.ig-where[data-os="samsung"] .ig-phone-dot{ bottom: 8px; right: 5px; }
+.ig-where[data-os="ios"] .ig-phone-dot{ bottom: 8px; left: 50%; margin-left: -6.5px; }
+.ig-where-tx{
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -.02em;
+  color: #3D2400;
+  word-break: keep-all;
+}
+.ig-arr{ color: #C2451E; font-weight: 900; }
+.ig-where-sub{
+  display: block;
+  margin-top: 1px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #6B5A3C;
+}
 .ig-note{
   margin: 10px 0 0;
   padding: 9px 11px;
@@ -517,6 +589,15 @@ html.ig-inapp [data-ig-card] { display: none !important; }
 .ig-more .ig-plat-name{ font-size: 16px; }
 .ig-more .ig-plat li{ font-size: 15.5px; padding-left: 30px; }
 .ig-more .ig-plat li::before{ width: 22px; height: 22px; line-height: 22px; font-size: 13px; }
+.ig-more .ig-where{ gap: 9px; padding: 7px 9px; margin-bottom: 10px; }
+.ig-more .ig-phone{ width: 34px; height: 50px; border-width: 2px; border-radius: 7px; }
+.ig-more .ig-phone::after{ top: 12px; left: 6px; right: 6px; height: 18px; }
+.ig-more .ig-phone-dot{ width: 11px; height: 11px; }
+.ig-more .ig-where[data-os="chrome"] .ig-phone-dot{ top: 7px; right: 5px; }
+.ig-more .ig-where[data-os="samsung"] .ig-phone-dot{ bottom: 7px; right: 5px; }
+.ig-more .ig-where[data-os="ios"] .ig-phone-dot{ bottom: 7px; margin-left: -5.5px; }
+.ig-more .ig-where-tx{ font-size: 14.5px; }
+.ig-more .ig-where-sub{ font-size: 12.5px; }
 
 .ig-modal-msg{
   display: none;
@@ -529,22 +610,32 @@ html.ig-inapp [data-ig-card] { display: none !important; }
 }
 .ig-modal-msg.on{ display: block; }
 
+/* 창이 폰 화면보다 길어질 때 — 「닫기」는 늘 화면 아래에 붙어 있게 */
+.ig-foot{
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  margin-top: 14px;
+  padding-top: 12px;
+  background: linear-gradient(180deg, rgba(255, 254, 249, 0) 0, #FFFEF9 10px);
+  box-shadow: 0 -8px 14px rgba(40, 30, 10, .05);
+}
 .ig-ok{
   display: block;
   width: 100%;
-  min-height: 56px;
-  margin-top: 2px;
-  border: none;
-  border-radius: 14px;
-  background: linear-gradient(180deg, #B8860B, #8A6106);
-  color: #FFFFFF;
+  min-height: 50px;
+  padding: 12px 14px;
+  border: 1.5px solid #D8CCB4;
+  border-radius: 13px;
+  background: #F5F2E9;
+  color: #4A4232;
   font-family: inherit;
-  font-size: 17.5px;
+  font-size: 16.5px;
   font-weight: 800;
   letter-spacing: -.02em;
   cursor: pointer;
 }
-.ig-ok:active{ transform: translateY(1px); }
+.ig-ok:active{ background: #EAE4D4; }
 
 /* 작은 화면에서 글자가 넘치지 않도록 */
 @media (max-width: 360px){
@@ -555,6 +646,8 @@ html.ig-inapp [data-ig-card] { display: none !important; }
   .ig-plat li{ font-size: 16.5px; }
   .ig-kakao-steps li{ font-size: 16px; }
   .ig-go{ font-size: 18px; }
+  .ig-where-tx{ font-size: 15.5px; }
+  .ig-phone{ width: 38px; height: 56px; }
 }
 
 /* 인쇄할 때는 안내 배너·설치 카드를 넣지 않습니다 */

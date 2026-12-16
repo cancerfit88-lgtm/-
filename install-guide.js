@@ -21,6 +21,13 @@
    · 카톡 안내도 “카톡에서는 안 돼요”가 아니라 “그대로 들으셔도 됩니다”로 시작합니다.
    · 삼성 인터넷은 「현재 페이지 추가」가 회색으로 보이는 경우(이미 홈 화면에 있는 경우)를
      바로 알 수 있게 설명하고, 주소창 ⬇ 아이콘·즐겨찾기도 함께 안내합니다.
+   v8(2026-12-16) — 65세 박사님이 실제 폰 화면에 펜으로 짚은 두 가지
+   · 점 세 개(⋮)·줄 세 개(≡)를 글꼴에 기대지 않고 밝은 카드 안에 크게 그렸습니다.
+     안내 카드마다 작은 폰 그림으로 그 버튼이 화면 어디(맨 위 오른쪽 / 맨 아래 오른쪽 /
+     맨 아래 가운데)에 있는지 보여 주고, 문구에도 위치와 모양을 함께 적었습니다.
+   · 맨 아래 큰 황금색 「알겠어요」가 설치 버튼처럼 보여 헷갈린다는 말을 듣고
+     차분한 「닫기」로 바꿨습니다. 원클릭 설치가 가능한 순간에만 금색
+     「📲 바로 설치하기」가 맨 위에 뜨고, 그 아래에 조용한 「닫기」가 있습니다.
    ============================================================ */
 (function () {
   'use strict';
@@ -62,8 +69,16 @@
   var DEV = device();
 
   /* ---------- 문구 ---------- */
-  var DOTS = '<b class="ig-kbd ig-dots" aria-label="점 세 개 메뉴">⋮</b>';
-  var HDOTS = '<b class="ig-kbd ig-dots-h" aria-label="점 세 개 메뉴">⋯</b>';
+  /* 버튼 모양은 글꼴에 기대지 않고 직접 그립니다 — 폰마다 ⋮·⋯ 이 깨지거나
+     점이 붙어 보이던 문제를 없애고, 밝은 카드 안에 크게 또렷하게 보여 줍니다.
+     바로 옆 문구가 「점 세 개(⋮)」라고 읽어 주므로 그림은 화면 읽기에서 감춥니다. */
+  function keyIcon(kind) {
+    return '<b class="ig-key ig-' + kind + '" aria-hidden="true"><i></i><i></i><i></i></b>';
+  }
+  var DOTS = keyIcon('v');          /* 세로 점 세 개 ⋮ */
+  var HDOTS = keyIcon('h');         /* 가로 점 세 개 ⋯ */
+  var LINES = keyIcon('line');      /* 줄 세 개 ≡ */
+  var SHARE = '<b class="ig-key ig-share" aria-hidden="true">□↑</b>';
 
   var T = {
     ko: {
@@ -71,36 +86,42 @@
       otherTitle: '📱 앱 안 브라우저에서 여셨네요 — 그대로 보셔도 됩니다',
       lead: '지금 이 화면을 그대로 쓰셔도 됩니다. 홈 화면에 아이콘을 두고 싶으실 때만 아래 순서를 해 보세요.',
       galaxy: '갤럭시',
-      galaxyStep: '오른쪽 위 ' + DOTS + ' → <b>다른 브라우저로 열기</b> → <b>크롬</b> 또는 <b>삼성 인터넷</b>',
+      galaxyStep: '오른쪽 위 <b>점 세 개</b> ' + DOTS + ' → <b>다른 브라우저로 열기</b> → <b>크롬</b> 또는 <b>삼성 인터넷</b>',
       iphone: '아이폰',
-      iphoneStep: '오른쪽 아래 ' + HDOTS + ' 메뉴 → <b>Safari로 열기</b>',
+      iphoneStep: '오른쪽 아래 <b>점 세 개</b> ' + HDOTS + ' 메뉴 → <b>Safari로 열기</b>',
       close: '안내 닫기',
       btnInstall: '📲 지금 바로 내 폰에 설치하기',
       btnHelp: '📱 홈 화면에 두고 쓰는 방법',
       helpLink: '설치 방법 자세히 보기',
       modalTitle: '📲 홈 화면에 아이콘 두기 (안 하셔도 됩니다)',
       modalLead: '설치하지 않아도 이 화면에서 그대로 쓰실 수 있어요. 내일도 아이콘 한 번으로 열고 싶으실 때만 해 두시면 됩니다.',
-      ok: '알겠어요',
+      ok: '닫기',
       nowLabel: '지금 쓰는 폰',
-      goBtn: '📲 지금 바로 내 폰에 설치하기',
+      goBtn: '📲 바로 설치하기',
       goLead: '버튼을 누르고, 화면에 뜨는 <b>설치</b>를 한 번 더 눌러 주세요.',
       goDone: '설치를 마쳤어요. 이제 홈 화면 아이콘으로 열립니다.',
       kakaoHead: '카톡에서 여셨다면 — 우선 그대로 들으셔도 됩니다',
       kakaoSteps: '카톡 안에서 소리가 잘 나오면 그대로 쓰시면 됩니다 (화면의 초록 버튼).',
-      kakaoSteps2: '소리가 안 나오거나 아이콘을 두고 싶으면 오른쪽 위 ' + DOTS + ' → <b>다른 브라우저로 열기</b> → <b>삼성 인터넷</b> 또는 <b>크롬</b>.',
+      kakaoSteps2: '소리가 안 나오거나 아이콘을 두고 싶으면 오른쪽 위 <b>점 세 개</b> ' + DOTS + ' → <b>다른 브라우저로 열기</b> → <b>삼성 인터넷</b> 또는 <b>크롬</b>.',
       kakaoNote: '카톡 안에서는 홈 화면 아이콘을 만들 수 없어서, 아이콘을 원하실 때만 브라우저로 옮기시면 됩니다.',
       nmChrome: '갤럭시 · 크롬',
       nmSamsung: '갤럭시 · 삼성 인터넷',
       nmIOS: '아이폰 · Safari',
       nmDesktop: '컴퓨터',
-      stChrome1: '오른쪽 위 ' + DOTS + ' 를 누릅니다.',
+      whereChrome: '화면 맨 위 · 오른쪽',
+      whereChrome2: '점 세 개(⋮)가 여기 있어요',
+      whereSamsung: '화면 맨 아래 · 오른쪽',
+      whereSamsung2: '줄 세 개(≡)가 여기 있어요',
+      whereIOS: '화면 맨 아래 · 가운데',
+      whereIOS2: '공유 버튼(□↑)이 여기 있어요',
+      stChrome1: '화면 맨 위 오른쪽의 <b>점 세 개</b> ' + DOTS + ' 를 누릅니다.',
       stChrome2: '<b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 누릅니다.',
       stChrome3: '<b>추가</b>를 누르면 끝 — 홈 화면에 아이콘이 생깁니다.',
-      stSamsung1: '오른쪽 아래 ' + DOTS + ' (또는 오른쪽 위 ' + DOTS + ') 를 누릅니다.',
+      stSamsung1: '화면 맨 아래 오른쪽의 <b>줄 세 개</b> ' + LINES + ' 를 누릅니다. (기종에 따라 맨 위 오른쪽 ' + DOTS + ' 일 수도 있어요)',
       stSamsung2: '<b>현재 페이지 추가</b> → <b>홈 화면</b>을 누릅니다.',
       stSamsung3: '<b>추가</b>를 누르면 끝 — 홈 화면에 「림프」 아이콘이 생깁니다.',
       samsungNote: '<b>「현재 페이지 추가」가 회색으로 보이면</b> 이미 홈 화면에 들어 있다는 뜻이에요. 홈 화면으로 나가 「림프」 아이콘을 찾아 누르시면 됩니다. 주소창의 <b>⬇</b> 아이콘을 눌러도 홈 화면에 둘 수 있어요.',
-      stIOS1: '아래 가운데 <b class="ig-kbd">□↑</b> 공유 버튼을 누릅니다.',
+      stIOS1: '화면 맨 아래 가운데 <b>공유 버튼</b> ' + SHARE + ' 을 누릅니다.',
       stIOS2: '목록을 내려 <b>홈 화면에 추가</b>를 누릅니다.',
       stIOS3: '오른쪽 위 <b>추가</b>를 누르면 끝 — 홈 화면에 아이콘이 생깁니다.',
       iosNote: '아이폰은 <b>Safari</b> 브라우저에서만 설치할 수 있어요.',
@@ -123,36 +144,42 @@
       otherTitle: '📱 Opened in an in-app browser — you can use it right here',
       lead: 'You can use this screen just as it is. The steps below are only for putting an icon on your Home Screen.',
       galaxy: 'Galaxy',
-      galaxyStep: 'Top right ' + DOTS + ' → <b>Open in browser</b> → <b>Chrome</b> or <b>Samsung Internet</b>',
+      galaxyStep: 'Top right <b>three dots</b> ' + DOTS + ' → <b>Open in browser</b> → <b>Chrome</b> or <b>Samsung Internet</b>',
       iphone: 'iPhone',
-      iphoneStep: 'Bottom right ' + HDOTS + ' menu → <b>Open in Safari</b>',
+      iphoneStep: 'Bottom right <b>three dots</b> ' + HDOTS + ' menu → <b>Open in Safari</b>',
       close: 'Close',
       btnInstall: '📲 Install on my phone now',
       btnHelp: '📱 How to keep it on the Home Screen',
       helpLink: 'See the detailed steps',
       modalTitle: '📲 Put an icon on your Home Screen (optional)',
       modalLead: 'You can use this page just as it is — no installation needed. Do this only if you would like to open it from an icon tomorrow.',
-      ok: 'Got it',
+      ok: 'Close',
       nowLabel: 'This phone',
-      goBtn: '📲 Install on my phone now',
+      goBtn: '📲 Install now',
       goLead: 'Tap the button, then tap <b>Install</b> on the screen that appears.',
       goDone: 'Installed. From now on open it from the Home Screen icon.',
       kakaoHead: 'Opened in KakaoTalk? You can just listen here',
       kakaoSteps: 'If the sound works inside KakaoTalk, use it as it is (the green button on screen).',
-      kakaoSteps2: 'If there is no sound, or you want an icon: tap ' + DOTS + ' at the top right → <b>Open in browser</b> → <b>Samsung Internet</b> or <b>Chrome</b>.',
+      kakaoSteps2: 'If there is no sound, or you want an icon: tap the <b>three dots</b> ' + DOTS + ' at the top right → <b>Open in browser</b> → <b>Samsung Internet</b> or <b>Chrome</b>.',
       kakaoNote: 'KakaoTalk cannot create a Home Screen icon — move to a browser only if you want the icon.',
       nmChrome: 'Galaxy · Chrome',
       nmSamsung: 'Galaxy · Samsung Internet',
       nmIOS: 'iPhone · Safari',
       nmDesktop: 'Computer',
-      stChrome1: 'Tap ' + DOTS + ' at the top right.',
+      whereChrome: 'Top of the screen · right',
+      whereChrome2: 'The three dots (⋮) are here',
+      whereSamsung: 'Bottom of the screen · right',
+      whereSamsung2: 'The three lines (≡) are here',
+      whereIOS: 'Bottom of the screen · center',
+      whereIOS2: 'The Share button (□↑) is here',
+      stChrome1: 'Tap the <b>three dots</b> ' + DOTS + ' at the top right of the screen.',
       stChrome2: 'Tap <b>Add to Home screen</b> (or <b>Install app</b>).',
       stChrome3: 'Tap <b>Add</b> — the icon appears on your Home Screen.',
-      stSamsung1: 'Tap ' + DOTS + ' at the bottom right (or top right).',
+      stSamsung1: 'Tap the <b>three lines</b> ' + LINES + ' at the bottom right of the screen. (On some models: ' + DOTS + ' at the top right.)',
       stSamsung2: 'Tap <b>Add page</b> → <b>Home screen</b>.',
       stSamsung3: 'Tap <b>Add</b> — the icon appears on your Home Screen.',
       samsungNote: 'If <b>Add page</b> is greyed out, the page is already on your Home Screen — go to the Home Screen and tap the icon. The <b>⬇</b> icon in the address bar also adds it.',
-      stIOS1: 'Tap the <b class="ig-kbd">□↑</b> Share button at the bottom.',
+      stIOS1: 'Tap the <b>Share</b> button ' + SHARE + ' at the bottom center.',
       stIOS2: 'Scroll down and tap <b>Add to Home Screen</b>.',
       stIOS3: 'Tap <b>Add</b> at the top right — the icon appears on your Home Screen.',
       iosNote: 'On iPhone you can install only from <b>Safari</b>.',
@@ -324,12 +351,24 @@
     if (os === 'samsung') return [t('stSamsung1'), t('stSamsung2'), t('stSamsung3')];
     return [t('stChrome1'), t('stChrome2'), t('stChrome3')];
   }
+  /* 미니 폰 그림 — 그 버튼이 이 폰 화면 어디에 있는지 눈으로 먼저 보여 줍니다 */
+  function whereRow(os) {
+    var arrow = (os === 'samsung') ? '↘' : (os === 'ios' ? '↓' : '↗');
+    var head = (os === 'samsung') ? t('whereSamsung') : (os === 'ios' ? t('whereIOS') : t('whereChrome'));
+    var sub = (os === 'samsung') ? t('whereSamsung2') : (os === 'ios' ? t('whereIOS2') : t('whereChrome2'));
+    return '<div class="ig-where" data-os="' + os + '">' +
+      '<span class="ig-phone" aria-hidden="true"><span class="ig-phone-dot"></span></span>' +
+      '<span class="ig-where-tx"><b class="ig-arr" aria-hidden="true">' + arrow + '</b> ' + head +
+        '<span class="ig-where-sub">' + sub + '</span></span>' +
+    '</div>';
+  }
   /* 한 기종의 안내 — 큰 글씨, 한 줄에 한 동작 */
   function platBlock(os, isNow) {
     var steps = platSteps(os).map(function (s) { return '<li>' + s + '</li>'; }).join('');
     var out = '<div class="ig-plat' + (isNow ? ' ig-plat-now' : '') + '" data-os="' + os + '">' +
       '<div class="ig-plat-head"><span class="ig-plat-name">' + platName(os) + '</span>' +
       (isNow && os !== 'desktop' ? '<span class="ig-now">' + t('nowLabel') + '</span>' : '') + '</div>' +
+      (os === 'desktop' ? '' : whereRow(os)) +
       '<ol class="ig-plat-steps">' + steps + '</ol>';
     if (os === 'ios') out += '<p class="ig-note">' + t('iosNote') + '</p>';
     if (os === 'samsung') out += '<p class="ig-note">' + t('samsungNote') + '</p>';
@@ -368,7 +407,9 @@
       moreBlock(os) +
       '<p class="ig-note ig-note-soft">' + t('fallbackNote') + '</p>' +
       '<p class="ig-modal-msg" data-ig-modal-msg></p>' +
-      '<button type="button" class="ig-ok" data-ig-close-modal>' + t('ok') + '</button>' +
+      '<div class="ig-foot">' +
+        '<button type="button" class="ig-ok" data-ig-close-modal aria-label="' + t('close') + '">' + t('ok') + '</button>' +
+      '</div>' +
     '</div>';
   }
 
