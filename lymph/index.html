@@ -2701,7 +2701,9 @@
       try{ if(el.currentTime > 0.05) el.currentTime = 0; }catch(e){}
     }
     voiceId = id;
-    voiceTries = 0; voiceStall = 0; voiceLastPos = -1; voiceRetryAt = 0; voiceSilentSince = 0;
+    /* 조용했던 시각은 지우지 않습니다 — 트랙만 바뀌고 소리는 여전히 없으면
+       안내가 깜박이지 않고 그대로 남아 있게 (소리가 나면 지워집니다) */
+    voiceTries = 0; voiceStall = 0; voiceLastPos = -1; voiceRetryAt = 0;
     return startVoiceEl(el);
   }
 
