@@ -126,11 +126,11 @@
 
   /* ---------- 이번 주 실천 도장판 (월~일 7칸 한 줄) ---------- */
   .stamp-card{margin-top:11px;background:#FFFDF6;border:1.5px solid #EADFCC;border-radius:22px;padding:14px 13px 12px;box-shadow:0 8px 22px rgba(140,110,60,.08)}
-  .stamp-head{font-size:17px;font-weight:900;color:#2E2A22;line-height:1.4;letter-spacing:-.03em;text-align:center;word-break:keep-all}
-  html[lang="en"] .stamp-head{font-size:15px;letter-spacing:-.01em}
+  .stamp-head{font-size:18px;font-weight:900;color:#2E2A22;line-height:1.4;letter-spacing:-.03em;text-align:center;word-break:keep-all}
+  html[lang="en"] .stamp-head{font-size:15.5px;letter-spacing:-.01em}
   .stamp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:11px}
   .stamp-cell{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
-  .stamp-dow{font-size:12px;font-weight:800;color:#8C7E68;line-height:1.2;letter-spacing:0}
+  .stamp-dow{font-size:13px;font-weight:800;color:#8C7E68;line-height:1.2;letter-spacing:0}
   .stamp-cell.today .stamp-dow{color:#8A6106;font-weight:900}
   .stamp-dot{display:flex;align-items:center;justify-content:center;width:100%;max-width:40px;aspect-ratio:1/1;border-radius:50%;background:#FFFDF6;border:1.5px dashed #DCCFB8;font-size:19px;line-height:1;font-style:normal}
   .stamp-cell.today .stamp-dot{outline:2px solid rgba(201,162,93,.42);outline-offset:2px}
@@ -139,10 +139,10 @@
   .stamp-dot.both{border:2.5px solid #B23A2B;background:#FBEEE9;box-shadow:0 2px 8px rgba(178,58,43,.20)}
   .stamp-dot.pop{animation:stampPop .42s cubic-bezier(.2,1.3,.4,1) both}
   @keyframes stampPop{0%{transform:scale(.5);opacity:.35}65%{transform:scale(1.09);opacity:1}100%{transform:scale(1)}}
-  .stamp-legend{margin-top:10px;font-size:12.5px;font-weight:700;color:#7A6E5C;line-height:1.5;text-align:center;letter-spacing:-.01em}
-  .stamp-sum{margin-top:3px;font-size:15.5px;font-weight:900;color:#2E2A22;line-height:1.5;text-align:center;letter-spacing:-.02em;word-break:keep-all}
+  .stamp-legend{margin-top:10px;font-size:13px;font-weight:700;color:#7A6E5C;line-height:1.5;text-align:center;letter-spacing:-.01em}
+  .stamp-sum{margin-top:3px;font-size:16px;font-weight:900;color:#2E2A22;line-height:1.5;text-align:center;letter-spacing:-.02em;word-break:keep-all}
   html[lang="en"] .stamp-sum{font-size:13.5px}
-  .stamp-hint{margin-top:5px;font-size:12.5px;font-weight:600;color:#7A6E5C;line-height:1.55;text-align:center;word-break:keep-all}
+  .stamp-hint{margin-top:5px;font-size:13px;font-weight:600;color:#7A6E5C;line-height:1.55;text-align:center;word-break:keep-all}
   .done-time{margin-top:7px;font-size:14px;font-weight:800;color:#8E6B23;line-height:1.5;text-align:center;letter-spacing:-.01em}
   .done-time:empty{display:none}
   .pcard.solo{grid-template-columns:1fr auto}
