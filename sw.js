@@ -1,4 +1,4 @@
-/* drena.co.kr — 서비스 워커 (v6.3a · 2026-12-17 · 04번 목 림프절 새 녹음)
+/* drena.co.kr — 서비스 워커 (v6.3b · 2026-12-17 · 첫 화면 문구·명함 링크 정리)
    ---------------------------------------------------------------
    목적 ① 거제훈련원처럼 40명이 한 회선에 몰려도 그림·소리를 다시
         받지 않게 하고 ② 지하·비행기처럼 회선이 끊겨도 앱이 열리게.
@@ -15,7 +15,7 @@
    · CACHE_NAME 에 버전을 넣어, 새 워커가 켜질 때 옛 캐시는 지웁니다.
    --------------------------------------------------------------- */
 
-const CACHE_NAME = "drena-v6.3a";
+const CACHE_NAME = "drena-v6.3b";
 const SHELL = [
   "/lymph/",
   "/lymph/manifest.webmanifest",
@@ -44,8 +44,8 @@ self.addEventListener("activate", function (event) {
        옛 캐시에 있던 audio/*.mp3 를 그대로 옮겨 와서, 새 판 첫 실행에
        약 19MB를 다시 내려받는 일이 없게 합니다 (그림·화면·아이콘은 새로 받습니다).
        소리 파일 이름에 붙는 ?v= 가 바뀌면 옛 소리는 쓰이지 않고 새로 받습니다.
-       v6.3a (2026-12-17) — 04번(목 림프절)만 새 녹음으로 바뀌었으므로, 04.mp3 는
-       옛 캐시에서 옮기지 않고 회선에서 새로 받게 합니다 (나머지 소리는 그대로 옮겨 옵니다). */
+       v6.3b (2026-12-17) — 화면(첫 화면 문구·명함 링크)만 바뀌었으므로 소리는
+       열일곱 트랙 모두 옛 캐시에서 그대로 옮겨 옵니다 (다시 받지 않습니다). */
     for (let i = 0; i < keys.length; i++) {
       const k = keys[i];
       if (k === CACHE_NAME) continue;
@@ -55,7 +55,6 @@ self.addEventListener("activate", function (event) {
         for (let j = 0; j < reqs.length; j++) {
           const u = reqs[j].url;
           if (!/\/audio\/[^/]+\.mp3(\?|$)/.test(u)) continue;
-          if (/\/audio\/04\.mp3(\?|$)/.test(u)) continue;   /* 새 녹음 — 옛 소리를 옮기지 않음 */
           if (await cache.match(u)) continue;
           const res = await old.match(reqs[j]);
           if (res) await cache.put(u, res);

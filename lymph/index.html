@@ -187,12 +187,6 @@
   .mmk.on::after{border-color:rgba(231,185,92,.95);animation-duration:1.8s}
   @keyframes mmkpulse{0%{transform:scale(.55);opacity:0}22%{opacity:.8}70%{transform:scale(1.7);opacity:0}100%{transform:scale(1.7);opacity:0}}
   .mapcap{font-size:13px;color:#8A7A5C;line-height:1.6;padding:2px 8px 6px;word-break:keep-all}
-  /* 명함으로 가는 버튼 — 홈 맨 아래, 손가락이 편히 닿는 크기로 */
-  .profile-card{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:26px 0 0;padding:15px 17px;border-radius:18px;background:var(--cream-l);border:1.5px solid var(--sand);text-align:left;text-decoration:none;box-shadow:0 6px 16px rgba(140,110,60,.08)}
-  .profile-card:active{transform:translateY(1px)}
-  .pc-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
-  .pc-tx b{font-size:16.5px;font-weight:900;color:var(--gold-d);line-height:1.4;letter-spacing:-.02em;word-break:keep-all}
-  .pc-tx span{font-size:12.5px;font-weight:600;color:#6B6357;line-height:1.45;word-break:keep-all}
   .credit{margin:10px 4px 0;text-align:center;color:#8A8173;line-height:1.6}
   .credit .cr1{font-size:11px;font-weight:500;color:#8A8173;letter-spacing:0}
   /* v6.0 — 버전과 저작권 출처. 크레딧 바로 아래, 눈에 거슬리지 않을 만큼만 */
@@ -529,8 +523,6 @@
   html[lang="en"] .duo-peek-btn{font-size:14.5px}
   .ask-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;min-height:58px;padding:14px 12px;border-radius:16px;border:2px solid var(--gold-l);background:#FFF9EC;color:var(--gold-d);font-size:18.5px;font-weight:900;line-height:1.35;letter-spacing:-.02em;text-align:center;text-decoration:none;word-break:keep-all;box-shadow:0 6px 16px rgba(140,110,60,.10)}
   .ask-btn:active{transform:translateY(1px)}
-  .ask-mail{margin:8px 4px 0;font-size:13px;color:var(--muted);line-height:1.6;text-align:center;word-break:keep-all}
-  .ask-mail a{color:var(--gold-d);font-weight:800;text-decoration:underline;text-underline-offset:2px}
   html[lang="en"] .ask-btn{font-size:15.5px}
   .homefold .res-body{padding-bottom:16px;font-size:14.5px;line-height:1.8}
   .homefold .use-body{padding:0 0 16px;font-size:15px;color:var(--ink2);line-height:1.8;word-break:keep-all}
@@ -582,8 +574,8 @@
     <h1 class="brand" id="t-brand">림프 · 선(禪) 리셋<span class="rule"></span></h1>
     <div class="brand-sub" id="t-brandsub">붓기와 피로를 비우고, 마음에 고요를 채웁니다</div>
     <div class="hook" id="hook-box">
-      <span class="hook-k" id="t-hookk">왜 매일 15분인가</span>
-      <span class="hook-t" id="t-hookt">40년 현장과 최신 SCI 연구가 가리키는 하루 15분 — <b>손으로 쓸어 비우고, 숨으로 채웁니다.</b></span>
+      <span class="hook-k" id="t-hookk">매일의 15분</span>
+      <span class="hook-t" id="t-hookt">하루 15분, 무거운 몸은 비우고 <b>단단한 마음을 채우는 시간.</b></span>
     </div>
   </header>
 
@@ -692,14 +684,10 @@
     </div>
 
     <a class="ask-btn" href="https://docs.google.com/forms/d/e/1FAIpQLScMT6j-y01whnHslk8pQ8Jok2NFEuqcijndR4x7O4S7zsElsg/viewform" target="_blank" rel="noopener" id="t-formcta">💬 박사님께 질문 · 소감 남기기</a>
-    <div class="ask-mail" id="t-formemail">인바디 결과지 사진·강의 문의는 공개 이메일(<a href="mailto:cancerfit@naver.com">cancerfit@naver.com</a>)로 보내 주세요.</div>
 
-      <a class="profile-card" href="https://drena.co.kr/" target="_blank" rel="noopener" id="profile-card">
-        <span class="pc-tx"><b id="t-prof">김진유 박사 명함 · 소개 보기 ›</b><span id="t-profsub">이학박사 · 미국 RMCRI 암운동전문가</span></span>
-      </a>
       <div class="credit">
         <div class="cr1" id="t-credit">기획·제작 김진유 · AI 제작 지원 채근씨 (Pickle)</div>
-        <div class="cr2" id="t-ver">v6.3a</div>
+        <div class="cr2" id="t-ver">v6.3b</div>
         <div class="cr3" id="t-cc">싱잉볼 원음: דג בלי מלח (CC BY-SA 4.0)</div>
       </div>
       <div class="hint" style="text-align:center;margin:10px 4px 6px" id="t-foot">교육과 자기관리를 위한 안내이며, 진단과 치료를 대신하지 않습니다.</div>
@@ -938,7 +926,6 @@
         <button class="btn btn-gold" onclick="showTab('home')" id="t-homeback">홈으로 돌아가기</button>
       </div>
       <a class="ask-btn" href="https://docs.google.com/forms/d/e/1FAIpQLScMT6j-y01whnHslk8pQ8Jok2NFEuqcijndR4x7O4S7zsElsg/viewform" target="_blank" rel="noopener" id="t-formcta2">💬 박사님께 질문 · 소감 남기기</a>
-      <div class="ask-mail" id="t-formemail2">인바디 결과지 사진·강의 문의는 공개 이메일(<a href="mailto:cancerfit@naver.com">cancerfit@naver.com</a>)로 보내 주세요.</div>
     </div>
   </section>
 
@@ -961,8 +948,8 @@
     "t-brandsub": {ko:"붓기와 피로를 비우고, 마음에 고요를 채웁니다", en:"Clear the heaviness, and fill the mind with quiet"},
     "t-hero1":    {ko:"오늘도 몸의 강물을 맑게", en:"Let the river of the body run clear"},
     "t-hero2":    {ko:"하루 15분, 한 번이면 충분합니다.", en:"Fifteen minutes a day is enough — once."},
-    "t-hookk":    {ko:"왜 매일 15분인가", en:"WHY FIFTEEN MINUTES A DAY"},
-    "t-hookt":    {ko:"40년 현장과 최신 SCI 연구가 가리키는 하루 15분 — <b>손으로 쓸어 비우고, 숨으로 채웁니다.</b>", en:"Forty years in the field and the latest SCI research point to the same fifteen minutes — <b>sweep to empty, breathe to fill.</b>"},
+    "t-hookk":    {ko:"매일의 15분", en:"FIFTEEN MINUTES A DAY"},
+    "t-hookt":    {ko:"하루 15분, 무거운 몸은 비우고 <b>단단한 마음을 채우는 시간.</b>", en:"Fifteen minutes a day — empty the heavy body, <b>fill a steady mind.</b>"},
     "t-c1":       {ko:"림프절 순환", en:"Lymphatic clearing"},
     "t-c1t":      {ko:"15분", en:"15 min"},
     "t-c1s":      {ko:"8부위 순환 · 전신 쓰다듬기 · 얼굴·흉선", en:"eight sites · full sweep · face and thymus"},
@@ -979,8 +966,6 @@
     "t-usefold":  {ko:"📖 처음이신가요 — 사용법 · 주의점", en:"📖 First time here? How to use · cautions"},
     "t-formcta":  {ko:"💬 박사님께 질문 · 소감 남기기", en:"💬 Questions · feedback for Dr Kim"},
     "t-formcta2": {ko:"💬 박사님께 질문 · 소감 남기기", en:"💬 Questions · feedback for Dr Kim"},
-    "t-formemail":{ko:"인바디 결과지 사진·강의 문의는 공개 이메일(<a href='mailto:cancerfit@naver.com'>cancerfit@naver.com</a>)로 보내 주세요.", en:"For InBody result photos and lecture enquiries, please email <a href='mailto:cancerfit@naver.com'>cancerfit@naver.com</a>."},
-    "t-formemail2":{ko:"인바디 결과지 사진·강의 문의는 공개 이메일(<a href='mailto:cancerfit@naver.com'>cancerfit@naver.com</a>)로 보내 주세요.", en:"For InBody result photos and lecture enquiries, please email <a href='mailto:cancerfit@naver.com'>cancerfit@naver.com</a>."},
     "t-sunfold":  {ko:"단전집중선 · 호흡", en:"Dantian focus & breathing"},
     "t-lymphfold":{ko:"림프절 순환", en:"Lymphatic clearing"},
     "t-sound":    {ko:"소리 설정", en:"Sound settings"},
@@ -995,10 +980,8 @@
     "t-beathint": {ko:"스무 번을 세기 어려울 때 아주 여린 물방울 소리로 박자를 알려 드립니다. 목소리 안내 중에는 울리지 않습니다.", en:"A very soft water-drop tone marks each of the twenty strokes when counting is hard. It stays quiet while the voice is speaking."},
     "t-hint":     {ko:"소리가 안 들리면 휴대폰 음량과 이어폰을 확인해 주세요. 카카오톡 안의 브라우저라면 크롬이나 삼성 인터넷으로 열어 주세요.", en:"If you hear nothing, check the phone volume and your earphones. Inside an in-app browser (KakaoTalk, etc.), open this page in Chrome or Samsung Internet."},
     "t-foot":     {ko:"교육과 자기관리를 위한 안내이며, 진단과 치료를 대신하지 않습니다.", en:"Guidance for education and self-care; it does not replace diagnosis or treatment."},
-    "t-prof":     {ko:"김진유 박사 명함 · 소개 보기 ›", en:"Dr. Jinyou Kim · Profile & Card ›"},
-    "t-profsub":  {ko:"이학박사 · 미국 RMCRI 암운동전문가", en:"Ph.D. · Cancer Exercise Specialist, RMCRI (USA)"},
     "t-credit":   {ko:"기획·제작 김진유 · AI 제작 지원 채근씨 (Pickle)", en:"Created by Dr. Jinyou Kim · AI support by Chaegeun-ssi (Pickle)"},
-    "t-ver":      {ko:"v6.3a", en:"v6.3a"},
+    "t-ver":      {ko:"v6.3b", en:"v6.3b"},
     "t-cc":       {ko:"싱잉볼 원음: דג בלי מלח (CC BY-SA 4.0)", en:"Singing bowl original: דג בלי מלח (CC BY-SA 4.0)"},
     "t-lymphkind":{ko:"LYMPHATIC CLEARING", en:"LYMPHATIC CLEARING"},
     "t-lymph":    {ko:"림프절 순환", en:"Lymphatic clearing"},
