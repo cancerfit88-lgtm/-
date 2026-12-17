@@ -123,6 +123,26 @@
   .duo-hint{margin-top:6px;font-size:13.5px;color:#5A4E3C;line-height:1.5;word-break:keep-all;text-align:center}
   .duo-toplink{flex:0 0 auto;margin-left:auto;padding:3px 2px;color:var(--gold-d);font-size:13.5px;font-weight:800;line-height:1.35;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
   .duo-last{margin-top:3px;font-size:14px;font-weight:700;color:#7A6E5C;line-height:1.5;text-align:center;letter-spacing:-.01em}
+
+  /* ---------- 이번 주 실천 도장판 (월~일 7칸 한 줄) ---------- */
+  .stamp-card{margin-top:11px;background:#FFFDF6;border:1.5px solid #EADFCC;border-radius:22px;padding:14px 13px 12px;box-shadow:0 8px 22px rgba(140,110,60,.08)}
+  .stamp-head{font-size:17px;font-weight:900;color:#2E2A22;line-height:1.4;letter-spacing:-.03em;text-align:center;word-break:keep-all}
+  html[lang="en"] .stamp-head{font-size:15px;letter-spacing:-.01em}
+  .stamp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:11px}
+  .stamp-cell{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+  .stamp-dow{font-size:12px;font-weight:800;color:#8C7E68;line-height:1.2;letter-spacing:0}
+  .stamp-cell.today .stamp-dow{color:#8A6106;font-weight:900}
+  .stamp-dot{display:flex;align-items:center;justify-content:center;width:100%;max-width:40px;aspect-ratio:1/1;border-radius:50%;background:#FFFDF6;border:1.5px dashed #DCCFB8;font-size:19px;line-height:1;font-style:normal}
+  .stamp-cell.today .stamp-dot{outline:2px solid rgba(201,162,93,.42);outline-offset:2px}
+  .stamp-dot.lymph{border:2px solid #3F6248;background:#EEF4EF;box-shadow:0 2px 6px rgba(63,98,72,.16)}
+  .stamp-dot.dantian{border:2px solid #9E700B;background:#FCF4E1;box-shadow:0 2px 6px rgba(158,112,11,.18)}
+  .stamp-dot.both{border:2.5px solid #B23A2B;background:#FBEEE9;box-shadow:0 2px 8px rgba(178,58,43,.20)}
+  .stamp-dot.pop{animation:stampPop .42s cubic-bezier(.2,1.3,.4,1) both}
+  @keyframes stampPop{0%{transform:scale(.5);opacity:.35}65%{transform:scale(1.09);opacity:1}100%{transform:scale(1)}}
+  .stamp-legend{margin-top:10px;font-size:12.5px;font-weight:700;color:#7A6E5C;line-height:1.5;text-align:center;letter-spacing:-.01em}
+  .stamp-sum{margin-top:3px;font-size:15.5px;font-weight:900;color:#2E2A22;line-height:1.5;text-align:center;letter-spacing:-.02em;word-break:keep-all}
+  html[lang="en"] .stamp-sum{font-size:13.5px}
+  .stamp-hint{margin-top:5px;font-size:12.5px;font-weight:600;color:#7A6E5C;line-height:1.55;text-align:center;word-break:keep-all}
   .done-time{margin-top:7px;font-size:14px;font-weight:800;color:#8E6B23;line-height:1.5;text-align:center;letter-spacing:-.01em}
   .done-time:empty{display:none}
   .pcard.solo{grid-template-columns:1fr auto}
@@ -549,7 +569,7 @@
 <link rel="stylesheet" href="/install-guide.css?v=8" />
 <script src="/install-guide.js?v=8" data-banner-mount=".app" data-i18n="1"
         data-t-card-title-ko="🌱 매일 실천하고 소중한 분과 나누기"
-        data-t-card-sub-ko="설치하지 않아도 이 화면에서 바로 시작할 수 있어요. 홈 화면에 두면 내일은 아이콘 한 번이면 됩니다."
+        data-t-card-sub-ko="설치하지 않아도 바로 시작할 수 있어요. 휴대폰 바탕화면에 저장해 두면 버튼 한 번으로 쉽게 열 수 있습니다."
         data-t-modal-title-ko="📲 홈 화면에 두고 매일 실천하기"
         data-t-btn-install-ko="📲 지금 바로 내 폰에 설치하기"
         data-t-btn-help-ko="📱 내 폰에 두고 매일 실천하기"
@@ -557,9 +577,9 @@
         data-t-copy-ok-ko="링크를 복사했어요. 카톡에 붙여넣어 보내시면 됩니다."
         data-t-copy-ok-share-ko="링크를 복사했어요. 공유 창에서 카톡을 고르시면 바로 보낼 수 있어요."
         data-t-copy-fail-ko="주소창의 주소를 길게 눌러 복사한 뒤, 소중한 분께 보내 주세요."
-        data-t-installed-ko="홈 화면에 두었어요. 내일도 아이콘 한 번으로 이 15분을 이어가세요."
+        data-t-installed-ko="휴대폰 바탕화면에 저장되었어요. 언제든 버튼 한 번으로 열어 보세요."
         data-t-card-title-en="🌱 Practice daily, share with loved ones"
-        data-t-card-sub-en="No installation needed — you can start right here. Put it on your Home Screen and tomorrow it is one tap."
+        data-t-card-sub-en="No installation needed — you can start right here. Save it to your phone's Home Screen to open it anytime with one tap."
         data-t-modal-title-en="📲 Keep this on your Home Screen"
         data-t-btn-install-en="📲 Install on my phone now"
         data-t-btn-help-en="📱 Save to phone for daily practice"
@@ -567,10 +587,10 @@
         data-t-copy-ok-en="Link copied. Paste it into KakaoTalk to send it."
         data-t-copy-ok-share-en="Link copied. Choose KakaoTalk in the share sheet to send it right away."
         data-t-copy-fail-en="Press and hold the address bar to copy the link, then send it to someone close."
-        data-t-installed-en="Saved to your Home Screen. Tomorrow, one tap keeps the fifteen minutes going."
+        data-t-installed-en="Saved to your phone's Home Screen — open it anytime with one tap."
         data-kakao-title-ko="📱 카톡에서 여셨네요 — 그대로 들으셔도 됩니다"
-        data-t-lead-ko="아래에 큰 초록 버튼이 보이면 그대로 시작하시면 됩니다. 홈 화면에 아이콘을 두고 싶으실 때만 아래 순서를 해 보세요."
-        data-t-lead-en="If you can see the big green button below, just start there. The steps below are only for putting an icon on your Home Screen." defer></script>
+        data-t-lead-ko="아래에 큰 버튼이 보이면 그대로 시작하시면 됩니다. 바탕화면에 바로가기 버튼을 두고 싶으실 때만 아래 순서를 해 보세요."
+        data-t-lead-en="If you can see the big button below, just start there. Try the steps below only if you would like a shortcut button on your Home Screen." defer></script>
 </head>
 <body>
 <div class="app">
@@ -584,7 +604,7 @@
     <h1 class="brand" id="t-brand">림프 · 선(禪) 리셋<span class="rule"></span></h1>
     <div class="brand-sub" id="t-brandsub">붓기와 피로를 비우고, 마음에 고요를 채웁니다</div>
     <div class="hook" id="hook-box">
-      <span class="hook-k" id="t-hookk">매일의 15분</span>
+      <span class="hook-k" id="t-hookk">비우고 채우는 시간</span>
       <span class="hook-t" id="t-hookt">하루 15분, 무거운 몸은 비우고 <b>단단한 마음을 채우는 시간.</b></span>
     </div>
   </header>
@@ -640,10 +660,19 @@
       </section>
     </div>
 
+    <!-- 7일 실천 도장판 — 코스를 끝까지 마칠 때마다 오늘 칸에 도장이 찍힙니다 (이 폰에만 저장) -->
+    <div class="stamp-card" id="stamp-card">
+      <div class="stamp-head" id="t-stamptitle">💮 이번 주 나의 실천 도장</div>
+      <div class="stamp-grid" id="stamp-grid" role="list" aria-label="이번 주 실천 도장"></div>
+      <div class="stamp-legend" id="t-stamplegend">🌿 림프 · 🪷 단전주선 · 💮 둘 다</div>
+      <div class="stamp-sum" id="stamp-summary"></div>
+      <div class="stamp-hint" id="stamp-hint"></div>
+    </div>
+
     <div class="ig-card ig-lymph" data-ig-card
          style="--ig-accent:#8A6106;--ig-accent-l:#B8860B;--ig-bg:#FFFDF6;--ig-line:#EADFCC;--ig-sub:#574C3C">
       <b class="ig-card-t" data-ig-k="cardTitle">🌱 매일 실천하고 소중한 분과 나누기</b>
-      <span class="ig-card-s" data-ig-k="cardSub">설치하지 않아도 이 화면에서 바로 시작할 수 있어요. 홈 화면에 두면 내일은 아이콘 한 번이면 됩니다.</span>
+      <span class="ig-card-s" data-ig-k="cardSub">설치하지 않아도 바로 시작할 수 있어요. 휴대폰 바탕화면에 저장해 두면 버튼 한 번으로 쉽게 열 수 있습니다.</span>
       <button type="button" class="ig-btn" data-ig-install>📲 홈 화면에 설치하는 방법</button>
       <button type="button" class="ig-btn ig-btn-copy" data-ig-copy>🔗 링크 복사</button>
       <p class="ig-msg" data-ig-msg></p>
@@ -697,7 +726,7 @@
 
       <div class="credit">
         <div class="cr1" id="t-credit">기획·제작 김진유 · AI 제작 지원 채근씨 (Pickle)</div>
-        <div class="cr2" id="t-ver">v6.3d</div>
+        <div class="cr2" id="t-ver">v6.3e</div>
         <div class="cr3" id="t-cc">싱잉볼 원음: דג בלי מלח (CC BY-SA 4.0)</div>
       </div>
       <div class="hint" style="text-align:center;margin:10px 4px 6px" id="t-foot">교육과 자기관리를 위한 안내이며, 진단과 치료를 대신하지 않습니다.</div>
@@ -958,7 +987,7 @@
     "t-brandsub": {ko:"붓기와 피로를 비우고, 마음에 고요를 채웁니다", en:"Clear the heaviness, and fill the mind with quiet"},
     "t-hero1":    {ko:"오늘도 몸의 강물을 맑게", en:"Let the river of the body run clear"},
     "t-hero2":    {ko:"하루 15분, 한 번이면 충분합니다.", en:"Fifteen minutes a day is enough — once."},
-    "t-hookk":    {ko:"매일의 15분", en:"FIFTEEN MINUTES A DAY"},
+    "t-hookk":    {ko:"비우고 채우는 시간", en:"TIME TO CLEAR & FILL"},
     "t-hookt":    {ko:"하루 15분, 무거운 몸은 비우고 <b>단단한 마음을 채우는 시간.</b>", en:"Fifteen minutes a day — empty the heavy body, <b>fill a steady mind.</b>"},
     "t-c1":       {ko:"림프절 순환", en:"Lymphatic clearing"},
     "t-c1t":      {ko:"15분", en:"15 min"},
@@ -974,6 +1003,8 @@
     "t-guide":    {ko:"안내 — 처음이신가요", en:"Guide — first time here"},
     "t-whyfold":  {ko:"📚 림프와 단전주선 명상 — 원리 · 효과 · 근거", en:"📚 Lymphatic Care &amp; Danjeonju Meditation — Effects &amp; Evidence"},
     "t-usefold":  {ko:"⚠️ 시작 전 꼭 지킬 3가지", en:"⚠️ Three cautions before you begin"},
+    "t-stamptitle":  {ko:"💮 이번 주 나의 실천 도장", en:"💮 This week's practice stamps"},
+    "t-stamplegend": {ko:"🌿 림프 · 🪷 단전주선 · 💮 둘 다", en:"🌿 Lymph · 🪷 Danjeonju · 💮 Both"},
     "t-formcta":  {ko:"💬 써 보신 이야기 · 궁금한 점 남기기", en:"💬 Share your experience · Ask a question"},
     "t-formcta2": {ko:"💬 써 보신 이야기 · 궁금한 점 남기기", en:"💬 Share your experience · Ask a question"},
     "t-sunfold":  {ko:"단전집중선 · 호흡", en:"Dantian focus & breathing"},
@@ -991,7 +1022,7 @@
     "t-hint":     {ko:"소리가 안 들리면 휴대폰 음량과 이어폰을 확인해 주세요. 카카오톡 안의 브라우저라면 크롬이나 삼성 인터넷으로 열어 주세요.", en:"If you hear nothing, check the phone volume and your earphones. Inside an in-app browser (KakaoTalk, etc.), open this page in Chrome or Samsung Internet."},
     "t-foot":     {ko:"교육과 자기관리를 위한 안내이며, 진단과 치료를 대신하지 않습니다.", en:"Guidance for education and self-care; it does not replace diagnosis or treatment."},
     "t-credit":   {ko:"기획·제작 김진유 · AI 제작 지원 채근씨 (Pickle)", en:"Created by Dr. Jinyou Kim · AI support by Chaegeun-ssi (Pickle)"},
-    "t-ver":      {ko:"v6.3d", en:"v6.3d"},
+    "t-ver":      {ko:"v6.3e", en:"v6.3e"},
     "t-cc":       {ko:"싱잉볼 원음: דג בלי מלח (CC BY-SA 4.0)", en:"Singing bowl original: דג בלי מלח (CC BY-SA 4.0)"},
     "t-lymphkind":{ko:"LYMPHATIC CLEARING", en:"LYMPHATIC CLEARING"},
     "t-lymph":    {ko:"림프절 순환", en:"Lymphatic clearing"},
@@ -1551,6 +1582,7 @@
     updateDanStart();
     renderCompleteSummary();
     renderLastDone();
+    renderStamps();
     if(session.active) renderPractice();
     if(!$("screen-light").classList.contains("hidden")) renderLightSummary();
     saveSettings();
@@ -4429,6 +4461,8 @@
     state.lastDone[key] = Date.now();
     saveSettings();
     renderLastDone();
+    /* 끝까지 마친 코스만 오늘 칸에 도장이 찍힙니다 (가볍게 한 부위는 찍지 않습니다) */
+    addStamp(key === "dantian" ? "dantian" : "lymph");
   }
   function renderLastDone(){
     const ko = state.lang === "ko";
@@ -4440,6 +4474,108 @@
         ? (ko ? "마지막 완료 · " + doneLabel(ts, false) : "Last done · " + doneLabel(ts, false))
         : (ko ? "아직 기록 없음" : "No record yet");
     });
+  }
+
+  /* =========================================================
+     이번 주 실천 도장판 — 월~일 7칸 · 로그인 없이 이 폰에만 저장
+     도장: 림프(🌿) · 단전주선(🪷) · 둘 다(💮)
+     ========================================================= */
+  const STAMPS_KEY = "drena_stamps_v1";
+  const stamps = {days:{}, total:0};
+  const DOW_KO = ["일","월","화","수","목","금","토"];
+  const DOW_EN = ["S","M","T","W","T","F","S"];
+
+  function stampYmd(d){
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function sameYmd(ts, key){
+    return !!ts && stampYmd(new Date(ts)) === key;
+  }
+  function loadStamps(){
+    try{
+      const s = JSON.parse(localStorage.getItem(STAMPS_KEY) || "{}");
+      if(!s || typeof s !== "object") return;
+      if(s.days && typeof s.days === "object"){
+        Object.keys(s.days).forEach(function(k){
+          const v = s.days[k];
+          if(!v || typeof v !== "object") return;
+          stamps.days[k] = {lymph: !!v.lymph, dantian: !!v.dantian};
+        });
+      }
+      const t = Number(s.total);
+      if(isFinite(t) && t > 0) stamps.total = Math.floor(t);
+    }catch(e){}
+  }
+  function saveStamps(){
+    try{ localStorage.setItem(STAMPS_KEY, JSON.stringify({days:stamps.days, total:stamps.total})); }catch(e){}
+  }
+  /* 지난 판에서 이미 오늘 끝까지 마친 기록(lastDone)이 있으면 도장 하나로 옮겨 옵니다.
+     옮긴 뒤에는 오늘 기록이 남으므로, 앱을 다시 열어도 같은 기록을 두 번 세지 않습니다. */
+  function migrateStampsToday(){
+    const key = stampYmd(new Date());
+    const rec = stamps.days[key] || {};
+    let add = 0;
+    if(!rec.lymph && sameYmd(state.lastDone.fifteen, key)){ rec.lymph = true; add++; }
+    if(!rec.dantian && sameYmd(state.lastDone.dantian, key)){ rec.dantian = true; add++; }
+    if(!add) return;
+    stamps.days[key] = rec;
+    stamps.total += add;
+    saveStamps();
+  }
+  /* 끝까지 마친 순간에 한 번 — 오늘 칸에 도장을 찍고 바로 다시 그립니다 */
+  function addStamp(mode){
+    const key = stampYmd(new Date());
+    const rec = stamps.days[key] || (stamps.days[key] = {lymph:false, dantian:false});
+    rec[mode] = true;
+    stamps.total += 1;
+    saveStamps();
+    renderStamps(true);
+  }
+  function renderStamps(pop){
+    const grid = $("stamp-grid");
+    if(!grid) return;
+    const ko = state.lang === "ko";
+    const now = new Date();
+    const key = stampYmd(now);
+    const back = (now.getDay() + 6) % 7;                 /* 이번 주 월요일까지 며칠 전 */
+    const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - back);
+    let weekDays = 0, html = "";
+    for(let i = 0; i < 7; i++){
+      const d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
+      const k = stampYmd(d);
+      const rec = stamps.days[k] || {};
+      const both = !!(rec.lymph && rec.dantian);
+      if(rec.lymph || rec.dantian) weekDays++;
+      const cls = both ? "both" : (rec.lymph ? "lymph" : (rec.dantian ? "dantian" : ""));
+      const ic  = both ? "💮" : (rec.lymph ? "🌿" : (rec.dantian ? "🪷" : ""));
+      const today = (k === key);
+      const label = ko
+        ? (DOW_KO[d.getDay()] + (both ? " · 둘 다" : rec.lymph ? " · 림프" : rec.dantian ? " · 단전주선" : " · 아직"))
+        : (DOW_EN[d.getDay()] + (both ? " · both" : rec.lymph ? " · lymph" : rec.dantian ? " · danjeonju" : " · none yet"));
+      html += '<div class="stamp-cell' + (today ? ' today' : '') + '" role="listitem" aria-label="' + label + '">' +
+                '<span class="stamp-dow">' + (ko ? DOW_KO[d.getDay()] : DOW_EN[d.getDay()]) + '</span>' +
+                '<span class="stamp-dot' + (cls ? ' ' + cls : '') + '"' + (cls ? '' : ' aria-hidden="true"') + '>' + (ic || '') + '</span>' +
+              '</div>';
+    }
+    grid.innerHTML = html;
+    const sum = $("stamp-summary");
+    if(sum) sum.textContent = ko
+      ? ("이번 주 " + weekDays + "일 실천 · 지금까지 총 " + stamps.total + "번")
+      : (weekDays + (weekDays === 1 ? " day" : " days") + " this week · " + stamps.total + " total sessions");
+    const hint = $("stamp-hint");
+    if(hint){
+      if(stamps.total > 0){ hint.textContent = ""; hint.classList.add("hidden"); }
+      else {
+        hint.classList.remove("hidden");
+        hint.textContent = ko ? "오늘 코스를 끝까지 마치면 오늘 칸에 도장이 찍힙니다." : "Finish a course today and today's square gets a stamp.";
+      }
+    }
+    if(pop){
+      const dot = grid.querySelector(".stamp-cell.today .stamp-dot");
+      if(dot && (dot.classList.contains("lymph") || dot.classList.contains("dantian") || dot.classList.contains("both"))){
+        dot.classList.remove("pop"); void dot.offsetWidth; dot.classList.add("pop");
+      }
+    }
   }
 
   function startFifteen(){ startSession(state.lang === "ko" ? buildFifteenVoice() : buildFifteen(), "fifteen", C().lymphKind, {min:18}); }
@@ -4471,6 +4607,8 @@
     if(booted) return;
     booted = true;
     loadSettings();
+    loadStamps();
+    migrateStampsToday();
 
     if("speechSynthesis" in window){
       loadVoices();
