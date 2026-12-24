@@ -3,31 +3,31 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#F5EBD9" />
+<meta name="theme-color" content="#F4F9F7" />
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64-lymph.png?v=3" />
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192-lymph.png?v=3" />
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512-lymph.png?v=3" />
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-180-lymph.png?v=3" />
-<link rel="manifest" href="/lymph/manifest.webmanifest?v=3" />
+<link rel="manifest" href="/lymph/manifest.webmanifest?v=4" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<meta name="apple-mobile-web-app-title" content="림프 · 선(禪) 리셋" />
+<meta name="apple-mobile-web-app-title" content="림프 · 단전주선 하루 15분" />
 <link rel="canonical" href="https://drena.co.kr/lymph/" />
-<title>림프 · 선(禪) 리셋 · 하루 15분</title>
-<meta name="description" content="하루 15분, 배꼽 아래 단전에 숨 고르기 · 8부위 림프절 순환 · 전신 쓰다듬기 · 단전주선 — 김진유 박사의 자기건강 웰니스 앱." />
+<title>림프 · 단전주선 하루 15분</title>
+<meta name="description" content="하루 15분 — 먼저 비우는 림프절 순환 15분 · 중심을 내리는 단전주선 5·10·20분 — 무거움 · 얕은 잠 · 처지는 기력을 위한 자기건강 웰니스 앱." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="림프 · 선(禪) 리셋 · 하루 15분" />
-<meta property="og:description" content="하루 15분 — 숨 고르기 · 8부위 림프절 순환 · 전신 쓰다듬기 · 단전주선" />
+<meta property="og:title" content="림프 · 단전주선 하루 15분" />
+<meta property="og:description" content="하루 15분 — 먼저 비우는 림프절 순환 · 중심을 내리는 단전주선" />
 <meta property="og:url" content="https://drena.co.kr/lymph/" />
 <meta property="og:image" content="https://drena.co.kr/og-lymph.jpg?v=3" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:site_name" content="김진유 · Dr ENA · 닥터 이엔에이" />
+<meta property="og:site_name" content="림프 · 단전주선 하루 15분" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="림프 · 선(禪) 리셋 · 하루 15분" />
-<meta name="twitter:description" content="하루 15분 — 숨 고르기 · 8부위 림프절 순환 · 전신 쓰다듬기 · 단전주선" />
+<meta name="twitter:title" content="림프 · 단전주선 하루 15분" />
+<meta name="twitter:description" content="하루 15분 — 먼저 비우는 림프절 순환 · 중심을 내리는 단전주선" />
 <meta name="twitter:image" content="https://drena.co.kr/og-lymph.jpg?v=3" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -564,6 +564,118 @@
   .homefold .use-body .g-item{padding:12px 0 0;border-top:1px solid var(--line);margin-top:12px}
   .homefold .use-body .g-name{font-size:15px;font-weight:800;color:var(--ink)}
   .homefold + .homefold{margin-top:9px}
+
+  /* =========================================================
+     v6.4 — 첫 화면 새 껍데기 (딥 청록 #0F4C4C · 세이지 민트 #E7F1EE · 화이트)
+     홈 화면 전용. 안쪽 화면(연습·림프 지도·완료)의 기존 색은 건드리지 않습니다.
+     ========================================================= */
+  body{background-color:#F7FAFA;background-image:linear-gradient(180deg,#E9F4F1 0px,#F7FAFA 420px)}
+
+  .v64-top{padding:8px 0 0;text-align:left;display:flex;flex-direction:column;align-items:stretch}
+  .v64-top .lang{align-self:flex-end;padding:3px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid #D5E5E1;box-shadow:none}
+  .v64-top .lang button{padding:4px 12px;font-size:12.5px;font-weight:700;color:#53706C;line-height:1.4}
+  .v64-top .lang button.on{background:#DCEBE6;color:#0F4C4C;font-weight:800}
+  .v64-titlebar{display:flex;align-items:center;gap:8px;margin-top:5px;padding:0 1px}
+  .v64-drop{flex:0 0 auto;width:34px;height:34px;color:#0F4C4C;display:block}
+  .v64-drop svg{display:block;width:100%;height:100%}
+  .v64-title{margin:0;font-size:clamp(20px,5.9vw,25px);font-weight:900;letter-spacing:-.035em;line-height:1.28;color:#0B3A3A;word-break:keep-all;white-space:nowrap}
+  html[lang="en"] .v64-title{font-size:clamp(16px,4.8vw,22px);letter-spacing:-.02em;white-space:normal}
+  .v64-sub{margin-top:7px;padding:0 1px;font-size:16.5px;font-weight:600;color:#3F5A56;line-height:1.45;letter-spacing:-.01em;word-break:keep-all}
+  html[lang="en"] .v64-sub{font-size:14px}
+
+  .v64-duo{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+  .v64-card{position:relative;overflow:hidden;border-radius:24px;padding:19px 18px 17px}
+  .v64-card.primary{background:linear-gradient(150deg,#165E5A 0%,#0F4C4C 48%,#0B3E3F 100%);color:#FFFFFF;box-shadow:0 12px 26px rgba(15,76,76,.22)}
+  .v64-card.soft{background:#E7F1EE;border:1.5px solid #B4D3CA;color:#0F4C4C;box-shadow:0 8px 20px rgba(15,76,76,.07)}
+  .v64-ripple{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .v64-inner{position:relative;z-index:1}
+  .v64-tag{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.4}
+  .v64-tag.light{background:rgba(255,255,255,.16);color:#FFFFFF;border:1px solid rgba(255,255,255,.22)}
+  .v64-tag.dark{background:#D3E6E0;color:#0F4C4C;border:1px solid #B4D3CA}
+  .v64-ctitle{margin:12px 0 0;font-size:24px;font-weight:900;letter-spacing:-.035em;line-height:1.3;word-break:keep-all;text-align:left}
+  .v64-card.primary .v64-ctitle{color:#FFFFFF}
+  .v64-card.soft .v64-ctitle{color:#0F4C4C}
+  .v64-csub{margin:6px 0 0;font-size:15.5px;font-weight:500;line-height:1.55;letter-spacing:-.01em;word-break:keep-all;text-wrap:pretty;text-align:left}
+  .v64-card.primary .v64-csub{color:rgba(255,255,255,.93)}
+  .v64-card.soft .v64-csub{color:#33534F}
+  html[lang="en"] .v64-ctitle{font-size:20px}
+  html[lang="en"] .v64-csub{font-size:13.5px}
+
+  .v64-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .v64-chips .chip{display:flex;align-items:center;justify-content:center;height:42px;padding:0 4px;border-radius:999px;border:1.5px solid #B4D3CA;background:#F6FBFA;color:#0F4C4C;font-size:16px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+  .v64-chips .chip.on{background:#0F4C4C;border-color:#0F4C4C;color:#FFFFFF;font-weight:900;box-shadow:0 4px 10px rgba(15,76,76,.22)}
+  .v64-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .v64-modes .mpill{padding:8px 4px;border-radius:999px;border:1.5px solid #B4D3CA;background:transparent;color:#2C6460;font-size:14.5px;font-weight:800;line-height:1.3;text-align:center;letter-spacing:-.01em}
+  .v64-modes .mpill.on{background:#D3E6E0;border-color:#6FA79D;color:#0F4C4C;box-shadow:inset 0 0 0 1px rgba(15,76,76,.10)}
+
+  .v64-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+  .v64-link{align-self:center;padding:9px 2px;background:none;font-size:14px;font-weight:700;line-height:1.35;letter-spacing:-.01em;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;word-break:keep-all}
+  .v64-link.light{color:#D2E9E3}
+  .v64-link.dark{color:#2C6460}
+  .v64-go{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:12px 22px;border-radius:999px;font-size:17.5px;font-weight:900;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;transition:transform .1s ease}
+  .v64-go:active{transform:scale(.975)}
+  .v64-go.white{background:#FFFFFF;color:#0F4C4C;box-shadow:0 4px 12px rgba(0,0,0,.16)}
+  .v64-go.teal{background:#0F4C4C;color:#FFFFFF;box-shadow:0 5px 14px rgba(15,76,76,.26)}
+  #screen-home .duo-last{display:none}
+
+  /* 주간 도장판 — 흰 카드 · 민트 원 · 오늘 느낌 */
+  .v64-stamp{background:#FFFFFF;border:1px solid #DDEAE6;border-radius:24px;padding:16px 14px 14px;box-shadow:0 10px 26px rgba(15,76,76,.07)}
+  .v64-stamp .stamp-head{display:flex;align-items:center;justify-content:flex-start;gap:6px;text-align:left;font-size:18.5px;font-weight:900;color:#123634;line-height:1.35;letter-spacing:-.03em}
+  .v64-stamp .stamp-pen{width:17px;height:17px;flex:0 0 auto;display:block}
+  html[lang="en"] .v64-stamp .stamp-head{font-size:15px}
+  .v64-stamp .stamp-grid{margin-top:12px;gap:4px}
+  .v64-stamp .stamp-cell{flex-direction:column-reverse;gap:6px}
+  .v64-stamp .stamp-dow{font-size:13.5px;font-weight:700;color:#6A827E;line-height:1.2}
+  .v64-stamp .stamp-cell.today .stamp-dow{color:#0F4C4C;font-weight:900}
+  .v64-stamp .stamp-dot{max-width:40px;background:#FFFFFF;border:1.6px solid #D3E2DE;font-size:18px}
+  .v64-stamp .stamp-cell.today .stamp-dot{outline:2px solid rgba(15,76,76,.22);outline-offset:2px}
+  .v64-stamp .stamp-dot.lymph{border:1.6px solid #0F4C4C;background:#CFE6DE;box-shadow:none}
+  .v64-stamp .stamp-dot.dantian{border:1.6px solid #5E9C95;background:#E3F0EC;box-shadow:none}
+  .v64-stamp .stamp-dot.both{border:2.5px solid #0F4C4C;background:#B7D9CF;box-shadow:none}
+  .v64-stamp .stamp-legend{margin-top:10px;font-size:12.5px;font-weight:600;color:#6A827E}
+  .v64-stamp .stamp-sum{margin-top:2px;font-size:15.5px;font-weight:800;color:#123634}
+  .v64-stamp .stamp-hint{font-size:12.5px;font-weight:600;color:#6A827E}
+  .feel-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;margin-top:12px;padding-top:12px;border-top:1px solid #E2EDE9}
+  .feel-lab{font-size:17px;font-weight:900;color:#123634;letter-spacing:-.03em;line-height:1.3;white-space:nowrap}
+  .feel-chips{display:flex;gap:6px;margin-left:auto}
+  .feel-chip{min-height:40px;padding:8px 13px;border-radius:999px;border:1.5px solid #CDDFDA;background:#FFFFFF;color:#35514D;font-size:15px;font-weight:800;line-height:1.25;letter-spacing:-.01em;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+  .feel-chip.on{background:#D9ECE5;border-color:#2F6F68;color:#0F4C4C;box-shadow:inset 0 0 0 1px rgba(15,76,76,.14)}
+  .feel-chip:active{transform:scale(.97)}
+
+  /* 홈 아래 접힘·버튼·크레딧 — 딥 청록 계열로 맞춤 */
+  #screen-home .ask-btn{border:1.5px solid #B4D3CA;background:#FFFFFF;color:#0F4C4C;box-shadow:0 6px 16px rgba(15,76,76,.07)}
+  #screen-home .homefold{border:1px solid #DDEAE6;border-radius:20px;box-shadow:0 6px 18px rgba(15,76,76,.05)}
+  #screen-home .homefold>summary{color:#123634;font-weight:800}
+  #screen-home .homefold>summary::after{color:#0F4C4C}
+  #screen-home .homefold .g-res .res-fold{border-color:#CFE2DD;background:#F4FAF8}
+  #screen-home .homefold .g-res .res-fold>summary{color:#0F4C4C}
+  #screen-home .homefold .g-res .res-fold>summary::after{color:#0F4C4C}
+  #screen-home #t-whybody h4{color:#0B3A3A}
+  #screen-home #t-whybody .fx{color:#2F6F68}
+  #screen-home #t-whybody .ev{color:#6A827E;border-top-color:#D5E4E0}
+  #screen-home #t-whybody .note{border-top-color:#D5E4E0}
+  #screen-home .homefold .use-body .note{border-top-color:#D5E4E0}
+  #screen-home .credit .cr1{font-size:12.5px;color:#71888A}
+  #screen-home .credit .cr2{color:#71888A}
+  #screen-home .credit .cr3{color:#71888A}
+  #screen-home .hint{color:#5F7370}
+
+  @media (max-width:374px){
+    .v64-card{padding:16px 15px 15px;border-radius:22px}
+    .v64-title{font-size:19.5px;white-space:normal}
+    .v64-ctitle{font-size:21.5px}
+    .v64-csub{font-size:14.5px}
+    .v64-go{font-size:16px;padding:11px 17px;min-height:46px}
+    .v64-link{font-size:13px}
+    .v64-drop{width:30px;height:30px}
+    .v64-sub{font-size:15px}
+    .v64-stamp{padding:14px 11px 12px}
+    .v64-stamp .stamp-head{font-size:17px}
+    .v64-stamp .stamp-dot{max-width:36px;font-size:16px}
+    .feel-lab{font-size:15.5px}
+    .feel-chip{font-size:13.5px;padding:8px 9px;min-height:38px}
+    .feel-chips{gap:4px}
+  }
 </style>
 
 <link rel="stylesheet" href="/install-guide.css?v=8" />
@@ -595,82 +707,89 @@
 <body>
 <div class="app">
 
-  <header class="top">
+  <header class="top v64-top">
     <div class="lang" role="group" aria-label="Language">
       <button id="lang-ko" onclick="setLang('ko')">한국어</button>
       <button id="lang-en" onclick="setLang('en')">English</button>
     </div>
-    <div class="eyebrow" id="t-eyebrow">하루 15분 · 매일의 회복</div>
-    <h1 class="brand" id="t-brand">림프 · 선(禪) 리셋<span class="rule"></span></h1>
-    <div class="brand-sub" id="t-brandsub">붓기와 피로를 비우고, 마음에 고요를 채웁니다</div>
-    <div class="hook" id="hook-box">
-      <span class="hook-k" id="t-hookk">비우고 채우는 시간</span>
-      <span class="hook-t" id="t-hookt">하루 15분, 무거운 몸은 비우고 <b>단단한 마음을 채우는 시간.</b></span>
+    <div class="v64-titlebar">
+      <span class="v64-drop" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M24 5.5c4.4 6 9 11.4 9 17a9 9 0 0 1-18 0c0-5.6 4.6-11 9-17z" fill="#D6EAE4" />
+          <path d="M10.5 38c4.5 2.7 9 2.7 13.5 0s9-2.7 13.5 0" stroke-opacity=".72" />
+          <path d="M15 43.2c3 1.6 6 1.6 9 0s6-1.6 9 0" stroke-opacity=".42" />
+        </svg>
+      </span>
+      <h1 class="v64-title" id="t-brand">림프 · 단전주선 하루 15분</h1>
     </div>
+    <div class="v64-sub" id="t-brandsub">무거움 · 얕은 잠 · 처지는 기력</div>
   </header>
 
   <!-- ================= HOME ================= -->
   <section id="screen-home" class="screen">
-    <div class="hero-line">
-      <picture class="hl-art">
-        <source srcset="/lymph/hero-flow.webp" type="image/webp" />
-        <img src="/lymph/hero-flow.jpg" alt="" width="32" height="32" />
-      </picture>
-      <span class="hl-tx"><b id="t-hero1">오늘도 몸의 강물을 맑게</b></span>
-    </div>
-
-    <div class="duo">
-      <section class="duo-card sage" aria-labelledby="t-c1">
-        <div class="duo-top">
-          <span class="duo-num">1</span>
-          <span class="duo-title" id="t-c1">림프절 순환</span>
-          <span class="duo-time" id="t-c1t">15분</span>
+    <div class="v64-duo">
+      <section class="v64-card primary" aria-labelledby="t-c1">
+        <svg class="v64-ripple" viewBox="0 0 360 220" preserveAspectRatio="none" fill="none" stroke="#FFFFFF" stroke-width="1.25" aria-hidden="true">
+          <g stroke-opacity=".15">
+            <path d="M252 -8 C286 20 301 45 295 78 C289 110 253 122 233 150 C215 176 221 205 239 232"/>
+            <path d="M276 -8 C311 22 325 49 319 82 C313 114 277 128 257 156 C239 182 245 210 263 236"/>
+            <path d="M300 -8 C335 24 349 53 343 86 C337 118 301 134 281 162 C263 188 269 214 287 240"/>
+            <path d="M324 -8 C359 26 373 57 367 90 C361 122 325 140 305 168 C287 194 293 218 311 244"/>
+            <path d="M348 -8 C383 28 397 61 391 94 C385 126 349 146 329 174 C311 200 317 222 335 248"/>
+          </g>
+          <g stroke-opacity=".11">
+            <path d="M-12 168 C28 158 57 171 83 189 C107 205 126 214 150 230"/>
+            <path d="M-16 148 C27 138 59 151 90 171 C114 187 134 198 157 214"/>
+            <path d="M-20 128 C25 118 62 131 97 153 C121 169 143 182 165 200"/>
+            <path d="M-24 108 C23 98 64 111 103 135 C127 151 151 166 173 186"/>
+          </g>
+        </svg>
+        <div class="v64-inner">
+          <span class="v64-tag light" id="t-step1">1단계 · 먼저 비우기</span>
+          <h2 class="v64-ctitle" id="t-c1">림프절 순환 · 15분</h2>
+          <p class="v64-csub" id="t-c1s">몸을 먼저 비워, 무거움과 처짐을 덜어냅니다</p>
+          <div class="v64-foot">
+            <button class="v64-link light" type="button" onclick="openLymph()" id="t-c1m">8부위 지도 보기 ›</button>
+            <button class="v64-go white" type="button" onclick="startFifteen()" id="t-start15">시작하기 ▶</button>
+          </div>
+          <div class="duo-last" id="c1-last"></div>
         </div>
-        <div class="duo-sub" id="t-c1s">8부위 순환 · 전신 쓰다듬기 · 얼굴·흉선</div>
-        <button class="btn btn-sage duo-go" onclick="startFifteen()" id="t-start15">15분 시작하기</button>
-        <div class="duo-peek">
-          <button class="duo-peek-fig" type="button" onclick="openLymph()" aria-label="8부위 자세 미리 보기">
-            <img src="fig/1.webp" alt="쇄골 림프절 순환 그림" width="64" height="64" loading="lazy" />
-          </button>
-          <button class="duo-peek-btn" type="button" onclick="openLymph()" id="t-c1m">🖼️ 8부위 자세 미리 보기</button>
-        </div>
-        <div class="duo-last" id="c1-last"></div>
       </section>
 
-      <section class="duo-card warm" aria-labelledby="t-c2">
-        <div class="duo-top">
-          <span class="duo-num">2</span>
-          <span class="duo-title" id="t-c2">단전주선</span>
+      <section class="v64-card soft" aria-labelledby="t-c2">
+        <div class="v64-inner">
+          <span class="v64-tag dark" id="t-step2">2단계 · 중심 내리기</span>
+          <h2 class="v64-ctitle" id="t-c2">단전주선 · 5 / 10 / 20분</h2>
+          <p class="v64-csub" id="t-c2s">중심을 배꼽 아래로 내려, 복잡한 머리를 비우고 깊게 쉽니다</p>
+          <div class="chips duo-chips v64-chips" id="min-chips"></div>
+          <div class="mode-pills v64-modes" id="dan-mode-pills">
+            <button class="mpill on" data-mode="guide" onclick="setDanMode('guide')" id="t-dm-guide">목소리 안내</button>
+            <button class="mpill" data-mode="bowl" onclick="setDanMode('bowl')" id="t-dm-bowl">싱잉볼만</button>
+          </div>
+          <div class="v64-foot">
+            <button class="v64-link dark" type="button" onclick="openPosture()" id="t-c2m">자세 보기 ›</button>
+            <button class="v64-go teal" type="button" onclick="startDantian()" id="t-c2go">시작하기 ▶</button>
+          </div>
+          <div class="duo-last" id="c2-last"></div>
         </div>
-        <div class="duo-sub" id="t-c2s">내 숨 길이 그대로, 아랫배에 마음을 두기</div>
-        <div class="chips duo-chips" id="min-chips"></div>
-        <div class="mode-pills" id="dan-mode-pills">
-          <button class="mpill on" data-mode="guide" onclick="setDanMode('guide')" id="t-dm-guide">김진유 목소리</button>
-          <button class="mpill" data-mode="bowl" onclick="setDanMode('bowl')" id="t-dm-bowl">싱잉볼만</button>
-        </div>
-        <div class="duo-hint" id="t-c2h">선은 어렵지 않습니다. 숨을 고르게 하고 마음을 아랫배에 두는 것 — 오늘 마음에 맞는 쪽으로 고르세요.</div>
-        <button class="btn btn-warm duo-go" onclick="startDantian()" id="t-c2go">바로 시작하기</button>
-        <div class="duo-peek">
-          <button class="duo-peek-fig" type="button" onclick="openPosture()" aria-label="단전 자세 미리 보기">
-            <img src="fig/14.webp" alt="황금빛 하단전 그림" width="64" height="64" loading="lazy" />
-          </button>
-          <button class="duo-peek-btn" type="button" onclick="openPosture()" id="t-c2m">🖼️ 단전 자세 미리 보기</button>
-        </div>
-        <div class="duo-last" id="c2-last"></div>
       </section>
     </div>
 
     <!-- 7일 실천 도장판 — 코스를 끝까지 마칠 때마다 오늘 칸에 도장이 찍힙니다 (이 폰에만 저장) -->
-    <div class="stamp-card" id="stamp-card">
-      <div class="stamp-head" id="t-stamptitle">💮 이번 주 나의 실천 도장</div>
+    <div class="stamp-card v64-stamp" id="stamp-card">
+      <div class="stamp-head" id="stamp-title"></div>
       <div class="stamp-grid" id="stamp-grid" role="list" aria-label="이번 주 실천 도장"></div>
       <div class="stamp-legend" id="t-stamplegend">🌿 림프 · 🪷 단전주선 · 💮 둘 다</div>
       <div class="stamp-sum" id="stamp-summary"></div>
       <div class="stamp-hint" id="stamp-hint"></div>
+      <div class="feel-row" id="feel-row">
+        <span class="feel-lab" id="t-feellab">오늘 느낌</span>
+        <div class="feel-chips" id="feel-chips" role="group" aria-label="오늘 느낌"></div>
+      </div>
     </div>
 
     <div class="ig-card ig-lymph" data-ig-card
-         style="--ig-accent:#8A6106;--ig-accent-l:#B8860B;--ig-bg:#FFFDF6;--ig-line:#EADFCC;--ig-sub:#574C3C">
+         style="--ig-accent:#0F4C4C;--ig-accent-l:#2F6F68;--ig-bg:#F4FAF8;--ig-line:#CFE2DD;--ig-sub:#3D5854">
       <b class="ig-card-t" data-ig-k="cardTitle">🌱 매일 실천하고 소중한 분과 나누기</b>
       <span class="ig-card-s" data-ig-k="cardSub">설치하지 않아도 바로 시작할 수 있어요. 휴대폰 바탕화면에 저장해 두면 버튼 한 번으로 쉽게 열 수 있습니다.</span>
       <button type="button" class="ig-btn" data-ig-install>📲 홈 화면에 설치하는 방법</button>
@@ -725,8 +844,8 @@
     <a class="ask-btn" href="https://docs.google.com/forms/d/e/1FAIpQLScMT6j-y01whnHslk8pQ8Jok2NFEuqcijndR4x7O4S7zsElsg/viewform" target="_blank" rel="noopener" id="t-formcta">💬 써 보신 이야기 · 궁금한 점 남기기</a>
 
       <div class="credit">
-        <div class="cr1" id="t-credit">기획·제작 김진유 · AI 제작 지원 채근씨 (Pickle)</div>
-        <div class="cr2" id="t-ver">v6.3e</div>
+        <div class="cr1" id="t-credit">AI 제작 지원 채근씨 (Pickle)</div>
+        <div class="cr2" id="t-ver">v6.4</div>
         <div class="cr3" id="t-cc">싱잉볼 원음: דג בלי מלח (CC BY-SA 4.0)</div>
       </div>
       <div class="hint" style="text-align:center;margin:10px 4px 6px" id="t-foot">교육과 자기관리를 위한 안내이며, 진단과 치료를 대신하지 않습니다.</div>
@@ -983,21 +1102,23 @@
      ========================================================= */
   const UI = {
     "t-eyebrow":  {ko:"하루 15분 · 매일의 회복", en:"15 MINUTES A DAY"},
-    "t-brand":    {ko:"림프 · 선(禪) 리셋", en:"Lymph · Seon Reset"},
-    "t-brandsub": {ko:"붓기와 피로를 비우고, 마음에 고요를 채웁니다", en:"Clear the heaviness, and fill the mind with quiet"},
+    "t-brand":    {ko:"림프 · 단전주선 하루 15분", en:"Lymph · Danjeonju — 15 Minutes a Day"},
+    "t-brandsub": {ko:"무거움 · 얕은 잠 · 처지는 기력", en:"Heaviness · Shallow sleep · Flagging energy"},
     "t-hero1":    {ko:"오늘도 몸의 강물을 맑게", en:"Let the river of the body run clear"},
     "t-hero2":    {ko:"하루 15분, 한 번이면 충분합니다.", en:"Fifteen minutes a day is enough — once."},
     "t-hookk":    {ko:"비우고 채우는 시간", en:"TIME TO CLEAR & FILL"},
     "t-hookt":    {ko:"하루 15분, 무거운 몸은 비우고 <b>단단한 마음을 채우는 시간.</b>", en:"Fifteen minutes a day — empty the heavy body, <b>fill a steady mind.</b>"},
-    "t-c1":       {ko:"림프절 순환", en:"Lymphatic clearing"},
+    "t-step1":    {ko:"1단계 · 먼저 비우기", en:"Step 1 · Empty first"},
+    "t-step2":    {ko:"2단계 · 중심 내리기", en:"Step 2 · Settle the centre"},
+    "t-c1":       {ko:"림프절 순환 · 15분", en:"Lymphatic clearing · 15 min"},
     "t-c1t":      {ko:"15분", en:"15 min"},
-    "t-c1s":      {ko:"8부위 순환 · 전신 쓰다듬기 · 얼굴·흉선", en:"eight sites · full sweep · face and thymus"},
-    "t-c2":       {ko:"단전주선", en:"Danjeonju Meditation"},
+    "t-c1s":      {ko:"몸을 먼저 비워, 무거움과 처짐을 덜어냅니다", en:"Empty the body first — ease the heaviness and sag."},
+    "t-c2":       {ko:"단전주선 · 5 / 10 / 20분", en:"Danjeonju · 5 / 10 / 20 min"},
     "t-c2t":      {ko:"5 · 10 · 20분", en:"5 · 10 · 20 min"},
-    "t-c2go":     {ko:"바로 시작하기", en:"Begin now"},
-    "t-c2s":      {ko:"내 숨 길이 그대로, 아랫배에 마음을 두기", en:"your own breath as it is, the mind resting in the lower belly"},
-    "t-c2m":      {ko:"🖼️ 단전 자세 미리 보기", en:"🖼️ Preview the dantian posture"},
-    "t-dm-guide": {ko:"김진유 목소리", en:"Dr Kim"},
+    "t-c2go":     {ko:"시작하기 ▶", en:"Start ▶"},
+    "t-c2s":      {ko:"중심을 배꼽 아래로 내려, 복잡한 머리를 비우고 깊게 쉽니다", en:"Bring the centre below the navel — clear the busy mind and rest deeply."},
+    "t-c2m":      {ko:"자세 보기 ›", en:"Posture ›"},
+    "t-dm-guide": {ko:"목소리 안내", en:"Voice guide"},
     "t-dm-bowl":  {ko:"싱잉볼만", en:"Bowl only"},
     "t-c2h":      {ko:"선은 어렵지 않습니다. 숨을 고르게 하고 마음을 아랫배에 두는 것 — 오늘 마음에 맞는 쪽으로 고르세요.", en:"Seon is not difficult: even the breath and set the mind below the navel — choose what today's mind asks for."},
     "t-guide":    {ko:"안내 — 처음이신가요", en:"Guide — first time here"},
@@ -1021,8 +1142,8 @@
     "t-beathint": {ko:"스무 번을 세기 어려울 때 아주 여린 물방울 소리로 박자를 알려 드립니다. 목소리 안내 중에는 울리지 않습니다.", en:"A very soft water-drop tone marks each of the twenty strokes when counting is hard. It stays quiet while the voice is speaking."},
     "t-hint":     {ko:"소리가 안 들리면 휴대폰 음량과 이어폰을 확인해 주세요. 카카오톡 안의 브라우저라면 크롬이나 삼성 인터넷으로 열어 주세요.", en:"If you hear nothing, check the phone volume and your earphones. Inside an in-app browser (KakaoTalk, etc.), open this page in Chrome or Samsung Internet."},
     "t-foot":     {ko:"교육과 자기관리를 위한 안내이며, 진단과 치료를 대신하지 않습니다.", en:"Guidance for education and self-care; it does not replace diagnosis or treatment."},
-    "t-credit":   {ko:"기획·제작 김진유 · AI 제작 지원 채근씨 (Pickle)", en:"Created by Dr. Jinyou Kim · AI support by Chaegeun-ssi (Pickle)"},
-    "t-ver":      {ko:"v6.3e", en:"v6.3e"},
+    "t-credit":   {ko:"AI 제작 지원 채근씨 (Pickle)", en:"AI support by Chaegeun-ssi (Pickle)"},
+    "t-ver":      {ko:"v6.4", en:"v6.4"},
     "t-cc":       {ko:"싱잉볼 원음: דג בלי מלח (CC BY-SA 4.0)", en:"Singing bowl original: דג בלי מלח (CC BY-SA 4.0)"},
     "t-lymphkind":{ko:"LYMPHATIC CLEARING", en:"LYMPHATIC CLEARING"},
     "t-lymph":    {ko:"림프절 순환", en:"Lymphatic clearing"},
@@ -1064,10 +1185,10 @@
     "t-b1skip":   {ko:"건너뛰기", en:"Skip"},
     "t-b1lab":    {ko:"1분 호흡 — 내쉰 숨 (단전)", en:"One-minute breath — out-breaths (dantian)"},
     "t-effect":   {ko:"막힌 8곳의 림프길을 열어, 붓기·만성 염증·피로의 길을 비웁니다.", en:"Open the eight blocked lymphatic paths — the way out for swelling, chronic inflammation and fatigue."},
-    "t-c1m":      {ko:"🖼️ 8부위 자세 미리 보기", en:"🖼️ Preview the 8 sites"},
-    "t-start15":  {ko:"15분 시작하기", en:"Start the 15 minutes"},
+    "t-c1m":      {ko:"8부위 지도 보기 ›", en:"8-site map ›"},
+    "t-start15":  {ko:"시작하기 ▶", en:"Start ▶"},
     "t-starthint":{ko:"한 번 누르면 시작부터 여덟 부위 · 전신 쓰다듬기 · 얼굴·흉선 · 마무리까지 15분이 이어집니다.", en:"One tap carries you from the opening through the full sweep, the warmth and the closing — 15 minutes."},
-    "t-whybody":  {ko:"<h4>① 림프절 순환 — 비우는 기능과 효과</h4><div class='fx'>기능과 효과</div><ol class='fxo'><li><b>막힌 붓기·노폐물 길 열기</b> — 쇄골·귀밑·목 중심을 먼저 열어 팔·다리의 정체된 체액이 중심 혈관으로 빠져나가게 합니다.</li><li><b>피로와 만성 염증 찌꺼기 비우기</b> — 가벼운 피부 쓸기와 호흡이 림프관 펌프를 깨워 몸의 무거움을 덜어 줍니다.</li><li><b>굳고 뻣뻣한 몸 풀기</b> — 아기 피부 다루듯 가벼운 손길만으로도 관절과 근막 주변 순환이 편안해집니다.</li></ol><div class='ev'>뒷받침 연구 근거</div><ul class='evl'><li><b>독일 S2k 가이드라인(AWMF 058-001)</b> — 중심 먼저 여는 순서(Anlymphen)와 스스로 하는 자가관리 원칙.</li><li><b>Shinaoka A, Kimata Y. Sci Rep. 2025;15:14323</b> — 움직임 뒤 사람 흉관 최대 직경 확장(2.69 → 3.41 mm).</li><li><b>MD Anderson(2025) · Princess Margaret(UHN)</b> — 매일 10~20분, 깊은 근육이 아닌 피부를 늘리는 가벼운 압력.</li><li><b>Aydın S, et al. J Clin Med. 2026;15(18):7109</b> — 호흡 10분 워밍업 + 자가 운동 12주 RCT(순응도 91.7%, 이상반응 0).</li></ul><h4>② 선(禪) · 단전주선 명상 — 채우는 기능과 효과</h4><div class='fx'>기능과 효과</div><ol class='fxo'><li><b>긴장·잡념을 내려 회복 스위치 켜기</b> — 마음을 배꼽 아래 단전에 모으면 교감신경 과잉이 가라앉고 부교감 회복이 작동합니다.</li><li><b>호흡을 고르게 하고 혈압·심박 안정</b> — 억지로 숨을 늘리지 않아도 내 숨 길이 그대로 두면 심신 긴장이 풀립니다.</li><li><b>깊은 잠과 하루를 버티는 마음의 중심</b> — 흩어지던 집중력이 아랫배로 모이며 몸과 마음이 함께 단단해집니다.</li></ol><div class='ev'>뒷받침 연구 근거</div><ul class='evl'><li><b>인도 AIIMS Rishikesh RCT (PMC12343537, 2025)</b> — 60~75세 시니어 105명, 앱 안내 호흡·명상 24주 후 수축기 혈압 −4.7 mmHg 및 수면의 질 유의 개선.</li><li><b>Laborde S, et al. Neurosci Biobehav Rev. 2022;138:104711</b>(223편 메타분석) &amp; <b>Barbry A, et al.(2025)</b> — 느린 호흡과 짧은 명상의 미주신경(HRV) 회복 효과.</li><li><b>Li T, et al. Complement Ther Med. 2025;103184</b>(175명 RCT) &amp; <b>김성장(2013)</b>·<b>임전옥(2024)</b> — 단전(관원 CV4) 자극과 단전주선 수련의 피로 완화·자율신경 균형·집중력 향상.</li></ul><h4>③ 시니어 · 암 · 만성 회복 — 미병(未病)에서 지키는 힘</h4><div class='fx'>기능과 효과</div><p class='fxp'>병은 아니지만 저녁이면 붓고 아침엔 뻣뻣한 미병 단계와 회복기에서, 약이나 무리한 운동 대신 매일 스스로 몸과 마음의 예비력을 지킵니다.</p><div class='ev'>뒷받침 연구 근거</div><ul class='evl'><li><b>ASCO-SIO 2024 암 관련 피로 지침</b> — 마음챙김·기공 강한 권고, 지압 중등도 근거.</li><li><b>한국한의학연구원(KIOM) 미병 조사</b> — 병은 아니지만 일상이 불편한 상태 약 45%.</li><li><b>호주 65세 이상 24시간 운동지침</b> — 근력 주 2일, 균형·이동성 같은 기능 운동 주 3일.</li></ul><div class='note'>위 연구들은 대부분 <b>수술 후 림프부종이 있는 환자</b>를 대상으로 한 것이며, 이 앱의 동작을 그대로 했을 때 같은 결과가 난다는 뜻은 아닙니다. 효과 크기와 근거의 확실성은 연구마다 다릅니다. 이 앱은 교육과 자기관리를 위한 안내이며 진단과 치료를 대신하지 않습니다. 부종이 갑자기 심해지거나 림프절 전이가 의심되면 반드시 의료진과 상의하세요.</div>", en:"<h4>1. Lymphatic clearing — the emptying function and its effects</h4><div class='fx'>What it does</div><ol class='fxo'><li><b>Opening the way for trapped swelling and waste</b> — opening the collarbone, under the ear and the neck first lets stagnant fluid in the arms and legs drain into the central vessels.</li><li><b>Clearing the debris of fatigue and chronic inflammation</b> — light skin sweeping and breathing wake the lymphatic pump and take the heaviness out of the body.</li><li><b>Loosening a stiff, set body</b> — a touch as light as handling a baby's skin is enough to make the joints and surrounding fascia feel at ease.</li></ol><div class='ev'>Supporting evidence</div><ul class='evl'><li><b>German S2k guideline (AWMF 058-001)</b> — the centre-first order (Anlymphen) and the principle of self-management.</li><li><b>Shinaoka A, Kimata Y. Sci Rep. 2025;15:14323</b> — the widest diameter of the human thoracic duct expands after movement (2.69 → 3.41 mm).</li><li><b>MD Anderson (2025) · Princess Margaret (UHN)</b> — ten to twenty minutes daily, pressure light enough to stretch the skin, not deep muscle work.</li><li><b>Aydın S, et al. J Clin Med. 2026;15(18):7109</b> — a 12-week RCT of a ten-minute breathing warm-up plus self-exercise (91.7% adherence, no adverse events).</li></ul><h4>2. Seon (禪) · danjeonju meditation — the filling function and its effects</h4><div class='fx'>What it does</div><ol class='fxo'><li><b>Lowering tension and scattered thought to switch recovery on</b> — gathering the mind below the navel settles an over-aroused sympathetic nerve and lets parasympathetic recovery work.</li><li><b>Evening the breath, steadying blood pressure and pulse</b> — you need not lengthen the breath; leaving your own breath as it is releases the tension of body and mind.</li><li><b>Deeper sleep, and a centre to lean on through the day</b> — scattered attention gathers in the lower belly, and body and mind firm up together.</li></ol><div class='ev'>Supporting evidence</div><ul class='evl'><li><b>AIIMS Rishikesh RCT (PMC12343537, 2025)</b> — 105 seniors aged 60–75; after 24 weeks of app-guided breathing and meditation, systolic blood pressure fell 4.7 mmHg and sleep quality improved significantly.</li><li><b>Laborde S, et al. Neurosci Biobehav Rev. 2022;138:104711</b> (223-study meta-analysis) &amp; <b>Barbry A, et al. (2025)</b> — slow breathing and brief meditation restore vagal tone (HRV).</li><li><b>Li T, et al. Complement Ther Med. 2025;103184</b> (175-patient RCT) &amp; <b>Kim SJ (2013)</b> · <b>Lim J (2024)</b> — stimulating CV4 (below the navel) and dantian practice ease fatigue, balance the autonomic nervous system and sharpen focus.</li></ul><h4>3. Seniors, cancer and chronic recovery — holding the line at mibyeong (未病)</h4><div class='fx'>What it does</div><p class='fxp'>At the not-yet-ill stage — swollen by evening, stiff in the morning — and through recovery, instead of another pill or a punishing workout, you keep your own reserve of body and mind going every day.</p><div class='ev'>Supporting evidence</div><ul class='evl'><li><b>ASCO-SIO 2024 guideline on cancer-related fatigue</b> — strong recommendation for mindfulness and qigong, moderate evidence for acupressure.</li><li><b>Korea Institute of Oriental Medicine (KIOM) mibyeong surveys</b> — about 45% report being not ill yet uncomfortable in daily life.</li><li><b>Australian 24-Hour Movement Guidelines (65+)</b> — strength work on two days, functional work such as balance and mobility on three days a week.</li></ul><div class='note'>Most of these studies were in <b>patients with lymphedema after surgery</b> and do not mean the movements in this app would give the same results. Effect sizes and certainty differ from study to study. This app is guidance for education and self-care; it does not replace diagnosis or treatment. If swelling suddenly worsens or spread is suspected, please see your doctor.</div>"},
+    "t-whybody":  {ko:"<h4>① 림프절 순환 — 비우는 기능과 효과</h4><div class='fx'>기능과 효과</div><ol class='fxo'><li><b>막힌 붓기·노폐물 길 열기</b> — 쇄골·귀밑·목 중심을 먼저 열어 팔·다리의 정체된 체액이 중심 혈관으로 빠져나가게 합니다.</li><li><b>피로와 만성 염증 찌꺼기 비우기</b> — 가벼운 피부 쓸기와 호흡이 림프관 펌프를 깨워 몸의 무거움을 덜어 줍니다.</li><li><b>굳고 뻣뻣한 몸 풀기</b> — 아기 피부 다루듯 가벼운 손길만으로도 관절과 근막 주변 순환이 편안해집니다.</li></ol><div class='ev'>뒷받침 연구 근거</div><ul class='evl'><li><b>독일 S2k 가이드라인(AWMF 058-001)</b> — 중심 먼저 여는 순서(Anlymphen)와 스스로 하는 자가관리 원칙.</li><li><b>Shinaoka A, Kimata Y. Sci Rep. 2025;15:14323</b> — 움직임 뒤 사람 흉관 최대 직경 확장(2.69 → 3.41 mm).</li><li><b>MD Anderson(2025) · Princess Margaret(UHN)</b> — 매일 10~20분, 깊은 근육이 아닌 피부를 늘리는 가벼운 압력.</li><li><b>Aydın S, et al. J Clin Med. 2026;15(18):7109</b> — 호흡 10분 워밍업 + 자가 운동 12주 RCT(순응도 91.7%, 이상반응 0).</li></ul><h4>② 선(禪) · 단전주선 명상 — 채우는 기능과 효과</h4><div class='fx'>기능과 효과</div><ol class='fxo'><li><b>긴장·잡념을 내려 회복 스위치 켜기</b> — 마음을 배꼽 아래 단전에 모으면 교감신경 과잉이 가라앉고 부교감 회복이 작동합니다.</li><li><b>호흡을 고르게 하고 혈압·심박 안정</b> — 억지로 숨을 늘리지 않아도 내 숨 길이 그대로 두면 심신 긴장이 풀립니다.</li><li><b>깊은 잠과 하루를 버티는 마음의 중심</b> — 흩어지던 집중력이 아랫배로 모이며 몸과 마음이 함께 단단해집니다.</li></ol><div class='ev'>뒷받침 연구 근거 — 단전주선 자체의 대규모 RCT는 아직 제한적</div><ul class='evl'><li><b>인도 AIIMS Rishikesh RCT (PMC12343537, 2025)</b> — 60~75세 시니어 105명, 앱 안내 호흡·명상 24주 후 수축기 혈압 −4.7 mmHg 및 수면의 질 유의 개선.</li><li><b>Laborde S, et al. Neurosci Biobehav Rev. 2022;138:104711</b>(223편 메타분석) &amp; <b>Barbry A, et al.(2025)</b> — 느린 호흡과 짧은 명상의 미주신경(HRV) 회복 효과.</li><li><b>Li T, et al. Complement Ther Med. 2025;103184</b>(175명 RCT) &amp; <b>김성장(2013)</b>·<b>임전옥(2024)</b> — 단전(관원 CV4) 자극과 단전주선 수련의 피로 완화·자율신경 균형·집중력 향상.</li></ul><h4>③ 시니어 · 암 · 만성 회복 — 미병(未病)에서 지키는 힘</h4><div class='fx'>기능과 효과</div><p class='fxp'>병은 아니지만 저녁이면 붓고 아침엔 뻣뻣한 미병 단계와 회복기에서, 약이나 무리한 운동 대신 매일 스스로 몸과 마음의 예비력을 지킵니다.</p><div class='ev'>뒷받침 연구 근거</div><ul class='evl'><li><b>ASCO-SIO 2024 암 관련 피로 지침</b> — 마음챙김·기공 강한 권고, 지압 중등도 근거.</li><li><b>한국한의학연구원(KIOM) 미병 조사</b> — 병은 아니지만 일상이 불편한 상태 약 45%.</li><li><b>호주 65세 이상 24시간 운동지침</b> — 근력 주 2일, 균형·이동성 같은 기능 운동 주 3일.</li></ul><div class='note'><b>단전주선 자체의 대규모 무작위 대조시험(RCT)은 아직 제한적입니다.</b> 2단계는 림프 순환·복부 호흡·부교감신경 이완에 대한 연구 근거를 바탕으로 구성했습니다. 위 연구들은 대부분 <b>수술 후 림프부종이 있는 환자</b>를 대상으로 한 것이며, 이 앱의 동작을 그대로 했을 때 같은 결과가 난다는 뜻은 아닙니다. 효과 크기와 근거의 확실성은 연구마다 다릅니다. 이 앱은 교육과 자기관리를 위한 안내이며 진단과 치료를 대신하지 않습니다. 부종이 갑자기 심해지거나 림프절 전이가 의심되면 반드시 의료진과 상의하세요.</div>", en:"<h4>1. Lymphatic clearing — the emptying function and its effects</h4><div class='fx'>What it does</div><ol class='fxo'><li><b>Opening the way for trapped swelling and waste</b> — opening the collarbone, under the ear and the neck first lets stagnant fluid in the arms and legs drain into the central vessels.</li><li><b>Clearing the debris of fatigue and chronic inflammation</b> — light skin sweeping and breathing wake the lymphatic pump and take the heaviness out of the body.</li><li><b>Loosening a stiff, set body</b> — a touch as light as handling a baby's skin is enough to make the joints and surrounding fascia feel at ease.</li></ol><div class='ev'>Supporting evidence</div><ul class='evl'><li><b>German S2k guideline (AWMF 058-001)</b> — the centre-first order (Anlymphen) and the principle of self-management.</li><li><b>Shinaoka A, Kimata Y. Sci Rep. 2025;15:14323</b> — the widest diameter of the human thoracic duct expands after movement (2.69 → 3.41 mm).</li><li><b>MD Anderson (2025) · Princess Margaret (UHN)</b> — ten to twenty minutes daily, pressure light enough to stretch the skin, not deep muscle work.</li><li><b>Aydın S, et al. J Clin Med. 2026;15(18):7109</b> — a 12-week RCT of a ten-minute breathing warm-up plus self-exercise (91.7% adherence, no adverse events).</li></ul><h4>2. Seon (禪) · danjeonju meditation — the filling function and its effects</h4><div class='fx'>What it does</div><ol class='fxo'><li><b>Lowering tension and scattered thought to switch recovery on</b> — gathering the mind below the navel settles an over-aroused sympathetic nerve and lets parasympathetic recovery work.</li><li><b>Evening the breath, steadying blood pressure and pulse</b> — you need not lengthen the breath; leaving your own breath as it is releases the tension of body and mind.</li><li><b>Deeper sleep, and a centre to lean on through the day</b> — scattered attention gathers in the lower belly, and body and mind firm up together.</li></ol><div class='ev'>Supporting evidence — large-scale RCTs of danjeonju itself are still limited</div><ul class='evl'><li><b>AIIMS Rishikesh RCT (PMC12343537, 2025)</b> — 105 seniors aged 60–75; after 24 weeks of app-guided breathing and meditation, systolic blood pressure fell 4.7 mmHg and sleep quality improved significantly.</li><li><b>Laborde S, et al. Neurosci Biobehav Rev. 2022;138:104711</b> (223-study meta-analysis) &amp; <b>Barbry A, et al. (2025)</b> — slow breathing and brief meditation restore vagal tone (HRV).</li><li><b>Li T, et al. Complement Ther Med. 2025;103184</b> (175-patient RCT) &amp; <b>Kim SJ (2013)</b> · <b>Lim J (2024)</b> — stimulating CV4 (below the navel) and dantian practice ease fatigue, balance the autonomic nervous system and sharpen focus.</li></ul><h4>3. Seniors, cancer and chronic recovery — holding the line at mibyeong (未病)</h4><div class='fx'>What it does</div><p class='fxp'>At the not-yet-ill stage — swollen by evening, stiff in the morning — and through recovery, instead of another pill or a punishing workout, you keep your own reserve of body and mind going every day.</p><div class='ev'>Supporting evidence</div><ul class='evl'><li><b>ASCO-SIO 2024 guideline on cancer-related fatigue</b> — strong recommendation for mindfulness and qigong, moderate evidence for acupressure.</li><li><b>Korea Institute of Oriental Medicine (KIOM) mibyeong surveys</b> — about 45% report being not ill yet uncomfortable in daily life.</li><li><b>Australian 24-Hour Movement Guidelines (65+)</b> — strength work on two days, functional work such as balance and mobility on three days a week.</li></ul><div class='note'><b>Large-scale randomised controlled trials (RCTs) of danjeonju itself are still limited.</b> Part 2 draws on research into lymphatic circulation, abdominal breathing and parasympathetic relaxation. Most of these studies were in <b>patients with lymphedema after surgery</b> and do not mean the movements in this app would give the same results. Effect sizes and certainty differ from study to study. This app is guidance for education and self-care; it does not replace diagnosis or treatment. If swelling suddenly worsens or spread is suspected, please see your doctor.</div>"},
     "t-usebody":  {ko:"<ul><li><b>① 세게 누르지 않기</b> — 아기 피부 다루듯 가볍게. 수술한 쪽 겨드랑이와 목 앞(기도)은 누르지 말고 따뜻한 손바닥으로 덮기만 합니다.</li><li><b>② 식후엔 배 누르지 않기</b> — 식사 직후에는 복부를 누르지 말고, 손바닥을 아랫배에 가만히 얹어 온기만 전합니다.</li><li><b>③ 불편하면 멈추기</b> — 통증이 생기거나 부종이 갑자기 심해지면 즉시 멈추고 의료진과 상의하세요. 임신 중이거나 치료 중일 때도 미리 상의해 주세요.</li></ul><div class='note'>이 앱은 교육과 자기관리를 위한 안내이며 진단과 치료를 대신하지 않습니다.</div>", en:"<ul><li><b>1. Never press hard</b> — as lightly as handling a baby's skin. Do not press the armpit on the operated side or the front of the neck (windpipe); cover them with a warm palm instead.</li><li><b>2. No belly pressure after eating</b> — right after a meal, do not press the abdomen; rest your palm quietly on the lower belly and let only the warmth pass.</li><li><b>3. Stop if anything feels wrong</b> — if pain appears or swelling suddenly worsens, stop at once and speak with your doctor. If you are pregnant or under treatment, ask your doctor first as well.</li></ul><div class='note'>This app is guidance for education and self-care; it does not replace diagnosis or treatment.</div>"},
   };
 
@@ -1216,9 +1337,9 @@
         {n:"1 · 숨 고르기 (아랫배·단전)", t:"시작하면 먼저 아랫배 단전에 마음을 모으고, 편안하게 몸과 마음을 이완하며 숨을 고릅니다. 두 손바닥을 비벼 따뜻해진 온기로 여덟 곳의 림프절을 스무 번 이상 부드럽게 순환합니다. 서서, 앉아서, 누워서 어느 자세든 좋습니다."},
         {n:"2 · 림프절 순환, 여덟 부위", t:"1 쇄골 — 한쪽씩. 오른손 검지·중지로 왼쪽 쇄골 위 우묵한 곳을 목 중앙 쪽으로 모으고, 쇄골 아래는 바깥에서 안쪽으로. 이어 왼손으로 오른쪽.\n\n2 귀밑 — 양손 끝으로 귀 밑과 턱 아래에서 목선 따라 아래로.\n\n3 목 옆선 — 한쪽씩. 왼손바닥으로 왼쪽 귀 밑에서 목 옆선을 따라 쇄골까지, 이어 오른손바닥으로 오른쪽 목 옆선과 쇄골까지.\n\n4 겨드랑이 — 한쪽씩. 왼팔을 머리 위에 얹고 오른손으로 바깥에서 가슴 중앙으로, 톡톡. 수술·림프절 치료를 받으신 분은 두드리지 말고 덮기만.\n\n5 팔꿈치 — 왼팔을 심장 높이로 들고 손등에서 팔꿈치·어깨를 지나 쇄골로.\n\n6 복부 — 두 손 겹쳐, 따뜻한 두 손의 온기로, 시계 방향.\n\n7 서혜부 — 양손 동시에, 바깥에서 안쪽 중심으로 쓸거나 손날로 톡톡. 엉덩이·허리도 가볍게.\n\n8 오금 — 앉거나 서 있으면 상체를 살짝 숙여 손바닥으로 오금을 감싸고, 누워 있으면 한 발씩 가볍게 들어 올려 오금에서 엉덩이·사타구니 쪽으로 쓸어 올리기. 이어 발목 펌프로 발끝을 몸쪽으로 당겼다 밀어 내기를 10초, 발목을 안팎으로 돌리고 다리를 툭툭 털어 정리.\n\n부위마다 스무 번 이상, 내 몸이 편안한 만큼. 언제나 말단에서 중심으로. 겨드랑이를 먼저 열어 두고 팔꿈치·팔을 쓸어 올리는 순서입니다."},
         {n:"3 · 전신 쓰다듬기 · 얼굴과 흉선", t:"여덟 곳의 문이 모두 열리면, 머리끝과 귀밑에서 목과 가슴, 배, 다리 끝까지 위에서 아래로 크게 쓰다듬어 온몸의 흐름을 하나로 잇습니다. 이어 손끝을 가볍게 세워 이마와 눈 주변, 입 주변과 턱선을 톡톡 두드려 얼굴을 깨우고, 가슴 중앙 흉선을 톡톡 두드린 뒤 두 손을 아랫배 단전에 포개고 긴 숨을 내쉽니다. 동작이 끝나면 몸이 하나로 가벼워지는 느낌을 잠시 느껴 봅니다."},
-        {n:"4 · 단전주선 (5·10·20분)", t:"홈의 「단전주선」 카드에서 5·10·20분을 고르고 「김진유 목소리」·「싱잉볼만」 중 하나를 고른 뒤 「바로 시작하기」를 누르면, 깊은 싱잉볼 한 타와 함께 자세 안내를 거치지 않고 곧장 시작합니다. 자리가 궁금하시면 카드의 「단전 자세 보기」로 상·중·하단전과 앉는 법을 먼저 살펴보실 수 있습니다.\n\n등받이 없이 앉거나 바닥에 평좌해 허리를 세우고, 두 손은 엄지와 검지를 가볍게 맞대어 허벅지 위에 올리거나 아랫배 아래에 포개어 둡니다. 눈은 감거나 반쯤 내리뜨고, 어깨와 배의 힘을 뺍니다.\n\n흐름은 13번 시작(자세와 입정)으로 몸과 마음을 가라앉힌 뒤 고요히 머무는 시간을 지나 17번 마무리로 닫힙니다. 20분은 시작 직후 14번 전주(상·중·하단전)가, 10분은 5분 무렵 15번 간주가, 20분은 8분 무렵 15번 간주와 14분 무렵 16번 종주(황금 같은 집중선)가 한 번씩 들어갑니다.\n\n「김진유 목소리」는 시작하자마자 깊은 종 한 타가 울려 시작을 알리고, 이어 13번 입정 안내가 시작됩니다. 중간 타종 없이 17번 마무리 말이 끝난 뒤 깊은 종 한 타가 울려 닫고, 그 여운 위로 잔잔한 마무리 음악이 흐르며 마칩니다.\n\n「싱잉볼만」은 말소리 없이 종소리만으로 흐릅니다 — 시작 2타 · 중간종 없음 · 마무리 2타. 깊은 종 한 타가 16초를 울리므로 두 번째 타종은 8.6초 뒤에 울려, 앞 타의 여운이 충분히 퍼진 다음에 겹칩니다. 화면에는 한 줄의 자막만 고요히 남습니다."},
+        {n:"4 · 단전주선 (5·10·20분)", t:"홈의 「단전주선」 카드에서 5·10·20분을 고르고 「목소리 안내」·「싱잉볼만」 중 하나를 고른 뒤 「시작하기 ▶」를 누르면, 깊은 싱잉볼 한 타와 함께 자세 안내를 거치지 않고 곧장 시작합니다. 자리가 궁금하시면 카드의 「단전 자세 보기」로 상·중·하단전과 앉는 법을 먼저 살펴보실 수 있습니다.\n\n등받이 없이 앉거나 바닥에 평좌해 허리를 세우고, 두 손은 엄지와 검지를 가볍게 맞대어 허벅지 위에 올리거나 아랫배 아래에 포개어 둡니다. 눈은 감거나 반쯤 내리뜨고, 어깨와 배의 힘을 뺍니다.\n\n흐름은 13번 시작(자세와 입정)으로 몸과 마음을 가라앉힌 뒤 고요히 머무는 시간을 지나 17번 마무리로 닫힙니다. 20분은 시작 직후 14번 전주(상·중·하단전)가, 10분은 5분 무렵 15번 간주가, 20분은 8분 무렵 15번 간주와 14분 무렵 16번 종주(황금 같은 집중선)가 한 번씩 들어갑니다.\n\n「목소리 안내」는 시작하자마자 깊은 종 한 타가 울려 시작을 알리고, 이어 13번 입정 안내가 시작됩니다. 중간 타종 없이 17번 마무리 말이 끝난 뒤 깊은 종 한 타가 울려 닫고, 그 여운 위로 잔잔한 마무리 음악이 흐르며 마칩니다.\n\n「싱잉볼만」은 말소리 없이 종소리만으로 흐릅니다 — 시작 2타 · 중간종 없음 · 마무리 2타. 깊은 종 한 타가 16초를 울리므로 두 번째 타종은 8.6초 뒤에 울려, 앞 타의 여운이 충분히 퍼진 다음에 겹칩니다. 화면에는 한 줄의 자막만 고요히 남습니다."},
         {n:"주의할 점", t:"림프절은 절대 세게 누르지 않습니다. 목 앞 기관과 수술한 쪽 겨드랑이는 누르지 말고 손바닥으로 덮기만 합니다.\n\n식사 후 가볍게 몸을 비우는 운동으로도 활용할 수 있으며, 식후라면 복부만 누르지 말고 따뜻한 손바닥을 배 위에 가만히 얹어 온기만 전합니다.\n\n음주 후에는 무리하지 마세요. 임신 중이거나 치료 중인 질환이 있으면 의료진과 상의해 주세요."},
-        {n:"코스에 대해", t:"1 림프절 순환은 하루 한 번 15분입니다. 김진유 박사님이 v5 대본으로 직접 동작해 가며 녹음한 목소리를 그대로 들려 드리므로, 녹음의 길이가 곧 그 단계의 길이입니다 — 부위마다 48초에서 2분 33초이고, 부위가 끝나면 손을 내려놓고 숨을 고르는 3초의 여유가 더해집니다.\n\n시작(인사와 자세) → ① 쇄골부터 ⑧ 오금(누워서 한 발씩 · 발목 펌프 10초)까지 여덟 부위 → 전신 쓰다듬기 → 얼굴 톡톡·흉선·단전 → 마무리 인사 순서이고, 부위가 바뀌면 타이머 원 안의 그림도 함께 바뀝니다. 시작에는 맑은 음악이 옅게 깔렸다가 목소리 아래로 잦아들고, 부위가 바뀌는 자리마다 맑은 전환음이 한 번 울리며, 마무리 인사 뒤에는 잔잔한 음악이 흐르며 15분이 닫힙니다. 톡톡·쓰윽 소리와 숨소리, 감탄은 녹음에 담긴 그대로입니다. 연습할 때는 [‹ 이전] [다음 ›]으로 단계를 건너뛸 수 있습니다.\n\n2 단전주선은 5·10·20분 중에 고르며, 13 시작 → (14 전주) → 고요히 머물기 → (15 간주) → (16 종주) → 17 마무리 순서로 코스 길이에 맞춰 트랙이 이어집니다. 중간 타종은 없습니다 — 「바로 시작하기」를 누르면 곧바로 깊은 종 한 타가 울려 시작을 알리고 잠시 뒤 13번 입정 안내가 시작되며, 17번 마무리 말이 끝난 뒤에 깊은 종 한 타가 울리고, 그 여운 위로 1부와 같은 잔잔한 마무리 음악이 흐르며 닫습니다."},
+        {n:"코스에 대해", t:"1 림프절 순환은 하루 한 번 15분입니다. 김진유 박사님이 v5 대본으로 직접 동작해 가며 녹음한 목소리를 그대로 들려 드리므로, 녹음의 길이가 곧 그 단계의 길이입니다 — 부위마다 48초에서 2분 33초이고, 부위가 끝나면 손을 내려놓고 숨을 고르는 3초의 여유가 더해집니다.\n\n시작(인사와 자세) → ① 쇄골부터 ⑧ 오금(누워서 한 발씩 · 발목 펌프 10초)까지 여덟 부위 → 전신 쓰다듬기 → 얼굴 톡톡·흉선·단전 → 마무리 인사 순서이고, 부위가 바뀌면 타이머 원 안의 그림도 함께 바뀝니다. 시작에는 맑은 음악이 옅게 깔렸다가 목소리 아래로 잦아들고, 부위가 바뀌는 자리마다 맑은 전환음이 한 번 울리며, 마무리 인사 뒤에는 잔잔한 음악이 흐르며 15분이 닫힙니다. 톡톡·쓰윽 소리와 숨소리, 감탄은 녹음에 담긴 그대로입니다. 연습할 때는 [‹ 이전] [다음 ›]으로 단계를 건너뛸 수 있습니다.\n\n2 단전주선은 5·10·20분 중에 고르며, 13 시작 → (14 전주) → 고요히 머물기 → (15 간주) → (16 종주) → 17 마무리 순서로 코스 길이에 맞춰 트랙이 이어집니다. 중간 타종은 없습니다 — 「시작하기 ▶」를 누르면 곧바로 깊은 종 한 타가 울려 시작을 알리고 잠시 뒤 13번 입정 안내가 시작되며, 17번 마무리 말이 끝난 뒤에 깊은 종 한 타가 울리고, 그 여운 위로 1부와 같은 잔잔한 마무리 음악이 흐르며 닫습니다."},
         {n:"기대 효과", t:"부기와 뭉침을 덜고, 호흡이 깊어지며 마음이 가라앉습니다. 매일 같은 시간에 하면 몸이 리듬을 기억합니다."}
       ],
       listen:"설명 듣기",
@@ -1550,8 +1671,8 @@
     });
 
     document.title = state.lang === "ko"
-      ? "림프 · 선(禪) 리셋 · 하루 15분"
-      : "Lymph · Seon Reset";
+      ? "림프 · 단전주선 하루 15분"
+      : "Lymph · Danjeonju — 15 Minutes a Day";
 
     ["voice","bell","bgm","beat"].forEach(k=>{
       const b = $("sw-" + k);
@@ -1583,6 +1704,7 @@
     renderCompleteSummary();
     renderLastDone();
     renderStamps();
+    renderFeelings();
     if(session.active) renderPractice();
     if(!$("screen-light").classList.contains("hidden")) renderLightSummary();
     saveSettings();
@@ -1726,8 +1848,9 @@
   }
 
   function updateDanStart(){
+    /* v6.4 — 단추 글씨는 「시작하기 ▶」로 고정, 고른 시간은 읽어 주는 이름에만 담깁니다 */
     const b = $("t-c2go");
-    if(b) b.textContent = C().danStart(state.danMin);
+    if(b) b.setAttribute("aria-label", C().danStart(state.danMin));
   }
 
   function renderRateChips(){
@@ -4558,6 +4681,22 @@
               '</div>';
     }
     grid.innerHTML = html;
+    /* v6.4 — 도장판 제목: 「이번 주 실천 · N일 연속 ✎」 (연속 일수는 저장된 도장에서 그대로 셉니다) */
+    const head = $("stamp-title");
+    if(head){
+      const rec0 = stamps.days[key] || {};
+      let back0 = (rec0.lymph || rec0.dantian) ? 0 : 1;
+      let streak = 0;
+      for(let i = back0; i < 400; i++){
+        const dd = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+        const rr = stamps.days[stampYmd(dd)] || {};
+        if(rr.lymph || rr.dantian) streak++; else break;
+      }
+      const pen = '<svg class="stamp-pen" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l3.9-.9L19 7.9a1.9 1.9 0 0 0-2.7-2.7L5.4 15.6l-.9 3.9z" fill="#2F6F68"/><path d="M14.7 6.8l2.6 2.6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/></svg>';
+      head.innerHTML = (ko
+        ? ("이번 주 실천" + (streak > 0 ? " · " + streak + "일 연속" : ""))
+        : ("This week's practice" + (streak > 0 ? " · " + streak + "-day streak" : ""))) + pen;
+    }
     const sum = $("stamp-summary");
     if(sum) sum.textContent = ko
       ? ("이번 주 " + weekDays + "일 실천 · 지금까지 총 " + stamps.total + "번")
@@ -4576,6 +4715,57 @@
         dot.classList.remove("pop"); void dot.offsetWidth; dot.classList.add("pop");
       }
     }
+  }
+
+  /* =========================================================
+     v6.4 — 오늘 느낌 (가벼움 / 보통 / 무거움) 한 줄
+     도장판과 완전히 따로 저장합니다: drena_feeling_v1 · { "YYYY-MM-DD": "light"|"normal"|"heavy" }
+     고른 칩을 다시 누르면 그날 기록을 지웁니다.
+     ========================================================= */
+  const FEEL_KEY = "drena_feeling_v1";
+  const feelings = {};
+  const FEEL_TXT = {
+    ko:{lab:"오늘 느낌", light:"가벼움", normal:"보통", heavy:"무거움"},
+    en:{lab:"Today's feel", light:"Light", normal:"Okay", heavy:"Heavy"}
+  };
+  function loadFeelings(){
+    try{
+      const o = JSON.parse(localStorage.getItem(FEEL_KEY) || "{}");
+      if(!o || typeof o !== "object") return;
+      Object.keys(o).forEach(function(k){
+        if(/^\d{4}-\d{2}-\d{2}$/.test(k) && (o[k] === "light" || o[k] === "normal" || o[k] === "heavy")) feelings[k] = o[k];
+      });
+    }catch(e){}
+  }
+  function saveFeelings(){
+    try{ localStorage.setItem(FEEL_KEY, JSON.stringify(feelings)); }catch(e){}
+  }
+  function setFeeling(v){
+    if(v !== "light" && v !== "normal" && v !== "heavy") return;
+    const key = stampYmd(new Date());
+    if(feelings[key] === v) delete feelings[key]; else feelings[key] = v;
+    saveFeelings();
+    renderFeelings();
+  }
+  function renderFeelings(){
+    const box = $("feel-chips");
+    if(!box) return;
+    const tx = FEEL_TXT[state.lang] || FEEL_TXT.ko;
+    const lab = $("t-feellab");
+    if(lab) lab.textContent = tx.lab;
+    const row = $("feel-row");
+    if(row) row.setAttribute("aria-label", tx.lab);
+    const cur = feelings[stampYmd(new Date())] || "";
+    box.innerHTML = "";
+    ["light","normal","heavy"].forEach(function(v){
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "feel-chip" + (cur === v ? " on" : "");
+      b.setAttribute("aria-pressed", cur === v ? "true" : "false");
+      b.textContent = tx[v];
+      b.onclick = function(){ setFeeling(v); };
+      box.appendChild(b);
+    });
   }
 
   function startFifteen(){ startSession(state.lang === "ko" ? buildFifteenVoice() : buildFifteen(), "fifteen", C().lymphKind, {min:18}); }
@@ -4608,6 +4798,7 @@
     booted = true;
     loadSettings();
     loadStamps();
+    loadFeelings();
     migrateStampsToday();
 
     if("speechSynthesis" in window){
