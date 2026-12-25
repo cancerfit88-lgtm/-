@@ -15,7 +15,7 @@
    · CACHE_NAME 에 버전을 넣어, 새 워커가 켜질 때 옛 캐시는 지웁니다.
    --------------------------------------------------------------- */
 
-const CACHE_NAME = "drena-v6.7";
+const CACHE_NAME = "drena-v6.8";
 const SHELL = [
   "/lymph/",
   "/lymph/manifest.webmanifest",
